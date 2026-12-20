@@ -88,6 +88,12 @@ legend,label.lb{display:block;font-weight:600;font-size:14px;margin:0 0 8px}
 .telrow{display:grid;grid-template-columns:1fr auto;gap:8px}
 .ghost{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 12px;min-height:46px;font-weight:600;font-size:13.5px;color:var(--green)}
 .dark .ghost{color:#8FE0A0}
+.geo{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:1px dashed var(--gold);background:var(--gold-soft);color:var(--gold-ink);border-radius:12px;min-height:46px;font-weight:600;font-size:14.5px}
+.geo svg{width:18px;height:18px;flex:none}
+.geo:disabled{opacity:.7}
+.geook{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ok);line-height:1.35}
+.geook a{color:inherit}
+.geook button{margin-left:auto;border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;padding:4px 0 4px 8px}
 .opts{display:flex;flex-direction:column;gap:8px}
 .opt{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:56px;cursor:pointer}
 .opt input{margin-top:3px;width:20px;height:20px;accent-color:var(--green);flex:none}
@@ -400,13 +406,13 @@ function checkout() {
   });
   h += '</div></fieldset>';
   if (f.yet === 'kuryer') {
-    h += '<div class="fld"><label class="lb" for="manzil">Manzil</label><textarea id="manzil" name="manzil" placeholder="Tuman, ko\'cha, uy, kvartira" required>' + esc(f.manzil) + '</textarea></div>' +
+    h += '<div class="fld"><label class="lb" for="manzil">Manzil</label>' + geoBlok(f) + '<textarea id="manzil" name="manzil" placeholder="Tuman, ko\'cha, uy, kvartira" required>' + esc(f.manzil) + '</textarea></div>' +
       '<div class="fld"><label class="lb" for="moljal">Mo\'ljal (ixtiyoriy)</label><input id="moljal" name="moljal" value="' + esc(f.moljal || '') + '"></div>';
   } else if (f.yet === 'viloyat') {
     var vy = (d.yetkazish.filter(function (x) { return x.kod === 'viloyat'; })[0] || {}).viloyatlar || [];
     h += '<div class="fld"><label class="lb" for="viloyat">Viloyat</label><select id="viloyat" name="viloyat" required><option value="">Tanlang</option>' +
       vy.map(function (x) { return '<option' + (f.viloyat === x ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select></div>' +
-      '<div class="fld"><label class="lb" for="manzil">Manzil</label><textarea id="manzil" name="manzil" placeholder="Tuman/shahar, ko\'cha, uy" required>' + esc(f.manzil) + '</textarea></div>';
+      '<div class="fld"><label class="lb" for="manzil">Manzil</label>' + geoBlok(f) + '<textarea id="manzil" name="manzil" placeholder="Tuman/shahar, ko\'cha, uy" required>' + esc(f.manzil) + '</textarea></div>';
   }
   h += '<fieldset><legend>To\'lov</legend><div class="opts">';
   if (!d.tolov.length) h += '<p class="warn">To\'lov usullari hali sozlanmagan.</p>';
@@ -434,7 +440,59 @@ function checkout() {
       if (ph) { S.form.tel = '+' + String(ph).replace(/\D/g, ''); $('#tel').value = S.form.tel; } else if (ok === false) toast('Raqam yuborilmadi');
     });
   });
+  var gb = $('#geo');
+  if (gb) gb.addEventListener('click', geoAniqla);
+  var gx = $('#geox');
+  if (gx) gx.addEventListener('click', function () { S.form.lok = ''; render(); });
   cta('Buyurtma berish · ' + pul(jami) + ' ' + v(), submit, d.tolov.length > 0);
+}
+
+/* ---------- joylashuv: Telegram LocationManager yoki brauzer geolokatsiyasi ---------- */
+var PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+function geoBlok(f) {
+  if (S.geoBusy) return '<button type="button" class="geo" id="geo" disabled>' + PIN + 'Aniqlanmoqda…</button>';
+  if (!f.lok) return '<button type="button" class="geo" id="geo">' + PIN + 'Manzilni avtomatik aniqlash</button>';
+  return '<div class="geook">' + PIN.replace('<svg', '<svg width="16" height="16"') + '<span>Joylashuv biriktirildi: kuryer xaritada aniq nuqtani ko\'radi. <a href="https://maps.google.com/?q=' + encodeURIComponent(f.lok) + '" target="_blank" rel="noopener" id="geomap">Xaritada ko\'rish</a></span><button type="button" id="geox">O\'chirish</button></div>';
+}
+function joylashuv() {
+  return new Promise(function (ok, no) {
+    var brauzer = function () {
+      if (!navigator.geolocation) return no(new Error('Bu qurilmada joylashuvni aniqlab bo\'lmadi. Manzilni yozing.'));
+      navigator.geolocation.getCurrentPosition(function (p) { ok({ lat: p.coords.latitude, lng: p.coords.longitude }); }, function (e) {
+        no(new Error(e && e.code === 1 ? 'Joylashuvga ruxsat berilmadi. Manzilni yozing yoki ruxsat bering.' : 'Joylashuv aniqlanmadi. Manzilni yozing.'));
+      }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+    };
+    var LM = INTG && tg.LocationManager;
+    if (!LM || !(tg.isVersionAtLeast && tg.isVersionAtLeast('8.0'))) return brauzer();
+    var ol = function () {
+      if (!LM.isLocationAvailable) return brauzer();
+      LM.getLocation(function (d) {
+        if (d && isFinite(d.latitude) && isFinite(d.longitude)) return ok({ lat: d.latitude, lng: d.longitude });
+        var e = new Error('Joylashuvga ruxsat berilmagan. Manzilni yozing yoki ruxsat bering.');
+        e.sozlama = LM.isAccessRequested && !LM.isAccessGranted;
+        no(e);
+      });
+    };
+    if (LM.isInited) ol(); else LM.init(ol);
+  });
+}
+function geoAniqla() {
+  if (S.geoBusy) return;
+  S.geoBusy = true; render();
+  joylashuv().then(function (j) {
+    S.form.lok = j.lat.toFixed(6) + ',' + j.lng.toFixed(6);
+    return api('geo', { lat: j.lat, lng: j.lng }).catch(function () { return {}; });
+  }).then(function (r) {
+    S.geoBusy = false;
+    if (r && r.manzil) S.form.manzil = r.manzil;
+    haptic('ok'); render();
+    toast(r && r.manzil ? 'Manzil aniqlandi. Uy va xonadon raqamini tekshiring.' : 'Joylashuv biriktirildi. Manzilni ham yozing.');
+  }).catch(function (e) {
+    S.geoBusy = false; render();
+    if (e.sozlama && INTG && tg.showConfirm && tg.LocationManager) {
+      tg.showConfirm('Joylashuvga ruxsat berilmagan. Telegram sozlamalarini ochaymi?', function (ha) { if (ha) tg.LocationManager.openSettings(); });
+    } else xato(e.message);
+  });
 }
 
 function xato(msg) { var e = $('#err'); if (e) { e.hidden = false; e.textContent = msg; e.scrollIntoView({ block: 'center' }); } haptic('err'); }
@@ -449,7 +507,8 @@ function submit() {
   if (f.yet === 'viloyat' && !f.viloyat) return xato('Viloyatni tanlang.');
   if (!f.tolov) return xato('To\'lov usulini tanlang.');
   var p = { rejim: S.rejim, items: s.list.map(function (x) { return { id: x.p.id, qty: x.n }; }), ism: f.ism, tel: f.tel, yetkazish: f.yet,
-    viloyat: f.viloyat || '', manzil: f.manzil || '', moljal: f.moljal || '', tolov: f.tolov, izoh: f.izoh || '' };
+    viloyat: f.viloyat || '', manzil: f.manzil || '', moljal: f.moljal || '', tolov: f.tolov, izoh: f.izoh || '',
+    lok: f.yet === 'olib' ? '' : (f.lok || '') };
   S.busy = true;
   if (INTG && tg.MainButton) tg.MainButton.showProgress(false); else { $('#cta').disabled = true; $('#cta').textContent = 'Yuborilmoqda…'; }
   api('order', p).then(function (r) {
