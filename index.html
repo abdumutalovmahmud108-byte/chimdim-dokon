@@ -91,9 +91,41 @@ legend,label.lb{display:block;font-weight:600;font-size:14px;margin:0 0 8px}
 .geo{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:1px dashed var(--gold);background:var(--gold-soft);color:var(--gold-ink);border-radius:12px;min-height:46px;font-weight:600;font-size:14.5px}
 .geo svg{width:18px;height:18px;flex:none}
 .geo:disabled{opacity:.7}
-.geook{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ok);line-height:1.35}
-.geook a{color:inherit}
-.geook button{margin-left:auto;border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;padding:4px 0 4px 8px}
+.geobtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.geobtns .geo{font-size:14px;padding:0 8px}
+.geook{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--ok);line-height:1.35;background:var(--chip);border-radius:12px;padding:10px 12px}
+.geook .gtx{display:flex;align-items:center;gap:6px;font-weight:600}
+.geook .gbt{display:flex;gap:14px}
+.geook button{border:0;background:none;color:var(--green);font-size:13px;font-weight:600;text-decoration:underline;padding:4px 0}
+.dark .geook button{color:#8FE0A0}
+.geook #geox{color:var(--muted)}
+/* xaritada belgilash */
+body.xr-ochiq .tabs{display:none}
+body.xr-ochiq .cta{z-index:8;bottom:calc(env(safe-area-inset-bottom) + 12px)}
+.xr{position:fixed;inset:0;z-index:7;background:var(--bg)}
+.xr-mw{position:absolute;left:0;right:0;top:0;bottom:calc(env(safe-area-inset-bottom) + 96px)}
+body.xr-demo .xr-mw{bottom:calc(env(safe-area-inset-bottom) + 160px)}
+.xr-map{position:absolute;inset:0;background:#E9E5DC}
+.xr-top{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 10px);z-index:1001}
+.xr-q{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 6px 0 12px;box-shadow:0 4px 16px rgba(16,37,26,.14);min-height:48px;color:var(--muted)}
+.xr-q svg{width:18px;height:18px;flex:none}
+.xr-q input{flex:1;min-width:0;border:0;background:transparent;font-size:16px;color:var(--ink);min-height:46px;outline:0}
+.xr-back{border:0;background:none;color:var(--ink);font-size:22px;width:36px;height:40px;flex:none}
+.xr-res{margin-top:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 4px 16px rgba(16,37,26,.14);max-height:45vh;overflow-y:auto}
+.xr-r{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 14px;font-size:14.5px;color:var(--ink);line-height:1.35}
+.xr-r:last-child{border-bottom:0}
+.xr-pin{position:absolute;left:50%;top:50%;width:40px;height:52px;margin:-52px 0 0 -20px;z-index:1000;pointer-events:none;transition:transform .15s ease}
+.xr-pin svg{width:40px;height:52px;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.xr-dot{position:absolute;left:50%;top:50%;width:10px;height:4px;margin:-2px 0 0 -5px;border-radius:50%;background:rgba(0,0,0,.35);z-index:999;pointer-events:none}
+.xr.kot .xr-pin{transform:translateY(-12px)}
+.xr-gps{position:absolute;right:12px;bottom:28px;z-index:1000;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);box-shadow:0 4px 16px rgba(16,37,26,.18);color:var(--green);display:flex;align-items:center;justify-content:center}
+.xr-gps svg{width:22px;height:22px}
+.xr-gps:disabled{opacity:.6}
+.xr-panel{position:absolute;left:0;right:0;bottom:0;z-index:1001;background:var(--card);border-radius:18px 18px 0 0;padding:14px 16px calc(env(safe-area-inset-bottom) + 14px);box-shadow:0 -6px 18px rgba(16,37,26,.12);min-height:calc(env(safe-area-inset-bottom) + 96px)}
+body.xr-demo .xr-panel{min-height:calc(env(safe-area-inset-bottom) + 160px)}
+.xr-lb{font-size:12.5px;color:var(--muted);margin-bottom:3px}
+.xr-adr{font-weight:600;font-size:15px;line-height:1.35;color:var(--ink)}
+.xr .leaflet-control-attribution{font-size:10px}
 .opts{display:flex;flex-direction:column;gap:8px}
 .opt{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:56px;cursor:pointer}
 .opt input{margin-top:3px;width:20px;height:20px;accent-color:var(--green);flex:none}
@@ -304,7 +336,7 @@ function back() {
   S.view = p; render();
 }
 function tabsSync() {
-  var map = { katalog: 'katalog', savat: 'savat', checkout: 'savat', done: 'savat', buyurtmalar: 'buyurtmalar', dokon: 'katalog', admin: 'admin', aorder: 'admin', aproduct: 'admin' };
+  var map = { katalog: 'katalog', savat: 'savat', checkout: 'savat', xarita: 'savat', done: 'savat', buyurtmalar: 'buyurtmalar', dokon: 'katalog', admin: 'admin', aorder: 'admin', aproduct: 'admin' };
   Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function (b) {
     if (b.dataset.tab === map[S.view]) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   });
@@ -333,7 +365,8 @@ function render() {
   var seg = $('#seg');
   seg.hidden = !(S.d && S.d.rejimlar && S.d.rejimlar.length > 1) || ['katalog', 'savat'].indexOf(S.view) < 0;
   Array.prototype.forEach.call(seg.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.rejim === S.rejim)); });
-  var f = { katalog: katalog, savat: savatView, checkout: checkout, done: done, buyurtmalar: buyurtmalar, dokon: dokonForm, admin: adminView, aorder: aOrderView, aproduct: aProductView }[S.view];
+  if (S.view !== 'xarita') xaritaYop();
+  var f = { katalog: katalog, savat: savatView, checkout: checkout, xarita: xaritaView, done: done, buyurtmalar: buyurtmalar, dokon: dokonForm, admin: adminView, aorder: aOrderView, aproduct: aProductView }[S.view];
   f();
 }
 
@@ -444,15 +477,19 @@ function checkout() {
   if (gb) gb.addEventListener('click', geoAniqla);
   var gx = $('#geox');
   if (gx) gx.addEventListener('click', function () { S.form.lok = ''; render(); });
+  var xb = $('#xbtn');
+  if (xb) xb.addEventListener('click', function () { go('xarita'); });
   cta('Buyurtma berish · ' + pul(jami) + ' ' + v(), submit, d.tolov.length > 0);
 }
 
 /* ---------- joylashuv: Telegram LocationManager yoki brauzer geolokatsiyasi ---------- */
 var PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+var XIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>';
 function geoBlok(f) {
-  if (S.geoBusy) return '<button type="button" class="geo" id="geo" disabled>' + PIN + 'Aniqlanmoqda…</button>';
-  if (!f.lok) return '<button type="button" class="geo" id="geo">' + PIN + 'Manzilni avtomatik aniqlash</button>';
-  return '<div class="geook">' + PIN.replace('<svg', '<svg width="16" height="16"') + '<span>Joylashuv biriktirildi: kuryer xaritada aniq nuqtani ko\'radi. <a href="https://maps.google.com/?q=' + encodeURIComponent(f.lok) + '" target="_blank" rel="noopener" id="geomap">Xaritada ko\'rish</a></span><button type="button" id="geox">O\'chirish</button></div>';
+  if (S.geoBusy) return '<div class="geobtns"><button type="button" class="geo" id="geo" disabled>' + PIN + 'Aniqlanmoqda…</button><button type="button" class="geo" id="xbtn" disabled>' + XIC + 'Xaritada belgilash</button></div>';
+  if (!f.lok) return '<div class="geobtns"><button type="button" class="geo" id="geo">' + PIN + 'Avtomatik aniqlash</button><button type="button" class="geo" id="xbtn">' + XIC + 'Xaritada belgilash</button></div>';
+  return '<div class="geook" data-lok="' + esc(f.lok) + '"><div class="gtx">' + PIN.replace('<svg', '<svg width="16" height="16"') + 'Joylashuv belgilandi: kuryer aniq nuqtani ko\'radi</div>' +
+    '<div class="gbt"><button type="button" id="xbtn">Xaritada o\'zgartirish</button><button type="button" id="geox">O\'chirish</button></div></div>';
 }
 function joylashuv() {
   return new Promise(function (ok, no) {
@@ -489,10 +526,119 @@ function geoAniqla() {
     toast(r && r.manzil ? 'Manzil aniqlandi. Uy va xonadon raqamini tekshiring.' : 'Joylashuv biriktirildi. Manzilni ham yozing.');
   }).catch(function (e) {
     S.geoBusy = false; render();
-    if (e.sozlama && INTG && tg.showConfirm && tg.LocationManager) {
-      tg.showConfirm('Joylashuvga ruxsat berilmagan. Telegram sozlamalarini ochaymi?', function (ha) { if (ha) tg.LocationManager.openSettings(); });
-    } else xato(e.message);
+    if (!ruxsatSora(e)) xato(e.message);
   });
+}
+function ruxsatSora(e) {
+  if (!(e && e.sozlama && INTG && tg.showConfirm && tg.LocationManager)) return false;
+  tg.showConfirm('Joylashuvga ruxsat berilmagan. Telegram sozlamalarini ochaymi?', function (ha) { if (ha) tg.LocationManager.openSettings(); });
+  return true;
+}
+
+/* ---------- xaritada belgilash: xarita suriladi, markazdagi belgi — yetkazish nuqtasi ---------- */
+var TOSHKENT = [41.3111, 69.2797];
+function leafletYukla() {
+  if (window.L && window.L.map) return Promise.resolve();
+  if (leafletYukla.p) return leafletYukla.p;
+  leafletYukla.p = new Promise(function (ok, no) {
+    var c = document.createElement('link');
+    c.rel = 'stylesheet'; c.href = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';
+    c.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='; c.crossOrigin = '';
+    document.head.appendChild(c);
+    var j = document.createElement('script');
+    j.src = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
+    j.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo='; j.crossOrigin = '';
+    j.onload = function () { ok(); };
+    j.onerror = function () { leafletYukla.p = null; no(new Error('Xarita yuklanmadi. Internetni tekshirib qayta oching.')); };
+    document.head.appendChild(j);
+  });
+  return leafletYukla.p;
+}
+function xaritaYop() {
+  if (S.xr && S.xr.map) { try { S.xr.map.remove(); } catch (e) {} }
+  if (S.xr) { clearTimeout(S.xr.t); S.xr = null; window.chimdimXarita = null; }
+  if (document.body.classList.contains('xr-ochiq')) {
+    document.body.classList.remove('xr-ochiq', 'xr-demo');
+    if (INTG && tg.enableVerticalSwipes) { try { tg.enableVerticalSwipes(); } catch (e) {} }
+  }
+}
+function xaritaView() {
+  var m = $('#view'), f = S.form;
+  document.body.classList.add('xr-ochiq');
+  document.body.classList.toggle('xr-demo', !INTG);
+  if (INTG) { try { tg.expand(); if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); } catch (e) {} }
+  m.innerHTML = '<div class="xr" id="xr"><div class="xr-mw"><div id="xarita" class="xr-map"></div><div class="xr-dot"></div>' +
+    '<div class="xr-pin"><svg viewBox="0 0 40 52" aria-hidden="true"><path d="M20 50.5S3.2 32.4 3.2 19.6a16.8 16.8 0 0 1 33.6 0C36.8 32.4 20 50.5 20 50.5z" fill="#0B4A16" stroke="#fff" stroke-width="2.4"/><circle cx="20" cy="19.6" r="6.6" fill="#F6D27A"/></svg></div>' +
+    '<button type="button" class="xr-gps" id="xgps" aria-label="Mening joylashuvim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg></button></div>' +
+    '<div class="xr-top"><div class="xr-q">' + (INTG ? '' : '<button type="button" class="xr-back" id="xback" aria-label="Orqaga">←</button>') +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+    '<input id="xq" type="search" placeholder="Ko\'cha, mahalla yoki joy nomi" autocomplete="off" enterkeyhint="search" aria-label="Manzilni qidirish"></div><div class="xr-res" id="xqr" hidden></div></div>' +
+    '<div class="xr-panel"><div class="xr-lb">Yetkazish manzili</div><div class="xr-adr" id="xadr">Xarita yuklanmoqda…</div></div></div>';
+  cta('Shu joyni tanlash', xaritaTanla, false);
+  var xbk = $('#xback'); if (xbk) xbk.addEventListener('click', back);
+  leafletYukla().then(function () {
+    if (S.view !== 'xarita' || !$('#xarita')) return;
+    var ll = f.lok ? f.lok.split(',').map(Number) : null;
+    var map = L.map('xarita', { zoomControl: false, center: ll || TOSHKENT, zoom: ll ? 17 : 12 });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(map);
+    map.attributionControl.setPrefix(false);
+    S.xr = { map: map, manzil: '', kalit: '', t: 0 };
+    window.chimdimXarita = map;
+    map.on('movestart', function () { var x = $('#xr'); if (x) x.classList.add('kot'); var a = $('#xadr'); if (a) a.textContent = 'Belgini kerakli joyga keltiring…'; });
+    map.on('moveend', function () { var x = $('#xr'); if (x) x.classList.remove('kot'); if (S.xr) { clearTimeout(S.xr.t); S.xr.t = setTimeout(pinManzil, 600); } });
+    cta('Shu joyni tanlash', xaritaTanla, true);
+    if (ll) pinManzil(); else $('#xadr').textContent = 'Xaritani suring yoki qidiring: belgi turgan joy yetkazish manzili bo\'ladi';
+  }).catch(function (e) { var a = $('#xadr'); if (a) a.textContent = e.message; });
+  var q = $('#xq'), res = $('#xqr'), qt = 0;
+  q.addEventListener('input', function () {
+    clearTimeout(qt);
+    var v = q.value.trim();
+    if (v.length < 3) { res.hidden = true; return; }
+    qt = setTimeout(function () { qidir(v); }, 600);
+  });
+  q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(qt); qidir(q.value.trim()); q.blur(); } });
+  function qidir(v) {
+    if (v.length < 3) return;
+    res.hidden = false; res.innerHTML = '<div class="xr-r muted">Qidirilmoqda…</div>';
+    api('geoq', { q: v }).then(function (r) {
+      if (S.view !== 'xarita') return;
+      if (!r.list || !r.list.length) { res.innerHTML = '<div class="xr-r muted">Topilmadi. Xaritani surib, joyni o\'zingiz belgilang.</div>'; return; }
+      res.innerHTML = r.list.map(function (x, i) { return '<button type="button" class="xr-r" data-i="' + i + '">' + esc(x.nom) + '</button>'; }).join('');
+      Array.prototype.forEach.call(res.querySelectorAll('[data-i]'), function (b) {
+        b.addEventListener('click', function () {
+          var x = r.list[Number(b.dataset.i)];
+          res.hidden = true; q.value = x.nom; q.blur();
+          if (S.xr) S.xr.map.setView([x.lat, x.lng], 17);
+        });
+      });
+    }).catch(function (e) { res.innerHTML = '<div class="xr-r warn">' + esc(e.message) + '</div>'; });
+  }
+  $('#xgps').addEventListener('click', function () {
+    var b = this; b.disabled = true;
+    joylashuv().then(function (j) { b.disabled = false; if (S.xr) S.xr.map.setView([j.lat, j.lng], 17); })
+      .catch(function (e) { b.disabled = false; if (!ruxsatSora(e)) toast(e.message); });
+  });
+}
+function pinManzil() {
+  if (!S.xr) return;
+  var c = S.xr.map.getCenter(), k = c.lat.toFixed(4) + ',' + c.lng.toFixed(4);
+  var a = $('#xadr');
+  if (S.xr.kalit === k) { if (a && S.xr.manzil) a.textContent = S.xr.manzil; return; }
+  S.xr.kalit = k; S.xr.manzil = '';
+  if (a) a.textContent = 'Manzil aniqlanmoqda…';
+  api('geo', { lat: c.lat, lng: c.lng }).then(function (r) {
+    if (!S.xr || S.xr.kalit !== k) return;
+    S.xr.manzil = r.manzil || '';
+    var el = $('#xadr'); if (el) el.textContent = r.manzil || 'Manzil nomi topilmadi: kuryerga xaritadagi nuqta yuboriladi';
+  }).catch(function (e) { if (S.xr && S.xr.kalit === k) { var el = $('#xadr'); if (el) el.textContent = e.message; } });
+}
+function xaritaTanla() {
+  if (!S.xr) return;
+  var c = S.xr.map.getCenter(), manzil = S.xr.manzil;
+  S.form.lok = c.lat.toFixed(6) + ',' + c.lng.toFixed(6);
+  if (manzil) S.form.manzil = manzil;
+  haptic('ok'); back();
+  toast(manzil ? 'Joy belgilandi. Uy va xonadon raqamini tekshiring.' : 'Joy belgilandi. Manzilni ham yozing.');
 }
 
 function xato(msg) { var e = $('#err'); if (e) { e.hidden = false; e.textContent = msg; e.scrollIntoView({ block: 'center' }); } haptic('err'); }
