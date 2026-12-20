@@ -440,31 +440,32 @@ function favAlmash(id) {
   if (S.view === 'katalog') render();
 }
 
-/* ---------- ulashish: Telegram'da rasmli kartochka (bo'lmasa havola) va havolani nusxalash ---------- */
+/* ---------- ulashish: bir bosishda Telegram'ning o'z «kimga yuborish» oynasi (oddiy havola) va havolani nusxalash ---------- */
 function havolaQur(pid, kodsiz) {
   var b = (S.d && S.d.bot) || {}, kod = kodsiz ? '' : ((S.d && S.d.user && S.d.user.kod) || '');
   if (!b.username) return '';
   var param = pid ? 'p' + pid + (kod ? '_' + kod : '') : (kod ? 'r_' + kod : 'dokon');
   return 'https://t.me/' + b.username + (b.main ? '?startapp=' : '?start=') + param;
 }
-function ulashMatn(p) { return p ? p.nom + (narxi(p) ? ' — ' + pul(narxi(p)) + ' ' + v() : '') + '. Chimdim do\'konida ko\'ring:' : 'Chimdim — yong\'oq, qurt, quritilgan marojniy va quruq mevalar:'; }
+// Telegram xabarda havolani birinchi qatorga, matnni ikkinchi qatorga qo'yadi. Narx doim chakana narx.
+function ulashMatn(p) {
+  return p ? p.nom + (p.narx ? ' — ' + pul(p.narx) + ' ' + v() : '') + '. Havolani bosing, Chimdim do\'konida ochiladi.'
+    : 'Chimdim — yong\'oq, qurt, quritilgan marojniy va quruq mevalar. Havolani bosing, do\'kon Telegram ichida ochiladi.';
+}
 function ulashUrl(link, matn) {
   var u = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(matn);
   if (INTG && tg.openTelegramLink) tg.openTelegramLink(u); else openLink(u);
 }
 function ulash(pid) {
   var p = pid ? mahsulotTop(pid) : null, link = havolaQur(p ? p.id : '');
-  if (DEMO) { if (link) ulashUrl(link, ulashMatn(p)); else toast('Namuna rejim: ulashish bot ichida ishlaydi'); return; }
-  var rasmli = tg.shareMessage && tg.isVersionAtLeast && tg.isVersionAtLeast('8.0');
-  if (!rasmli) { if (link) ulashUrl(link, ulashMatn(p)); return; }
-  if (S.ulashBusy) return;
+  if (link) { haptic('ok'); ulashUrl(link, ulashMatn(p)); return; }
+  if (DEMO) { toast('Namuna rejim: ulashish bot ichida ishlaydi'); return; }
+  if (S.ulashBusy) return;                       // bot nomi hali kelmagan bo'lsa — havolani serverdan olamiz
   S.ulashBusy = true;
-  toast('Tayyorlanmoqda…');
   api('ulash', p ? { id: p.id } : {}).then(function (r) {
     S.ulashBusy = false;
-    if (r.pm) tg.shareMessage(r.pm, function (ok) { if (ok) { haptic('ok'); toast('Yuborildi. Rahmat!'); } });
-    else ulashUrl(r.link, r.matn);
-  }).catch(function () { S.ulashBusy = false; if (link) ulashUrl(link, ulashMatn(p)); else toast('Havola tayyorlanmadi'); });
+    if (r.link) ulashUrl(r.link, ulashMatn(p)); else toast('Havola tayyorlanmadi');
+  }).catch(function () { S.ulashBusy = false; toast('Havola tayyorlanmadi'); });
 }
 function nusxala(matn, xabar) {
   var ok = function () { haptic('ok'); toast(xabar || 'Nusxalandi'); };
@@ -668,7 +669,7 @@ function mahsulotView() {
     return x[0] ? '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>' : '<div class="full"><dd>' + esc(x[1]) + '</dd></div>';
   }).join('') + '</dl></section>';
   h += '<section class="pg-sec" id="izohlar"><h3>Izohlar va baholar</h3><div id="izb"></div></section>';
-  h += '<button type="button" class="share-cta" data-share="' + esc(p.id) + '">' + SHARE_IC + '<span><b>Do\'stlarga ulashing</b><span>Havolani ochgan odamda darrov shu mahsulot ochiladi</span></span></button>' +
+  h += '<button type="button" class="share-cta" data-share="' + esc(p.id) + '">' + SHARE_IC + '<span><b>Do\'stlarga ulashing</b><span>Havolani ochgan odamga shu mahsulot ochiladi</span></span></button>' +
     '<button type="button" class="link cpy" data-copy="' + esc(p.id) + '">Havolani nusxalash</button>';
   var all = S.d.mahsulotlar || [];
   var ox = all.filter(function (x) { return x.id !== p.id && p.toifa && x.toifa === p.toifa; });
@@ -1308,7 +1309,7 @@ function done() {
   }
   if (r.royxat) h += '<div class="note" style="text-align:left"><div class="ic" aria-hidden="true">✓</div><p><b>Ro\'yxatdan o\'tdingiz.</b> Keyingi buyurtmada ism, telefon va manzilingiz o\'zi to\'ldiriladi.</p></div>';
   h += '<p class="muted">' + (S.yozish === false ? 'Bot sizga xabar yubora olmaydi: buyurtma holatini «Buyurtmalarim» bo\'limida kuzating.' : 'Buyurtma holati botda va «Buyurtmalarim» bo\'limida ko\'rinadi.') + '</p>' +
-    '<button type="button" class="share-cta" data-share="">' + SHARE_IC + '<span><b>Do\'stlarga Chimdim\'ni ulashing</b><span>Havola orqali ular darrov do\'konga kiradi</span></span></button></div>';
+    '<button type="button" class="share-cta" data-share="">' + SHARE_IC + '<span><b>Do\'stlarga Chimdim\'ni ulashing</b><span>Havolani ochgan do\'stingizga do\'kon ochiladi</span></span></button></div>';
   m.innerHTML = h;
   var c = $('#copy');
   if (c) c.addEventListener('click', function () {
