@@ -1763,14 +1763,17 @@ function aPromoView() {
   }).join('') + '</div>';
   p.innerHTML = h;
 }
+/** Muharrirdagi qiymatlar; sahifada yo'q maydon (masalan, «Summa»da «Ko'pi bilan») qaytarilmaydi — avvalgi qiymati saqlanib qoladi. */
 function promoForma() {
-  var val = function (id) { var e = document.getElementById(id); return e ? String(e.value).trim() : ''; };
+  var val = function (id) { var e = document.getElementById(id); return e ? String(e.value).trim() : undefined; };
   var tan = function (n, d) { var e = document.querySelector('input[name="' + n + '"]:checked'); return e ? e.value : d; };
   var fz = document.getElementById('pr_faol');
-  return { kod: promoKodTozala(val('pr_kod')), foiz: tan('pr_tur', 'foiz') === 'foiz', qiymat: val('pr_qiy'), maks: val('pr_maks'), min: val('pr_min'),
+  var o = { kod: promoKodTozala(val('pr_kod')), foiz: tan('pr_tur', 'foiz') === 'foiz', qiymat: val('pr_qiy'), maks: val('pr_maks'), min: val('pr_min'),
     ochiq: tan('pr_kor', 'yashirin') === 'ochiq', kimga: val('pr_kim') || 'hamma', mijoz: val('pr_mijoz'), bosh: val('pr_bosh'), tug: val('pr_tug'),
     limit: val('pr_limit'), birga: val('pr_birga'), tavsif: val('pr_tavsif'), faol: fz ? fz.checked : true,
     mahsulotlar: Array.prototype.map.call(document.querySelectorAll('[data-prm]:checked'), function (c) { return c.dataset.prm; }) };
+  Object.keys(o).forEach(function (k) { if (o[k] === undefined) delete o[k]; });
+  return o;
 }
 function aPromoEdit() {
   var m = $('#view'), x = AD.pedit || {}, yangi = !AD.peditEski, foiz = x.foiz !== false;
@@ -1819,7 +1822,8 @@ function aPromoEdit() {
 }
 function savePromo() {
   if (S.busy) return;
-  var d = promoForma();
+  var d = Object.assign({}, AD.pedit, promoForma());
+  ['ishl', 'jcheg', 'matn', 'havola'].forEach(function (k) { delete d[k]; });
   d.eski = AD.peditEski || '';
   if (d.kod.length < 3) return xato('Kodni yozing: kamida 3 ta lotin harfi yoki raqam.');
   if (!d.qiymat) return xato('Chegirma qiymatini yozing.');
