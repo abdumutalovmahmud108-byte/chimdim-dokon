@@ -389,6 +389,17 @@ body.yoz .ch-in{bottom:env(safe-area-inset-bottom)}
 .bb.siz{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
 .bb.bot{align-self:flex-start;background:var(--gold-soft);color:var(--gold-ink);border-bottom-left-radius:6px}
 .bb.kut{opacity:.6}
+.bb.izoh{align-self:center;max-width:92%;background:transparent;border:1.5px dashed var(--line);box-shadow:none;font-size:13.5px}
+.bb.izoh .bw{color:var(--muted);opacity:1}
+.bb.jk{box-shadow:inset 3px 0 0 var(--gold),var(--shadow)}
+.bb .jkb{display:inline-block;font-weight:700;color:var(--gold-ink);background:var(--gold-soft);border-radius:999px;padding:0 7px;margin-right:6px}
+.ch-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;margin:0 0 6px;color:var(--muted);min-height:0}
+.ch-h:empty{display:none}
+.ch-h b{color:var(--ink)}
+.ch-h.ok{color:var(--green)}
+.ch-h .btn{min-height:34px;padding:0 12px;font-size:13.5px;border-radius:10px;flex:none}
+.sl-q{display:block;margin:0 0 12px}
+.sl-q p{margin:0 0 4px}
 .ch-d{align-self:center;font-size:12px;font-weight:600;color:var(--muted);background:var(--chip);border-radius:999px;padding:3px 10px;margin:6px 0 2px}
 .ch-e{text-align:center;color:var(--muted);font-size:14px;line-height:1.5;padding:24px 12px 8px}
 .ch-e b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
@@ -1800,10 +1811,16 @@ function bubblar(list, rol, ism) {
   list.forEach(function (x) {
     var v = String(x.v || ''), dm = v.slice(0, 5);
     if (dm && dm !== kun) { kun = dm; h += '<div class="ch-d">' + esc(kunNomi(dm)) + '</div>'; }
-    var men = rol === 'mijoz' ? x.k === 'm' : x.k === 'o';
+    if (x.k === 'i') {                                   // ichki izoh — faqat xodimlar ko'radi
+      h += '<div class="bb izoh' + (x.kut ? ' kut' : '') + '"><span class="bw">📝 Izoh · ' + esc(x.op || 'Xodim') + " — mijoz ko'rmaydi</span>" +
+        '<span class="bt">' + bubMatn(x, ism) + '</span><span class="bv">' + (x.kut ? 'saqlanmoqda…' : esc(v.slice(6))) + '</span></div>';
+      return;
+    }
+    var men = rol === 'mijoz' ? x.k === 'm' : x.k === 'o', jk = rol === 'xodim' && x.jk;
     var kim = x.k === 'b' ? '🤖 Avtomatik javob' : rol === 'mijoz' && x.k === 'o' ? 'Chimdim' : rol === 'xodim' && x.k === 'o' ? (x.op || 'Operator') : '';
-    h += '<div class="bb ' + (x.k === 'b' ? 'bot' : men ? 'me' : 'siz') + (x.kut ? ' kut' : '') + '">' + (kim ? '<span class="bw">' + esc(kim) + '</span>' : '') +
-      '<span class="bt">' + bubMatn(x, ism) + '</span><span class="bv">' + (x.kut ? 'yuborilmoqda…' : esc(v.slice(6))) + '</span></div>';
+    h += '<div class="bb ' + (x.k === 'b' ? 'bot' : men ? 'me' : 'siz') + (x.kut ? ' kut' : '') + (jk ? ' jk' : '') + '">' + (kim ? '<span class="bw">' + esc(kim) + '</span>' : '') +
+      '<span class="bt">' + bubMatn(x, ism) + '</span><span class="bv">' + (jk ? '<span class="jkb">⏳ javob kutmoqda</span>' : '') +
+      (x.kut ? 'yuborilmoqda…' : esc(v.slice(6))) + '</span></div>';
   });
   return h;
 }
@@ -2161,7 +2178,8 @@ function aOrderView() {
   var h = '<div class="adhead"><h2>№' + o.no + '</h2><span class="chip ' + (HOLAT_CLS[o.holat] || '') + '">' + esc(o.holat) + '</span></div><p class="muted">' + esc(o.sanaTola) + ' · ' + esc(o.turi) + '</p>';
   h += '<section class="box"><h3>Mijoz</h3><p><b>' + esc(o.ism) + '</b>' + (o.dokon ? ' · ' + esc(o.dokon) : '') + '</p><div class="acts">' +
     (o.tel ? '<a class="btn sec" href="tel:' + esc(o.tel) + '">' + esc(o.tel) + '</a>' : '') +
-    (o.user ? '<button type="button" class="btn sec" data-tgopen="' + esc(o.user) + '">@' + esc(o.user) + '</button>' : '') + '</div></section>';
+    (o.user ? '<button type="button" class="btn sec" data-tgopen="' + esc(o.user) + '">@' + esc(o.user) + '</button>' : '') +
+    (o.tgid ? '<button type="button" class="btn sec" data-sid="' + esc(o.tgid) + '">💬 Suhbat</button>' : '') + '</div></section>';
   h += '<section class="box"><h3>Mahsulotlar</h3><table class="tbl"><tbody>' + o.qatorlar.map(function (q) {
     return '<tr><td>' + esc(q.nom) + '<div class="sub">' + q.miqdor + ' ' + esc(q.birlik) + ' × ' + pul(q.narx) + '</div></td><td class="r">' + pul(q.summa) + '</td></tr>';
   }).join('') + '</tbody></table><div class="sum flat"><div class="l"><span>Mahsulotlar</span><b>' + pul(o.msum) + ' ' + v() + '</b></div>' +
@@ -2361,7 +2379,10 @@ function suhbatSanoq(n) {
 function aSuhbatlarView() {
   var p = $('#apane');
   if (!p) return;
-  p.innerHTML = '<div class="pnote" style="margin:0 0 12px">💬 Mijoz botga yozsa yoki do\'kondagi «Savol berish»ni bossa — xabar shu yerda va buyurtmalar guruhida chiqadi. Guruhda o\'sha xabarga «Reply» qilib yozsangiz ham javob mijozga boradi; «//» bilan boshlangan javob — faqat xodimlar uchun izoh.</div><div id="slist"></div>';
+  p.innerHTML = '<div class="pnote sl-q"><p>💬 Mijoz botga yoki do\'kondagi «Savol berish» orqali yozgani shu yerda va buyurtmalar guruhida chiqadi. ' +
+    'Javob shu yerdan yoki guruhda mijoz xabariga «Reply» qilib yoziladi — ikkalasi bitta yozishmaga tushadi.</p>' +
+    '<p>🔢 Raqam — javob kutayotgan xabarlar. Javob kerak bo\'lmasa («rahmat» kabi) — suhbat ichida «✓ Javob shart emas».</p>' +
+    '<p>📝 «//» bilan boshlangan matn — ichki izoh: saqlanadi, mijozga bormaydi.</p></div><div id="slist"></div>';
   if (AD.suhbatlar) suhbatlarChiz(); else yukla($('#slist'));
   suhbatlarYukla();
   pollBosh(suhbatlarYukla, 12000);
@@ -2378,7 +2399,7 @@ function suhbatlarChiz() {
   if (!w || !l || S.view !== 'admin' || AD.tab !== 'suhbat') return;
   if (!l.length) { w.innerHTML = '<div class="empty">Hali suhbat yo\'q. Mijoz yozganda shu yerda ko\'rinadi.</div>'; return; }
   w.innerHTML = '<div class="sl">' + l.map(function (x) {
-    var old = x.kim === 'Operator' ? 'Operator: ' : x.kim === 'Bot' ? '🤖 ' : '', kn = kunNomi(String(x.v || '').slice(0, 5));
+    var old = x.kim === 'Operator' ? 'Operator: ' : x.kim === 'Bot' ? '🤖 ' : x.kim === 'Izoh' ? '📝 ' : '', kn = kunNomi(String(x.v || '').slice(0, 5));
     return '<button type="button" class="sl-i' + (x.yangi ? ' yangi' : '') + '" data-sid="' + esc(x.id) + '">' +
       '<span class="av" aria-hidden="true">' + esc((String(x.ism || '').trim().charAt(0) || '?').toUpperCase()) + '</span>' +
       '<span class="sl-t"><b>' + esc(x.ism || 'ID ' + x.id) + '</b><span>' + esc(old + bubQisqa({ t: x.matn, turi: x.turi }).replace(/\{ism\}/gi, String(x.ism || '').trim().split(/\s+/)[0] || 'aziz mijoz')) + '</span></span>' +
@@ -2389,12 +2410,12 @@ function aSuhbatView() {
   var m = $('#view');
   cta('');
   if (!(AD.suhbat && AD.suhbat.mijoz.id === AD.sid)) { AD.suhbat = null; AD.suhbatSig = ''; }
-  m.innerHTML = '<div id="ash"></div><div class="ch-l" id="achl" aria-live="polite"></div><div class="ch-in"><p class="warn" id="achw" hidden></p>' +
+  m.innerHTML = '<div id="ash"></div><div class="ch-l" id="achl" aria-live="polite"></div><div class="ch-in"><div class="ch-h" id="achh" aria-live="polite"></div><p class="warn" id="achw" hidden></p>' +
     '<div class="ch-q" role="group" aria-label="Tez javoblar">' + TEZ_JAVOB.map(function (x) { return '<button type="button" data-tj="' + esc(x) + '">' + esc(x.trim()) + '</button>'; }).join('') + '</div>' +
-    '<div class="ch-f"><textarea id="achm" rows="1" maxlength="3500" placeholder="Javob yozing…" aria-label="Javob matni"></textarea>' +
+    '<div class="ch-f"><textarea id="achm" rows="1" maxlength="3500" placeholder="Javob yozing… («//» — ichki izoh)" aria-label="Javob matni"></textarea>' +
     '<button type="button" class="ch-s" id="achs" aria-label="Javobni yuborish">' + SEND_IC + '</button></div></div>';
   yozishMaydoni($('#achm'), aSuhbatYoz);
-  aSuhbatBosh(); aSuhbatChiz(true);
+  aSuhbatBosh(); aSuhbatChiz(true); aSuhbatHolat();
   aSuhbatYukla(true);
   pollBosh(function () { return aSuhbatYukla(false); }, 5000);
 }
@@ -2410,6 +2431,16 @@ function aSuhbatBosh() {
     '<button type="button" class="btn sec" data-sorder="' + esc(mj.tel || mj.ism || '') + '">Buyurtmalari</button>' +
     (isAdmin() && !blok ? '<button type="button" class="btn sec" data-xbitta="' + esc(mj.id + '|' + (mj.ism || '')) + '">🎁 Taklif yuborish</button>' : '') + '</div></div>';
 }
+/** Suhbat holati: nechta xabar javob kutmoqda; «Javob shart emas» bilan yopish. Ochishning o'zi holatni o'zgartirmaydi. */
+function aSuhbatHolat() {
+  var w = $('#achh'), d = AD.suhbat;
+  if (!w) return;
+  var n = d ? d.javobsiz || 0 : 0, bor = d && (d.xabarlar || []).some(function (x) { return x.k === 'm'; });
+  w.className = 'ch-h' + (n ? '' : ' ok');
+  w.innerHTML = !d || (!n && !bor) ? '' : n ? '<span>⏳ <b>' + n + ' ta xabar</b> javob kutmoqda</span><button type="button" class="btn sec" data-syop="' + esc(d.mijoz.id) + '">✓ Javob shart emas</button>'
+    : '<span>✓ Mijozning barcha xabarlariga javob berilgan</span>';
+}
+function suhbatlarSum() { return (AD.suhbatlar || []).reduce(function (t, x) { return t + (x.yangi || 0); }, 0); }
 function aSuhbatChiz(pastga) {
   var w = $('#achl'), d = AD.suhbat;
   if (!w) return;
@@ -2424,38 +2455,55 @@ function aSuhbatYukla(birinchi) {
     if (AD.sid !== id) return;
     var sig = chatSig(r.xabarlar || []), bor = !!AD.suhbat;
     AD.suhbat = r;
-    var li = (AD.suhbatlar || []).filter(function (x) { return x.id === id; })[0];
-    if (li && li.yangi) { li.yangi = 0; suhbatSanoq(AD.suhbatlar.reduce(function (t, x) { return t + (x.yangi || 0); }, 0)); }
+    var li = (AD.suhbatlar || []).filter(function (x) { return x.id === id; })[0], jb = r.javobsiz || 0;
+    if (li && (li.yangi || 0) !== jb) { li.yangi = jb; suhbatSanoq(suhbatlarSum()); }
     else if (birinchi) adminMeta();
     if (S.view !== 'asuhbat') return;
     if (birinchi || !bor) aSuhbatBosh();
     if (birinchi || sig !== AD.suhbatSig) { AD.suhbatSig = sig; aSuhbatChiz(birinchi); }
+    aSuhbatHolat();
   }).catch(function (e) { if (birinchi && S.view === 'asuhbat' && !AD.suhbat) xatoKor($('#achl'), e); });
 }
 function aSuhbatYoz() {
   var ta = $('#achm'), matn = ta ? ta.value.trim() : '', w = $('#achw');
   if (!matn || AD.sband) { if (ta) ta.focus(); return; }
-  if (/^\/\//.test(matn)) { if (w) { w.hidden = false; w.textContent = '«//» izohini guruhda yozing: paneldan yozilgan javob mijozga boradi.'; } return; }
+  var izoh = /^\/\//.test(matn), toza = izoh ? matn.replace(/^\/\/\s*/, '') : matn;
+  if (izoh && !toza) { if (w) { w.hidden = false; w.textContent = '«//» dan keyin izoh matnini yozing.'; } return; }
   AD.sband = true;
   if (w) w.hidden = true;
   var id = AD.sid;
-  AD.suhbatKut = [{ k: 'o', t: matn, turi: 'matn', v: '', kut: true, op: 'Siz' }];
+  AD.suhbatKut = [{ k: izoh ? 'i' : 'o', t: toza, turi: 'matn', v: '', kut: true, op: 'Siz' }];
   ta.value = ''; boyiga(ta); aSuhbatChiz(true);
   api('a_suhbat_yoz', { id: id, matn: matn }).then(function (r) {
     AD.sband = false; AD.suhbatKut = null;
-    if (AD.suhbat && AD.suhbat.mijoz.id === id) { AD.suhbat.xabarlar = r.xabarlar || []; AD.suhbatSig = chatSig(AD.suhbat.xabarlar); }
+    if (AD.suhbat && AD.suhbat.mijoz.id === id) { AD.suhbat.xabarlar = r.xabarlar || []; AD.suhbat.javobsiz = r.javobsiz || 0; AD.suhbatSig = chatSig(AD.suhbat.xabarlar); }
     haptic(r.ogoh ? 'err' : 'ok');
     var w2 = $('#achw');
     if (w2) { w2.hidden = !r.ogoh; w2.textContent = r.ogoh || ''; }
+    if (r.izoh) toast("📝 Izoh saqlandi — mijozga bormadi");
     var li = (AD.suhbatlar || []).filter(function (x) { return x.id === id; })[0];
-    if (li) { li.kim = 'Operator'; li.matn = matn; li.turi = 'matn'; li.yangi = 0; }
-    if (S.view === 'asuhbat') aSuhbatChiz(true);
+    if (li) { li.kim = r.izoh ? 'Izoh' : 'Operator'; li.matn = toza; li.turi = 'matn'; li.yangi = r.javobsiz || 0; suhbatSanoq(suhbatlarSum()); }
+    if (S.view === 'asuhbat') { aSuhbatChiz(true); aSuhbatHolat(); }
   }).catch(function (e) {
     AD.sband = false; AD.suhbatKut = null; haptic('err'); toast(e.message);
     var t2 = $('#achm');
     if (t2 && !t2.value) { t2.value = matn; boyiga(t2); }
     if (S.view === 'asuhbat') aSuhbatChiz(false);
   });
+}
+
+/** «Javob shart emas»: mijozning javob kutayotgan xabarlari yopiladi (guruhda 👌), yozishmada izoh qoladi. */
+function aSuhbatYop(id) {
+  if (AD.sband) return;
+  AD.sband = true;
+  api('a_suhbat_yop', { id: id }).then(function (r) {
+    AD.sband = false;
+    if (AD.suhbat && AD.suhbat.mijoz.id === id) { AD.suhbat.xabarlar = r.xabarlar || []; AD.suhbat.javobsiz = 0; AD.suhbatSig = chatSig(AD.suhbat.xabarlar); }
+    var li = (AD.suhbatlar || []).filter(function (x) { return x.id === id; })[0];
+    if (li) { li.yangi = 0; if (r.n) { li.kim = 'Izoh'; li.matn = r.n + " ta xabar «javob shart emas» deb yopildi"; li.turi = 'matn'; } suhbatSanoq(suhbatlarSum()); }
+    haptic('ok'); toast(r.n ? '✓ Yopildi: javob shart emas' : "Javob kutayotgan xabar yo'q");
+    if (S.view === 'asuhbat') { aSuhbatChiz(true); aSuhbatHolat(); }
+  }).catch(function (e) { AD.sband = false; haptic('err'); toast(e.message); });
 }
 
 /* ---------- Boshqaruv → Xabarlar: mijozlarga xabar tarqatish ---------- */
@@ -2714,6 +2762,7 @@ function demoAdmin() {
       bepul_yetkazish: '200000', olib_ketish_yoqilgan: 'Ha', olib_ketish_manzili: 'Toshkent (namuna manzil)', viloyat_yoqilgan: 'Ha', viloyat_narxi: '', naqd_yoqilgan: 'Ha', karta_yoqilgan: 'Ha',
       karta_raqam: '8600 0000 0000 0000', karta_egasi: 'Namuna', click_yoqilgan: 'Ha', payme_yoqilgan: 'Ha', ulgurji_min_pochka: '5', ulgurji_min_summa: '', adminlar: '' }, click: true, payme: true }
   };
+  demoA.orders.forEach(function (o) { var c = demoA.cust.filter(function (x) { return x.ism === o.ism; })[0]; if (c) o.tgid = c.id; });
   return demoA;
 }
 function demoAdminApi(a, p) {
@@ -2828,6 +2877,7 @@ document.addEventListener('click', function (e) {
   if (t.dataset.sid) { AD.sid = String(t.dataset.sid); AD.suhbatKut = null; go('asuhbat'); return; }
   if (t.dataset.sorder !== undefined) { AD.tab = 'orders'; AD.q = t.dataset.sorder; AD.holat = ''; AD.orders = null; go('admin'); return; }
   if (t.dataset.tj) { matnQosh($('#achm'), t.dataset.tj); return; }
+  if (t.dataset.syop) { aSuhbatYop(String(t.dataset.syop)); return; }
   if (t.id === 'achs') { aSuhbatYoz(); return; }
   if (t.dataset.xnew) { if (!AD.xd || AD.xd.aud.tur === 'bitta') AD.xd = xabarDraft(); AD.xaud = null; go('axabar'); return; }
   if (t.dataset.xbitta) { var xb = t.dataset.xbitta.split('|'); AD.xd = xabarDraft({ tur: 'bitta', id: xb[0], ism: xb.slice(1).join('|') }); go('axabar'); return; }
@@ -2964,14 +3014,17 @@ function demoVaqt(min) {
   var d = new Date(Date.now() - min * 60000), z = function (n) { return String(n).padStart(2, '0'); };
   return { v: z(d.getDate()) + '.' + z(d.getMonth() + 1) + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()), ts: d.getTime() };
 }
-function demoX(k, t, min, op, turi) { var w = demoVaqt(min); return { k: k, t: t, turi: turi || 'matn', v: w.v, ts: w.ts, op: op || '' }; }
+function demoX(k, t, min, op, turi, jk) { var w = demoVaqt(min), x = { k: k, t: t, turi: turi || 'matn', v: w.v, ts: w.ts, op: op || '' }; if (jk) x.jk = true; return x; }
+/** Namuna: mijoz savollari «javob berildi» (yoki «javob shart emas»). */
+function demoJavobBerildi(s, id) { var n = s.oq[id] || 0; (s[id] || []).forEach(function (x) { delete x.jk; }); s.oq[id] = 0; return n; }
 var DEMO_SUH = null, DEMO_XB = [];
 function demoSuh() {
   if (DEMO_SUH) return DEMO_SUH;
   DEMO_SUH = { demo: [], oq: { d2: 1, d1: 2 },
     d2: [demoX('m', "Assalomu alaykum! Bodomning 1 kg lik qadog'i bormi?", 95), demoX('o', 'Vaalaykum assalom, {ism}! Hozircha 250 ml banka bor, katta qadoq tez orada chiqadi.', 80, 'Operator'),
-      demoX('m', 'Rahmat. Unda 4 ta banka olaman, bugun yetkazib bera olasizlarmi?', 6)],
-    d1: [demoX('m', "Ulgurji narxlar qachon ochiladi? Do'kon arizasini yubordim.", 40), demoX('m', '[rasm]', 39, '', 'rasm')] };
+      demoX('i', "Doimiy mijoz — katta qadoq chiqqanda birinchi bo'lib xabar beramiz.", 79, 'Operator'),
+      demoX('m', 'Rahmat. Unda 4 ta banka olaman, bugun yetkazib bera olasizlarmi?', 6, '', '', true)],
+    d1: [demoX('m', "Ulgurji narxlar qachon ochiladi? Do'kon arizasini yubordim.", 40, '', '', true), demoX('m', '[rasm]', 39, '', 'rasm', true)] };
   return DEMO_SUH;
 }
 function demoSuhSanoq() { var s = demoSuh(); return Object.keys(s.oq).reduce(function (t, k) { return t + s.oq[k]; }, 0); }
@@ -2988,22 +3041,27 @@ function demoSuhApi(a, p, A) {
   if (a === 'a_suhbatlar') {
     return A.cust.filter(function (y) { return s[y.id] && s[y.id].length; }).map(function (y) {
       var l = s[y.id], o = l[l.length - 1];
-      return { id: y.id, ism: y.ism, kim: o.k === 'm' ? 'Mijoz' : o.k === 'o' ? 'Operator' : 'Bot', matn: o.t, turi: o.turi, v: o.v, ts: o.ts, yangi: s.oq[y.id] || 0 };
+      return { id: y.id, ism: y.ism, kim: o.k === 'm' ? 'Mijoz' : o.k === 'o' ? 'Operator' : o.k === 'i' ? 'Izoh' : 'Bot', matn: o.t, turi: o.turi, v: o.v, ts: o.ts, yangi: s.oq[y.id] || 0 };
     }).sort(function (y, z) { return (z.yangi ? 1 : 0) - (y.yangi ? 1 : 0) || z.ts - y.ts; });
   }
   if (a === 'a_suhbat') {
     c = A.cust.filter(function (y) { return y.id === p.id; })[0];
     if (!c) throw new Error('Mijoz topilmadi');
-    s.oq[p.id] = 0;
-    return { mijoz: { id: c.id, ism: c.ism, user: c.user, tel: c.tel, turi: c.turi, holat: c.holat || '', soni: c.soni }, xabarlar: s[p.id] || [] };
+    return { mijoz: { id: c.id, ism: c.ism, user: c.user, tel: c.tel, turi: c.turi, holat: c.holat || '', soni: c.soni }, xabarlar: s[p.id] || [], javobsiz: s.oq[p.id] || 0 };
   }
   if (a === 'a_suhbat_yoz') {
-    var mt = String(p.matn || '').trim();
+    var mt = String(p.matn || '').trim(), izh = /^\/\//.test(mt), tz = izh ? mt.replace(/^\/\/\s*/, '') : mt;
     if (!mt) throw new Error('Javob matnini yozing');
-    if (/^\/\//.test(mt)) throw new Error('«//» bilan boshlangan ichki izohni guruhda yozing: paneldan yozilgan javob mijozga boradi');
-    (s[p.id] = s[p.id] || []).push(demoX('o', mt, 0, 'Operator'));
-    s.oq[p.id] = 0;
-    return { xabarlar: s[p.id], ogoh: '' };
+    if (izh && !tz) throw new Error('Izoh matnini yozing');
+    (s[p.id] = s[p.id] || []).push(demoX(izh ? 'i' : 'o', tz, 0, 'Operator'));
+    if (izh) return { xabarlar: s[p.id], izoh: true, javobsiz: s.oq[p.id] || 0, ogoh: '' };
+    demoJavobBerildi(s, p.id);
+    return { xabarlar: s[p.id], javobsiz: 0, ogoh: '' };
+  }
+  if (a === 'a_suhbat_yop') {
+    var yn = demoJavobBerildi(s, p.id);
+    if (yn) (s[p.id] = s[p.id] || []).push(demoX('i', yn + " ta xabar «javob shart emas» deb yopildi", 0, 'Operator'));
+    return { n: yn, xabarlar: s[p.id] || [], javobsiz: 0 };
   }
   if (a === 'a_xabar_aud') {
     return { hamma: 124, xaridor: 58, xaridsiz: 66, dokon: 7, uzoq: 31, savat: 12, kutish: 9, yetmaydi: 4,
@@ -3031,7 +3089,7 @@ function demoSuhApi(a, p, A) {
       tugma: tg2 + (t.matn ? ' «' + t.matn + '»' : ''), holat: bitta ? 'Tugadi' : 'Yuborilmoqda', jami: jami, yub: bitta ? 1 : Math.min(jami, 25), yetdi: bitta ? 1 : Math.min(jami, 25),
       yetmadi: 0, blok: 0, tug: bitta ? demoVaqt(0).v : '', bitta: bitta };
     DEMO_XB.unshift(nx);
-    if (bitta) (s[ad.id] = s[ad.id] || []).push(demoX('o', matn, 0, 'Admin'));
+    if (bitta) { (s[ad.id] = s[ad.id] || []).push(demoX('o', matn, 0, 'Admin')); demoJavobBerildi(s, ad.id); }
     return { id: nx.id, jami: jami, promo: kod, xabar: nx };
   }
   if (a === 'a_xabar_holat') {
@@ -3057,7 +3115,8 @@ function demoChatYoz(p) {
   s.demo.push(demoX('m', mt, 0));
   if (/buyurtma\S*\s+(qayerda|qachon)/i.test(mt)) {
     var fo = demoOrders.filter(function (o) { return ['Yangi', 'Tasdiqlandi', "Yo'lda"].indexOf(o.holat) >= 0; }).slice(0, 3);
-    s.demo.push(demoX('b', fo.length ? fo.map(function (o) { return '📦 №' + o.no + ' · ' + o.holat; }).join('\n') : "Hozir faol buyurtmangiz yo'q. Operator tez orada javob beradi.", 0));
+    s.demo.push(demoX('b', fo.length ? fo.map(function (o) { return '📦 №' + o.no + ' · ' + o.holat; }).join('\n') + '\n\nSavolingiz operatorga ham yetkazildi.'
+      : "Hozir faol buyurtmangiz yo'q. Savolingiz operatorga yetkazildi — tez orada javob beradi.", 0));
   } else if (!s.izoh) {
     s.izoh = true;
     s.demo.push(demoX('b', "Namuna rejim: haqiqiy do'konda xabaringiz operatorga boradi, javobi shu yerda va bot chatida keladi.", 0));
