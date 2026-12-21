@@ -361,6 +361,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .ta-r .name{font-size:14.5px}
 .ta-s{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
 .ta-s b{color:var(--ink);font-weight:600}
+.ta-v{margin:-4px 0 10px}
 .prm{gap:4px}
 .prm .oline b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;font-size:15px}
 .ckl{display:flex;flex-direction:column;max-height:250px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:4px 12px;background:var(--card)}
@@ -369,6 +370,88 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .ckl input{width:20px;height:20px;accent-color:var(--green);flex:none}
 .fld select{appearance:auto}
 span.lb{display:block;font-weight:600;font-size:14px;margin:0 0 8px}
+/* suhbat */
+.chb{right:64px}
+.chb .badge{top:-4px;left:auto;right:-4px}
+.brand{padding-right:110px}
+body.chat-v{padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
+body.chat-v main{display:flex;flex-direction:column;min-height:calc(100vh - 166px - env(safe-area-inset-bottom))}
+body.chat-v .ch-l{flex:1 0 auto}
+body.yoz .tabs{display:none}
+body.yoz .ch-in{bottom:env(safe-area-inset-bottom)}
+.ch-sub{margin:-6px 0 4px}
+.ch-l{display:flex;flex-direction:column;gap:6px;padding:6px 0 12px;min-height:120px}
+.bb{max-width:84%;padding:8px 12px 5px;border-radius:16px;font-size:14.5px;line-height:1.45;overflow-wrap:anywhere;box-shadow:var(--shadow)}
+.bb .bt{display:block;white-space:pre-wrap}
+.bb .bw{display:block;font-size:12px;font-weight:700;margin-bottom:2px;opacity:.85}
+.bb .bv{display:block;font-size:11px;opacity:.7;text-align:right;margin-top:1px}
+.bb.me{align-self:flex-end;background:var(--green);color:#fff;border-bottom-right-radius:6px}
+.bb.siz{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
+.bb.bot{align-self:flex-start;background:var(--gold-soft);color:var(--gold-ink);border-bottom-left-radius:6px}
+.bb.kut{opacity:.6}
+.ch-d{align-self:center;font-size:12px;font-weight:600;color:var(--muted);background:var(--chip);border-radius:999px;padding:3px 10px;margin:6px 0 2px}
+.ch-e{text-align:center;color:var(--muted);font-size:14px;line-height:1.5;padding:24px 12px 8px}
+.ch-e b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.ch-in{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 66px);z-index:4;background:var(--bg);margin:0 -16px;padding:8px 16px 6px;border-top:1px solid var(--line)}
+.ch-in .warn{margin:0 0 6px}
+.ch-f{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+.ch-f textarea{display:block;width:100%;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:11px 12px;min-height:46px;max-height:140px;font-size:16px;line-height:1.35;resize:none;color:var(--ink)}
+.ch-f textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.ch-s{width:48px;height:46px;border-radius:14px;border:0;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;padding:0}
+.ch-s svg{width:22px;height:22px}
+.ch-q{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 8px;padding:0 16px;scrollbar-width:none}
+.ch-q::-webkit-scrollbar{display:none}
+.ch-q button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:36px;padding:0 12px;font-size:13px;font-weight:600;color:var(--ink)}
+.ch-k{display:flex;align-items:center;gap:6px;background:var(--gold-soft);color:var(--gold-ink);border-radius:12px;padding:4px 4px 4px 12px;font-size:13px;font-weight:600;margin-bottom:8px}
+.ch-k span{flex:1;min-width:0}
+.ch-k button{border:0;background:none;color:inherit;width:36px;height:36px;font-size:20px;line-height:1;flex:none}
+.qcta{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--r);padding:12px 14px;text-align:left;min-height:58px}
+.qcta svg{width:24px;height:24px;flex:none;color:var(--green)}
+.dark .qcta svg{color:#8FE0A0}
+.qcta>span{display:flex;flex-direction:column;gap:2px}
+.qcta b{font-size:15px}
+.qcta span span{font-size:12.5px;color:var(--muted);line-height:1.35}
+/* panel: suhbatlar */
+.sl{display:flex;flex-direction:column;gap:8px}
+.sl-i{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;color:var(--ink);min-height:64px}
+.sl-i.yangi{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.av{width:44px;height:44px;border-radius:50%;background:var(--chip);color:var(--green);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px}
+.dark .av{color:#8FE0A0}
+.sl-t{min-width:0;display:flex;flex-direction:column;gap:2px}
+.sl-t b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-t span{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-i.yangi .sl-t span{color:var(--ink);font-weight:500}
+.sl-r{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:12px;color:var(--muted);white-space:nowrap}
+.ash{margin-bottom:8px}
+.ash .oline b{font-size:17px}
+.ash .acts .btn{min-height:40px;font-size:14px;padding:0 12px}
+/* panel: xabarlar */
+.chips.wrap{flex-wrap:wrap;overflow:visible;margin:0 0 8px;padding:0}
+.xb-iz{margin:-4px 0 12px}
+.xb-t{font-size:14px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;max-height:4.4em;overflow:hidden}
+.prog{height:8px;border-radius:4px;background:var(--chip);overflow:hidden;margin-top:4px}
+.prog s{display:block;height:100%;background:var(--green);border-radius:4px;transition:width .4s}
+.xs{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.xs b{color:var(--ink)}
+.mtools{display:flex;align-items:center;gap:8px;margin:-8px 0 14px;flex-wrap:wrap}
+.mtools button{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:36px;padding:0 10px;font-size:13px;font-weight:600;color:var(--ink)}
+.cnt2{margin-left:auto;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cnt2.ort{color:var(--danger);font-weight:700}
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.rgrid button{aspect-ratio:1/1;border:2px solid var(--line);border-radius:12px;padding:0;overflow:hidden;background:var(--chip);display:flex;align-items:center;justify-content:center}
+.rgrid button[aria-pressed="true"]{border-color:var(--green);box-shadow:0 0 0 2px var(--green)}
+.rgrid img{width:100%;height:100%;object-fit:cover;display:block}
+.rgrid .no{font-size:12px;font-weight:600;color:var(--muted)}
+.swr{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-weight:600;font-size:14.5px;cursor:pointer}
+.swr input{width:22px;height:22px;accent-color:var(--green);flex:none}
+.xb-p{background:#D5E3CB;border-radius:14px;padding:12px;display:flex;flex-direction:column;align-items:flex-start}
+.dark .xb-p{background:#0E2214}
+.xb-m{background:#fff;color:#10251A;border-radius:14px 14px 14px 6px;max-width:94%;overflow:hidden;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.dark .xb-m{background:#1E3A28;color:#F3EEDB}
+.xb-m img{display:block;width:100%;max-height:240px;object-fit:cover}
+.xb-m .xt{padding:8px 12px 10px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.xb-b{margin-top:4px;width:94%;text-align:center;background:rgba(255,255,255,.72);border-radius:10px;padding:9px;font-size:14px;font-weight:600;color:#2A6B9C}
+.dark .xb-b{background:rgba(255,255,255,.08);color:#8CC4F0}
 @media (prefers-reduced-motion: reduce){.spin{animation:none}.toast{transition:none}.zm-track.an,.zm-s img.an,.gal-dots i{transition:none}}
 @media (min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))} main{max-width:760px;margin:0 auto}.rel{grid-auto-columns:30%}.gal-s{aspect-ratio:4/3}.gal-s img{object-fit:contain}}
 </style>
@@ -376,6 +459,7 @@ span.lb{display:block;font-weight:600;font-size:14px;margin:0 0 8px}
 <body>
 <div class="hdr">
   <button type="button" class="thm" id="thm" aria-label="Ko'rinish: avtomatik"></button>
+  <button type="button" class="thm chb" id="chb" aria-label="Operator bilan suhbat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 20.5l1.5-5A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01"/></svg><span class="badge" id="chbadge" hidden>0</span></button>
   <div class="brand">
     <img src="data:image/webp;base64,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" alt="Chimdim logotipi" width="73" height="58">
     <div class="t"><b>Chimdim</b><span>Bir chimdim — maza qildim!</span></div>
@@ -418,7 +502,8 @@ var SP = String((INTG && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || 
 
 var S = { d: null, rejim: 'chakana', cart: { chakana: {}, ulgurji: {} }, view: 'katalog', stack: [], form: {}, last: null, orders: null, busy: false,
   pid: null, pidStack: [], galI: 0, iz: {}, izForm: {}, filtr: '', qidir: '', bahoNo: null, bahoF: {}, bahoMa: null, bahoTayyor: null,
-  promo: null, promoKut: '', promoMatn: '', promoOch: false, promoXato: '', promoBusy: false, promoUrindi: false };
+  promo: null, promoKut: '', promoMatn: '', promoOch: false, promoXato: '', promoBusy: false, promoUrindi: false,
+  chat: null, chatKut: null, chatKont: null, chatMatn: '', chatSig: '', chatBand: false, chatRuxsat: false };
 var FAV = [];
 
 /* ---------- kun / tun rejimi: Avto (Telegram mavzusi) → Tun → Kun ---------- */
@@ -610,10 +695,20 @@ function cloud() { return INTG && tg.CloudStorage && tg.isVersionAtLeast && tg.i
 function favYukla() {
   try { FAV = (JSON.parse(localStorage.getItem('chimdim_fav_' + uid()) || '[]') || []).map(String); } catch (e) { FAV = []; }
   var c = cloud();
-  if (c) c.getItem('fav', function (err, val) {
-    if (err || !val) return;
-    try { var a = JSON.parse(val); if (Array.isArray(a)) { FAV = a.map(String); favSaqla(true); if (S.view === 'katalog' || S.view === 'mahsulot') render(); } } catch (e) {}
+  if (!c) { favSinx(); return; }
+  c.getItem('fav', function (err, val) {
+    if (!err && val) {
+      try { var a = JSON.parse(val); if (Array.isArray(a)) { FAV = a.map(String); favSaqla(true); if (S.view === 'katalog' || S.view === 'mahsulot') render(); } } catch (e) {}
+    }
+    favSinx();
   });
+}
+/** Tahlil 2.2 dan boshlangan: undan oldin saqlangan sevimlilar bir marta «Saqladi» bo'lib yuboriladi (server hozirgi holatni sanaydi). */
+function favSinx() {
+  if (DEMO || !FAV.length) return;
+  var k = 'chimdim_favsinx_' + uid();
+  try { if (localStorage.getItem(k)) return; localStorage.setItem(k, '1'); } catch (e) { return; }
+  FAV.slice(-100).forEach(function (id) { ev('sevimli+', id, '', 'oldin'); });
 }
 function favSaqla(faqatShu) {
   try { localStorage.setItem('chimdim_fav_' + uid(), JSON.stringify(FAV)); } catch (e) {}
@@ -739,7 +834,8 @@ function ochMahsulot(id) {
   S.pid = p.id; S.galI = 0; go('mahsulot');
 }
 function tabsSync() {
-  var map = { katalog: 'katalog', mahsulot: 'katalog', savat: 'savat', checkout: 'savat', xarita: 'savat', done: 'savat', buyurtmalar: 'buyurtmalar', baho: 'buyurtmalar', dokon: 'katalog', admin: 'admin', aorder: 'admin', aproduct: 'admin', apromo: 'admin' };
+  var map = { katalog: 'katalog', mahsulot: 'katalog', savat: 'savat', checkout: 'savat', xarita: 'savat', done: 'savat', buyurtmalar: 'buyurtmalar', baho: 'buyurtmalar', dokon: 'katalog', admin: 'admin', aorder: 'admin', aproduct: 'admin', apromo: 'admin',
+    asuhbat: 'admin', axabar: 'admin' };
   Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function (b) {
     if (b.dataset.tab === map[S.view]) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   });
@@ -763,14 +859,34 @@ function backBtn() {
   if (S.view === 'katalog' || S.view === 'buyurtmalar' || S.view === 'admin' || (S.view === 'savat' && !S.stack.length)) tg.BackButton.hide(); else tg.BackButton.show();
 }
 
+/* ---------- davriy yangilash: faqat ochiq ekran uchun; ilova yashirin bo'lsa kutadi ---------- */
+var POLL = { h: null, n: 0 };
+function pollTox() { clearTimeout(POLL.h); POLL.h = null; POLL.n++; }
+function pollBosh(fn, ms) {
+  pollTox();
+  var n = POLL.n;
+  var tick = function () {
+    if (n !== POLL.n) return;
+    if (document.hidden) { POLL.h = setTimeout(tick, ms); return; }
+    var pr;
+    try { pr = Promise.resolve(fn()); } catch (e) { pr = Promise.resolve(); }
+    pr.catch(function () {}).then(function () { if (n === POLL.n) POLL.h = setTimeout(tick, ms); });
+  };
+  POLL.h = setTimeout(tick, ms);
+}
+
 /* ---------- ekranlar ---------- */
 function render() {
+  pollTox();
+  document.body.classList.toggle('chat-v', S.view === 'suhbat' || S.view === 'asuhbat');
+  if (S.view !== 'suhbat' && S.view !== 'asuhbat') document.body.classList.remove('yoz');
   tabsSync(); backBtn();
   var seg = $('#seg');
   seg.hidden = !(S.d && S.d.rejimlar && S.d.rejimlar.length > 1) || ['katalog', 'savat', 'mahsulot'].indexOf(S.view) < 0;
   Array.prototype.forEach.call(seg.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.rejim === S.rejim)); });
   if (S.view !== 'xarita') xaritaYop();
-  var f = { katalog: katalog, mahsulot: mahsulotView, savat: savatView, checkout: checkout, xarita: xaritaView, done: done, buyurtmalar: buyurtmalar, baho: bahoView, dokon: dokonForm, admin: adminView, aorder: aOrderView, aproduct: aProductView, apromo: aPromoEdit }[S.view] || katalog;
+  var f = { katalog: katalog, mahsulot: mahsulotView, savat: savatView, checkout: checkout, xarita: xaritaView, done: done, buyurtmalar: buyurtmalar, baho: bahoView, dokon: dokonForm, admin: adminView, aorder: aOrderView, aproduct: aProductView, apromo: aPromoEdit,
+    suhbat: suhbatView, asuhbat: aSuhbatView, axabar: aXabarEdit }[S.view] || katalog;
   f();
 }
 
@@ -872,6 +988,7 @@ function mahsulotView() {
   if (spec.length) h += '<section class="pg-sec"><h3>Ma\'lumotlar</h3><dl class="spec">' + spec.map(function (x) {
     return x[0] ? '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>' : '<div class="full"><dd>' + esc(x[1]) + '</dd></div>';
   }).join('') + '</dl></section>';
+  h += '<button type="button" class="qcta" data-ask="' + esc(p.id) + '">' + CHAT_IC + '<span><b>Savol berish</b><span>Mahsulot haqida so\'rang — operator shu yerda javob beradi</span></span></button>';
   h += '<section class="pg-sec" id="izohlar"><h3>Izohlar va baholar</h3><div id="izb"></div></section>';
   h += '<button type="button" class="share-cta" data-share="' + esc(p.id) + '">' + SHARE_IC + '<span><b>Do\'stlarga ulashing</b><span>Havolani ochgan odamga shu mahsulot ochiladi</span></span></button>' +
     '<button type="button" class="link cpy" data-copy="' + esc(p.id) + '">Havolani nusxalash</button>';
@@ -1594,7 +1711,8 @@ function buyurtmalar() {
     var acts = (online ? '<button type="button" class="btn" data-pay="' + o.no + '">To\'lash</button>' : '') +
       (o.jonli ? '<button type="button" class="btn" data-chat="1">Kuryerni xaritada ko\'rish</button>' : '') +
       (o.holat === 'Yetkazildi' && q.length ? '<button type="button" class="btn sec" data-baho="' + o.no + '">⭐ Baholash</button>' : '') +
-      (q.length ? '<button type="button" class="btn sec" data-qayta="' + o.no + '">🔁 Qayta buyurtma</button>' : '');
+      (q.length ? '<button type="button" class="btn sec" data-qayta="' + o.no + '">🔁 Qayta buyurtma</button>' : '') +
+      '<button type="button" class="btn sec" data-askno="' + o.no + '">💬 Savol</button>';
     h += '<div class="order"><div class="top"><b>№' + o.no + '</b><span class="chip ' + (cls[o.holat] || '') + '">' + esc(o.holat) + '</span></div>' +
       '<div class="sub">' + esc(o.sana) + ' · ' + esc(o.turi) + '</div><div style="font-size:14px">' + mah + '</div>' +
       '<div class="line2" style="display:flex;justify-content:space-between;align-items:center"><b>' + pul(o.jami) + ' ' + v() + '</b><span class="sub">' + esc(o.tholat) + '</span></div>' +
@@ -1653,6 +1771,142 @@ function dokonForm() {
   });
 }
 
+/* ---------- suhbat: mijoz ↔ operator (bot ichida) ---------- */
+var CHAT_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 20.5l1.5-5A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12.5 11.5h.01M16.5 11.5h.01"/></svg>';
+var SEND_IC = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.5 20.2 21 12 3.5 3.8v6.4l11 1.8-11 1.8z"/></svg>';
+var TUR_NOM = { rasm: '📷 Rasm', ovoz: '🎤 Ovozli xabar', video: '🎬 Video', gif: '🎞 GIF', audio: '🎵 Audio', stiker: '🙂 Stiker', fayl: '📎 Fayl', boshqa: '📎 Xabar' };
+var SAVOLLAR = ['📦 Buyurtmam qayerda?', '🚚 Yetkazib berish qancha turadi?', "💳 Qanday to'lasa bo'ladi?", '🏪 Ulgurji narxlar haqida'];
+/** **qalin** → qalin; {ism} → ismi (ism === null bo'lsa {ism} o'zicha qoladi). */
+function xabarHtml(t, ism) {
+  var h = esc(t).replace(/\*\*(?=\S)([\s\S]*?\S)\*\*/g, '<b>$1</b>');
+  if (ism === null) return h;
+  return h.replace(/\{ism\}/gi, esc(String(ism || '').trim().split(/\s+/)[0] || 'aziz mijoz'));
+}
+function mediaMi(x) { var t = String(x.t || ''), tur = x.turi || 'matn'; return tur !== 'matn' && (!t || t === '[' + tur + ']'); }
+function bubMatn(x, ism) {
+  var tur = x.turi || 'matn';
+  if (mediaMi(x)) return '<i>' + (TUR_NOM[tur] || TUR_NOM.boshqa) + '</i>';
+  return (tur !== 'matn' ? (TUR_NOM[tur] || TUR_NOM.boshqa).split(' ')[0] + ' ' : '') + xabarHtml(x.t, ism);
+}
+function bubQisqa(x) { return mediaMi(x) ? (TUR_NOM[x.turi] || TUR_NOM.boshqa) : String(x.t || '').replace(/\*\*/g, '').replace(/\s+/g, ' '); }
+function kunNomi(dm) {
+  var z = function (n) { return String(n).padStart(2, '0'); }, d = new Date(), b = z(d.getDate()) + '.' + z(d.getMonth() + 1);
+  d.setDate(d.getDate() - 1);
+  return dm === b ? 'Bugun' : dm === z(d.getDate()) + '.' + z(d.getMonth() + 1) ? 'Kecha' : dm;
+}
+/** Yozishma pufakchalari. rol 'mijoz': o'z xabarlari o'ngda; rol 'xodim': operator javoblari o'ngda. */
+function bubblar(list, rol, ism) {
+  var h = '', kun = '';
+  list.forEach(function (x) {
+    var v = String(x.v || ''), dm = v.slice(0, 5);
+    if (dm && dm !== kun) { kun = dm; h += '<div class="ch-d">' + esc(kunNomi(dm)) + '</div>'; }
+    var men = rol === 'mijoz' ? x.k === 'm' : x.k === 'o';
+    var kim = x.k === 'b' ? '🤖 Avtomatik javob' : rol === 'mijoz' && x.k === 'o' ? 'Chimdim' : rol === 'xodim' && x.k === 'o' ? (x.op || 'Operator') : '';
+    h += '<div class="bb ' + (x.k === 'b' ? 'bot' : men ? 'me' : 'siz') + (x.kut ? ' kut' : '') + '">' + (kim ? '<span class="bw">' + esc(kim) + '</span>' : '') +
+      '<span class="bt">' + bubMatn(x, ism) + '</span><span class="bv">' + (x.kut ? 'yuborilmoqda…' : esc(v.slice(6))) + '</span></div>';
+  });
+  return h;
+}
+function chatSig(l) { var x = l[l.length - 1]; return l.length + '|' + (x ? x.ts + x.k + String(x.t).length : ''); }
+function pastdami() { return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 160; }
+function pastgaTush() { requestAnimationFrame(function () { window.scrollTo(0, document.documentElement.scrollHeight); }); }
+function boyiga(ta) { if (!ta) return; ta.style.height = 'auto'; ta.style.height = Math.min(140, ta.scrollHeight + 2) + 'px'; }
+function sensorli() { try { return matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } }
+/** Yozish maydoni: Enter — yuborish (kompyuterda), fokusda pastki bo'limlar yashiriladi (telefon klaviaturasiga joy). */
+function yozishMaydoni(ta, yubor) {
+  ta.addEventListener('input', function () { boyiga(ta); });
+  ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && !sensorli()) { e.preventDefault(); yubor(); } });
+  ta.addEventListener('focus', function () { if (sensorli()) document.body.classList.add('yoz'); });
+  ta.addEventListener('blur', function () { document.body.classList.remove('yoz'); });
+  boyiga(ta);
+}
+function matnQosh(ta, s, qalin) {
+  if (!ta) return;
+  var a = ta.selectionStart == null ? ta.value.length : ta.selectionStart, b = ta.selectionEnd == null ? a : ta.selectionEnd;
+  var tanl = ta.value.slice(a, b), yangi = qalin ? '**' + (tanl || 'qalin matn') + '**' : s;
+  ta.value = ta.value.slice(0, a) + yangi + ta.value.slice(b);
+  ta.focus();
+  try { if (qalin && !tanl) ta.setSelectionRange(a + 2, a + 12); else ta.setSelectionRange(a + yangi.length, a + yangi.length); } catch (e) {}
+  ta.dispatchEvent(new Event('input', { bubbles: true }));
+}
+function chatBadge() {
+  var b = $('#chbadge'), c = $('#chb'), n = (S.d && S.d.suhbat && S.d.suhbat.yangi) || 0;
+  if (b) { b.hidden = !n; b.textContent = n > 9 ? '9+' : n; }
+  if (c) c.setAttribute('aria-label', 'Operator bilan suhbat' + (n ? ' — ' + n + ' ta yangi javob' : ''));
+}
+function kontMatn(k) {
+  var p = k && k.pid ? mahsulotTop(k.pid) : null;
+  return p ? 'Mahsulot: ' + p.nom : k && k.no ? 'Buyurtma №' + k.no : '';
+}
+/** Suhbatni ochish; kont — qaysi mahsulot yoki buyurtma haqida (guruhdagi xabarda ko'rinadi). */
+function chatOch(kont) {
+  if (kont) S.chatKont = kont;
+  if (S.view === 'suhbat') render(); else go('suhbat');
+}
+function suhbatView() {
+  var m = $('#view'), km = kontMatn(S.chatKont), al = (S.d && S.d.aloqa) || {};
+  cta('');
+  m.innerHTML = '<h2>Suhbat</h2><p class="muted small ch-sub">Savolingizni yozing — operator javobi shu yerda va bot chatida keladi' + (al.ish_vaqti ? '. Ish vaqti: ' + esc(al.ish_vaqti) : '') + '.</p>' +
+    '<div class="ch-l" id="chl" aria-live="polite"></div><div class="ch-in">' +
+    (km ? '<div class="ch-k"><span>📌 ' + esc(km) + '</span><button type="button" data-chkx="1" aria-label="Bog\'lanishni olib tashlash">×</button></div>' : '') +
+    '<div class="ch-q" role="group" aria-label="Tez savollar">' + SAVOLLAR.map(function (x) { return '<button type="button" data-chq="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' +
+    '<div class="ch-f"><textarea id="chm" rows="1" maxlength="1000" placeholder="Xabar yozing…" aria-label="Xabar matni">' + esc(S.chatMatn || '') + '</textarea>' +
+    '<button type="button" class="ch-s" id="chs" aria-label="Yuborish">' + SEND_IC + '</button></div></div>';
+  var ta = $('#chm');
+  ta.addEventListener('input', function () { S.chatMatn = ta.value; });
+  yozishMaydoni(ta, function () { chatYoz(); });
+  chatChiz(true);
+  chatYukla();
+  pollBosh(chatYukla, 6000);
+}
+function chatChiz(pastga) {
+  var w = $('#chl');
+  if (!w) return;
+  var yaqin = pastga || pastdami(), l = (S.chat || []).concat(S.chatKut || []);
+  if (!S.chat && !l.length) yukla(w);
+  else if (!l.length) w.innerHTML = '<div class="ch-e"><b>Savolingiz bormi?</b>Mahsulot, narx, yetkazib berish yoki buyurtmangiz haqida yozing — operator tez orada javob beradi.</div>';
+  else w.innerHTML = bubblar(l, 'mijoz', (S.d && S.d.user && S.d.user.ism) || '');
+  if (yaqin) pastgaTush();
+}
+function chatYukla() {
+  return api('chat').then(function (r) {
+    var l = r.xabarlar || [], sig = chatSig(l);
+    if (S.d && S.d.suhbat) { S.d.suhbat.yangi = 0; chatBadge(); }
+    if (S.chat && sig === S.chatSig) return;
+    var javob = function (x) { return x.k !== 'm'; };
+    if (S.chat && l.filter(javob).length > S.chat.filter(javob).length) haptic('ok');
+    S.chat = l; S.chatSig = sig;
+    if (S.view === 'suhbat') chatChiz(false);
+  }).catch(function (e) {
+    if (!S.chat) { S.chat = []; if (S.view === 'suhbat') { chatChiz(false); toast(e.message); } }
+  });
+}
+function chatYoz(matn) {
+  var ta = $('#chm');
+  matn = String(matn || (ta ? ta.value : '')).trim();
+  if (!matn) { if (ta) ta.focus(); return; }
+  if (S.chatBand) return;
+  S.chatBand = true;
+  var k = S.chatKont || {};
+  S.chatKut = [{ k: 'm', t: matn, turi: 'matn', v: '', kut: true }];
+  if (ta && ta.value.trim() === matn) { ta.value = ''; S.chatMatn = ''; boyiga(ta); }
+  chatChiz(true);
+  // Havoladan ochilganda bot javobni Telegram'da ham yubora olishi uchun ruxsat so'raladi (rad etilsa ham xabar ketadi)
+  (S.chatRuxsat ? Promise.resolve(true) : yozishRuxsati()).then(function () {
+    S.chatRuxsat = true;
+    return api('chat_yoz', { matn: matn, pid: k.pid || '', no: k.no || '' });
+  }).then(function (r) {
+    S.chatBand = false; S.chatKut = null; S.chatKont = null;
+    S.chat = r.xabarlar || []; S.chatSig = chatSig(S.chat); haptic('ok');
+    if (S.view === 'suhbat') { var kk = $('.ch-k'); if (kk) kk.parentNode.removeChild(kk); chatChiz(true); }
+  }).catch(function (e) {
+    S.chatBand = false; S.chatKut = null; haptic('err'); toast((e && e.message) || 'Yuborilmadi');
+    var t2 = $('#chm');
+    if (t2 && !t2.value) { t2.value = matn; S.chatMatn = matn; boyiga(t2); }
+    if (S.view === 'suhbat') chatChiz(false);
+  });
+}
+
 /* ---------- boshqaruv paneli (faqat xodimlar: buyurtmalar guruhi a'zolari) ---------- */
 var AD = { tab: 'stat', davr: 'bugun', holat: '', q: '', ctur: '', cq: '', stat: null, orders: null, products: null, customers: null, settings: null, order: null, edit: null, meta: null,
   kun: 7, tahlil: null, tYangi: false, promolar: null, pedit: null, peditEski: '' };
@@ -1669,7 +1923,7 @@ function openLink(u) { if (INTG && tg.openLink) tg.openLink(u); else window.open
 function openMap(lok) { var a = String(lok).split(','); openLink('https://yandex.uz/maps/?pt=' + encodeURIComponent(a[1]) + ',' + encodeURIComponent(a[0]) + '&z=17&l=map'); }
 function openTg(user) { var u = 'https://t.me/' + encodeURIComponent(user); if (INTG && tg.openTelegramLink) tg.openTelegramLink(u); else openLink(u); }
 function adminBadge() {
-  var b = $('#abadge'), n = AD.meta ? (AD.meta.yangi || 0) + (AD.meta.arizalar || 0) : 0;
+  var b = $('#abadge'), n = AD.meta ? (AD.meta.yangi || 0) + (AD.meta.arizalar || 0) + (AD.meta.suhbat || 0) : 0;
   if (b) { b.hidden = !n; b.textContent = n > 99 ? '99+' : n; }
 }
 function adminMeta(cb) {
@@ -1683,16 +1937,20 @@ function kpi(t, val, sub) { return '<div class="kpi"><span>' + t + '</span><b>' 
 function adminView() {
   var m = $('#view');
   cta('');
-  var tabs = [['stat', 'Statistika'], ['tahlil', 'Tahlil'], ['orders', 'Buyurtmalar'], ['products', 'Mahsulotlar'], ['customers', 'Mijozlar'], ['promo', 'Promo kodlar']];
+  pollTox();
+  var tabs = [['stat', 'Statistika'], ['tahlil', 'Tahlil'], ['orders', 'Buyurtmalar'], ['suhbat', 'Suhbatlar'], ['products', 'Mahsulotlar'], ['customers', 'Mijozlar']];
+  if (isAdmin()) tabs.push(['xabar', 'Xabarlar']);
+  tabs.push(['promo', 'Promo kodlar']);
   if (isAdmin()) tabs.push(['settings', 'Sozlamalar']);
   if (!tabs.some(function (t) { return t[0] === AD.tab; })) AD.tab = 'stat';
   var meta = AD.meta || {};
   m.innerHTML = '<h2>Boshqaruv</h2><div class="chips" role="tablist" aria-label="Boshqaruv bo\'limlari">' + tabs.map(function (t) {
-    var n = t[0] === 'orders' ? meta.yangi : t[0] === 'customers' ? meta.arizalar : 0;
+    var n = t[0] === 'orders' ? meta.yangi : t[0] === 'customers' ? meta.arizalar : t[0] === 'suhbat' ? meta.suhbat : 0;
     return '<button type="button" role="tab" class="chipbtn" data-atab="' + t[0] + '" aria-selected="' + (AD.tab === t[0]) + '">' + t[1] + (n ? ' <span class="cnt">' + n + '</span>' : '') + '</button>';
   }).join('') + '</div><div id="apane"></div>';
   if (!AD.meta) adminMeta(function () { if (S.view === 'admin') adminView(); });
-  ({ stat: aStatView, tahlil: aTahlilView, orders: aOrdersView, products: aProductsView, customers: aCustomersView, promo: aPromoView, settings: aSettingsView })[AD.tab]();
+  ({ stat: aStatView, tahlil: aTahlilView, orders: aOrdersView, suhbat: aSuhbatlarView, products: aProductsView, customers: aCustomersView, xabar: aXabarlarView,
+    promo: aPromoView, settings: aSettingsView })[AD.tab]();
 }
 
 /* ---------- Boshqaruv → Tahlil: xaridor yo'li, mahsulotlar, qidiruvlar, promo kodlar ---------- */
@@ -1702,7 +1960,7 @@ function aTahlilView() {
   if (!p) return;
   var top = '<div class="chips small">' + [[7, '7 kun'], [30, '30 kun'], [90, '90 kun']].map(function (d) {
     return '<button type="button" class="chipbtn" data-kun="' + d[0] + '" aria-pressed="' + (AD.kun === d[0]) + '">' + d[1] + '</button>';
-  }).join('') + '</div>';
+  }).join('') + '<button type="button" class="chipbtn" data-tyangi="1" aria-label="Tahlilni yangilash">↻ Yangilash</button></div>';
   if (!AD.tahlil || AD.tahlil.kun !== AD.kun) {
     p.innerHTML = top + '<div id="tbody"></div>';
     yukla($('#tbody'));
@@ -1711,13 +1969,13 @@ function aTahlilView() {
     return;
   }
   var t = AD.tahlil, b = t.buyurtma, vr = t.voronka, bosh = vr[0].n;
-  var h = top + '<div class="kpis">' + kpi('Buyurtmalar', b.soni + ' ta', b.bekor ? b.bekor + ' ta bekor qilingan' : '') + kpi('Tushum', pul(b.summa) + ' ' + v(), '') +
+  var h = top + (t.vaqt ? '<p class="muted small ta-v">' + esc(t.vaqt) + ' holatiga' + (t.boshiDavrda ? ' · harakatlar ' + esc(t.boshi) + ' dan beri yig\'ilmoqda' : '') + '</p>' : '') + '<div class="kpis">' + kpi('Buyurtmalar', b.soni + ' ta', b.bekor ? b.bekor + ' ta bekor qilingan' : '') + kpi('Tushum', pul(b.summa) + ' ' + v(), '') +
     kpi('Konversiya', foiz1(vr[4].n, bosh), 'ochganlardan buyurtma berganlar') + kpi('Promo chegirmalar', pul(b.chegirma) + ' ' + v(), '') + '</div>';
   h += '<section class="box"><h3>Xaridor yo\'li</h3><div class="fn">' + vr.map(function (x, i) {
     var w = bosh ? Math.min(100, Math.round(x.n * 100 / bosh)) : 0;
     return '<div class="fn-r"><span>' + esc(x.nom) + '</span><b>' + x.n + (i && bosh ? ' <small class="muted">· ' + foiz1(x.n, bosh) + '</small>' : '') + '</b><i><s style="width:' + (x.n ? Math.max(2, w) : 0) + '%"></s></i></div>';
-  }).join('') + '</div><p class="muted small">Har bosqichdagi odamlar soni: bir kishi bir marta sanaladi.</p></section>';
-  h += '<section class="box"><h3>Mahsulotlar</h3>' + (t.mahsulotlar.length ? '<div class="ta">' + t.mahsulotlar.map(function (x) {
+  }).join('') + '</div><p class="muted small">Har bosqichdagi odamlar soni: bir kishi bir marta sanaladi. Buyurtmalar ham shu yerda faqat kuzatuv boshlangandan keyingilari.</p></section>';
+  h += '<section class="box"><h3>Mahsulotlar</h3><p class="muted small" style="margin:-4px 0 4px">Ko\'rildi — mahsulot sahifasi necha marta ochilgani · Saqlandi — hozir sevimlilarida saqlab turgan odamlar · Sotildi — davrdagi buyurtmalar.</p>' + (t.mahsulotlar.length ? '<div class="ta">' + t.mahsulotlar.map(function (x) {
     return '<div class="ta-r"><div class="name">' + esc(x.nom) + '</div><div class="ta-s"><span>👁 Ko\'rildi <b>' + x.korish + '</b></span><span>🛒 Savatga <b>' + x.savat + '</b></span>' +
       '<span>♥ Saqlandi <b>' + x.saqladi + '</b></span><span>📤 Ulashildi <b>' + x.ulash + '</b></span><span>✅ Sotildi <b>' + x.sotildi + '</b>' + (x.summa ? ' · ' + pul(x.summa) + ' ' + v() : '') + '</span></div></div>';
   }).join('') + '</div>' : '<p class="muted">Bu davrda ma\'lumot yo\'q.</p>') + '</section>';
@@ -1727,7 +1985,7 @@ function aTahlilView() {
   h += '<section class="box"><h3>Promo kodlar</h3>' + (t.promo.length ? '<table class="tbl"><tbody>' + t.promo.map(function (x) {
     return '<tr><td><b>' + esc(x.kod) + '</b><div class="sub">' + x.soni + ' ta buyurtma · ' + pul(x.summa) + ' ' + v() + '</div></td><td class="r">−' + pul(x.chegirma) + '</td></tr>';
   }).join('') + '</tbody></table>' : '<p class="muted">Bu davrda promo kod ishlatilmagan.</p>') + '</section>';
-  h += '<button type="button" class="btn sec wide" data-tyangi="1">Yangilash</button><p class="muted small">Do\'kondagi harakatlar 2.2 versiyadan boshlab yig\'iladi. Hammasi jadvalning «Hodisalar» varag\'ida ham bor.</p>';
+  h += '<p class="muted small">Do\'kondagi harakatlar ' + (t.boshi ? esc(t.boshi) + ' dan' : '2.2 versiyadan') + ' boshlab yig\'iladi; ro\'yxat har daqiqada yangilanadi. Hammasi jadvalning «Hodisalar» varag\'ida ham bor.</p>';
   p.innerHTML = h;
 }
 
@@ -2034,6 +2292,9 @@ function drawCustomers() {
     var btn = x.turi === "Do'kon (kutilmoqda)" ? '<button type="button" class="btn" data-cset="' + esc(x.id) + '|Do\'kon">Tasdiqlash</button><button type="button" class="btn danger" data-cset="' + esc(x.id) + '|Chakana">Rad etish</button>'
       : x.turi === "Do'kon" ? '<button type="button" class="btn sec" data-cset="' + esc(x.id) + '|Chakana">Chakanaga o\'tkazish</button>'
         : '<button type="button" class="btn sec" data-cset="' + esc(x.id) + '|Do\'kon">Do\'kon qilish</button>';
+    var blok = x.holat === 'Botni bloklagan' || x.holat === 'Bot yoza olmaydi';
+    btn += '<button type="button" class="btn sec" data-sid="' + esc(x.id) + '">💬 Suhbat</button>' +
+      (isAdmin() && !blok ? '<button type="button" class="btn sec" data-xbitta="' + esc(x.id + '|' + (x.ism || '')) + '">✉️ Xabar</button>' : '');
     return '<div class="order"><div class="top"><b>' + esc(x.dokon || x.ism) + '</b><span class="chip ' + (cls[x.turi] || '') + '">' + esc(x.turi) + '</span></div>' +
       '<div class="sub">' + esc(x.ism) + (x.user ? ' · @' + esc(x.user) : '') + (x.tel ? ' · ' + esc(x.tel) : '') + '</div>' +
       (x.dmanzil ? '<div class="sub">' + esc(x.dmanzil) + '</div>' : '') +
@@ -2089,6 +2350,337 @@ function saveSettings() {
   }).catch(function (e) { S.busy = false; xato(e.message); });
 }
 
+/* ---------- Boshqaruv → Suhbatlar ---------- */
+var TEZ_JAVOB = ['Assalomu alaykum! ', 'Buyurtmangiz qabul qilindi ✅', "Kuryer yo'lda 🛵", 'Rahmat! 🙏'];
+function suhbatSanoq(n) {
+  if (!AD.meta) return;
+  AD.meta.suhbat = n; adminBadge();
+  var c = document.querySelector('[data-atab="suhbat"]');
+  if (c) c.innerHTML = 'Suhbatlar' + (n ? ' <span class="cnt">' + n + '</span>' : '');
+}
+function aSuhbatlarView() {
+  var p = $('#apane');
+  if (!p) return;
+  p.innerHTML = '<div class="pnote" style="margin:0 0 12px">💬 Mijoz botga yozsa yoki do\'kondagi «Savol berish»ni bossa — xabar shu yerda va buyurtmalar guruhida chiqadi. Guruhda o\'sha xabarga «Reply» qilib yozsangiz ham javob mijozga boradi; «//» bilan boshlangan javob — faqat xodimlar uchun izoh.</div><div id="slist"></div>';
+  if (AD.suhbatlar) suhbatlarChiz(); else yukla($('#slist'));
+  suhbatlarYukla();
+  pollBosh(suhbatlarYukla, 12000);
+}
+function suhbatlarYukla() {
+  return api('a_suhbatlar').then(function (r) {
+    AD.suhbatlar = r;
+    suhbatSanoq(r.reduce(function (t, x) { return t + (x.yangi || 0); }, 0));
+    suhbatlarChiz();
+  }).catch(function (e) { if (!AD.suhbatlar && S.view === 'admin' && AD.tab === 'suhbat') xatoKor($('#slist'), e); });
+}
+function suhbatlarChiz() {
+  var w = $('#slist'), l = AD.suhbatlar;
+  if (!w || !l || S.view !== 'admin' || AD.tab !== 'suhbat') return;
+  if (!l.length) { w.innerHTML = '<div class="empty">Hali suhbat yo\'q. Mijoz yozganda shu yerda ko\'rinadi.</div>'; return; }
+  w.innerHTML = '<div class="sl">' + l.map(function (x) {
+    var old = x.kim === 'Operator' ? 'Operator: ' : x.kim === 'Bot' ? '🤖 ' : '', kn = kunNomi(String(x.v || '').slice(0, 5));
+    return '<button type="button" class="sl-i' + (x.yangi ? ' yangi' : '') + '" data-sid="' + esc(x.id) + '">' +
+      '<span class="av" aria-hidden="true">' + esc((String(x.ism || '').trim().charAt(0) || '?').toUpperCase()) + '</span>' +
+      '<span class="sl-t"><b>' + esc(x.ism || 'ID ' + x.id) + '</b><span>' + esc(old + bubQisqa({ t: x.matn, turi: x.turi }).replace(/\{ism\}/gi, String(x.ism || '').trim().split(/\s+/)[0] || 'aziz mijoz')) + '</span></span>' +
+      '<span class="sl-r">' + esc(kn === 'Bugun' ? String(x.v).slice(6) : kn) + (x.yangi ? '<span class="cnt" aria-label="' + x.yangi + ' ta javobsiz">' + x.yangi + '</span>' : '') + '</span></button>';
+  }).join('') + '</div>';
+}
+function aSuhbatView() {
+  var m = $('#view');
+  cta('');
+  if (!(AD.suhbat && AD.suhbat.mijoz.id === AD.sid)) { AD.suhbat = null; AD.suhbatSig = ''; }
+  m.innerHTML = '<div id="ash"></div><div class="ch-l" id="achl" aria-live="polite"></div><div class="ch-in"><p class="warn" id="achw" hidden></p>' +
+    '<div class="ch-q" role="group" aria-label="Tez javoblar">' + TEZ_JAVOB.map(function (x) { return '<button type="button" data-tj="' + esc(x) + '">' + esc(x.trim()) + '</button>'; }).join('') + '</div>' +
+    '<div class="ch-f"><textarea id="achm" rows="1" maxlength="3500" placeholder="Javob yozing…" aria-label="Javob matni"></textarea>' +
+    '<button type="button" class="ch-s" id="achs" aria-label="Javobni yuborish">' + SEND_IC + '</button></div></div>';
+  yozishMaydoni($('#achm'), aSuhbatYoz);
+  aSuhbatBosh(); aSuhbatChiz(true);
+  aSuhbatYukla(true);
+  pollBosh(function () { return aSuhbatYukla(false); }, 5000);
+}
+function aSuhbatBosh() {
+  var w = $('#ash'), d = AD.suhbat;
+  if (!w) return;
+  if (!d) { w.innerHTML = '<h2>Suhbat</h2>'; return; }
+  var mj = d.mijoz, blok = mj.holat === 'Botni bloklagan' || mj.holat === 'Bot yoza olmaydi';
+  w.innerHTML = '<div class="box ash"><div class="oline"><b>' + esc(mj.ism || 'Mijoz') + '</b><span class="chip' + (mj.turi === "Do'kon" ? ' ok' : '') + '">' + esc(mj.turi) + '</span></div>' +
+    '<div class="sub">' + [mj.user ? '@' + mj.user : '', mj.tel, mj.soni + ' ta buyurtma', 'ID ' + mj.id].filter(Boolean).map(esc).join(' · ') + '</div>' +
+    (blok ? '<p class="warn">Mijoz botni bloklagan: javob Telegram\'da yetmaydi, faqat do\'kondagi suhbatda ko\'rinadi.</p>' : '') +
+    '<div class="acts">' + (mj.user ? '<button type="button" class="btn sec" data-tgopen="' + esc(mj.user) + '">Telegram</button>' : '') +
+    '<button type="button" class="btn sec" data-sorder="' + esc(mj.tel || mj.ism || '') + '">Buyurtmalari</button>' +
+    (isAdmin() && !blok ? '<button type="button" class="btn sec" data-xbitta="' + esc(mj.id + '|' + (mj.ism || '')) + '">🎁 Taklif yuborish</button>' : '') + '</div></div>';
+}
+function aSuhbatChiz(pastga) {
+  var w = $('#achl'), d = AD.suhbat;
+  if (!w) return;
+  if (!d) { yukla(w); return; }
+  var yaqin = pastga || pastdami(), l = (d.xabarlar || []).concat(AD.suhbatKut || []);
+  w.innerHTML = l.length ? bubblar(l, 'xodim', d.mijoz.ism) : '<div class="ch-e">Hali xabar yo\'q — birinchi bo\'lib yozing.</div>';
+  if (yaqin) pastgaTush();
+}
+function aSuhbatYukla(birinchi) {
+  var id = AD.sid;
+  return api('a_suhbat', { id: id }).then(function (r) {
+    if (AD.sid !== id) return;
+    var sig = chatSig(r.xabarlar || []), bor = !!AD.suhbat;
+    AD.suhbat = r;
+    var li = (AD.suhbatlar || []).filter(function (x) { return x.id === id; })[0];
+    if (li && li.yangi) { li.yangi = 0; suhbatSanoq(AD.suhbatlar.reduce(function (t, x) { return t + (x.yangi || 0); }, 0)); }
+    else if (birinchi) adminMeta();
+    if (S.view !== 'asuhbat') return;
+    if (birinchi || !bor) aSuhbatBosh();
+    if (birinchi || sig !== AD.suhbatSig) { AD.suhbatSig = sig; aSuhbatChiz(birinchi); }
+  }).catch(function (e) { if (birinchi && S.view === 'asuhbat' && !AD.suhbat) xatoKor($('#achl'), e); });
+}
+function aSuhbatYoz() {
+  var ta = $('#achm'), matn = ta ? ta.value.trim() : '', w = $('#achw');
+  if (!matn || AD.sband) { if (ta) ta.focus(); return; }
+  if (/^\/\//.test(matn)) { if (w) { w.hidden = false; w.textContent = '«//» izohini guruhda yozing: paneldan yozilgan javob mijozga boradi.'; } return; }
+  AD.sband = true;
+  if (w) w.hidden = true;
+  var id = AD.sid;
+  AD.suhbatKut = [{ k: 'o', t: matn, turi: 'matn', v: '', kut: true, op: 'Siz' }];
+  ta.value = ''; boyiga(ta); aSuhbatChiz(true);
+  api('a_suhbat_yoz', { id: id, matn: matn }).then(function (r) {
+    AD.sband = false; AD.suhbatKut = null;
+    if (AD.suhbat && AD.suhbat.mijoz.id === id) { AD.suhbat.xabarlar = r.xabarlar || []; AD.suhbatSig = chatSig(AD.suhbat.xabarlar); }
+    haptic(r.ogoh ? 'err' : 'ok');
+    var w2 = $('#achw');
+    if (w2) { w2.hidden = !r.ogoh; w2.textContent = r.ogoh || ''; }
+    var li = (AD.suhbatlar || []).filter(function (x) { return x.id === id; })[0];
+    if (li) { li.kim = 'Operator'; li.matn = matn; li.turi = 'matn'; li.yangi = 0; }
+    if (S.view === 'asuhbat') aSuhbatChiz(true);
+  }).catch(function (e) {
+    AD.sband = false; AD.suhbatKut = null; haptic('err'); toast(e.message);
+    var t2 = $('#achm');
+    if (t2 && !t2.value) { t2.value = matn; boyiga(t2); }
+    if (S.view === 'asuhbat') aSuhbatChiz(false);
+  });
+}
+
+/* ---------- Boshqaruv → Xabarlar: mijozlarga xabar tarqatish ---------- */
+var AUD_TUR = [['hamma', 'Hammaga'], ['xaridor', 'Xarid qilganlar'], ['xaridsiz', 'Hali xarid qilmaganlar'], ['dokon', "Do'konlar"], ['savat', 'Savatda qoldirganlar'],
+  ['uzoq', '30 kundan beri kirmaganlar'], ['kutish', 'Mahsulotni kutayotganlar'], ['manba', 'Qayerdan kelgan']];
+var AUD_IZOH = { hamma: 'Botni ochgan barcha mijozlar.', xaridor: 'Kamida bitta buyurtma berganlar.', xaridsiz: 'Botni ochgan, lekin hali buyurtma bermaganlar.',
+  dokon: 'Tasdiqlangan ulgurji xaridorlar.', savat: "Oxirgi 7 kunda savatga qo'shib, buyurtma bermaganlar.", uzoq: "30 kundan beri do'konga kirmaganlar.",
+  kutish: '«Xabar bering» tugmasini bosganlar.', manba: "Reklama havolasi (masalan, insta) orqali kelganlar." };
+var XB_CLS = { 'Yuborilmoqda': 'go', 'Tugadi': 'ok', "To'xtatildi": 'bad' };
+var TUGMA_STD = { dokon: "🛍 Do'konni ochish", mahsulot: "👀 Mahsulotni ko'rish", promo: '🎁 Chegirmani olish', havola: 'Ochish' };
+function aXabarlarView() {
+  var p = $('#apane');
+  if (!p) return;
+  p.innerHTML = '<button type="button" class="btn wide" data-xnew="1">✍️ Yangi xabar yozish</button>' +
+    '<p class="muted small xb-iz">Xabar tanlangan mijozlarga bot orqali boradi: matn, rasm va tugma bilan. Avval o\'zingizga sinab ko\'ring. Botni bloklaganlarga yuborilmaydi. Soniyasiga ~25 ta mijozga ketadi — panel ochiq tursa tezroq tugaydi.</p><div id="xlist"></div>';
+  if (AD.xabarlar) xabarlarChiz(); else yukla($('#xlist'));
+  api('a_xabarlar').then(function (r) { AD.xabarlar = r; xabarlarChiz(); xabarKuzat(); }).catch(function (e) { if (!AD.xabarlar) xatoKor($('#xlist'), e); });
+}
+function xabarlarChiz() {
+  var w = $('#xlist'), l = AD.xabarlar;
+  if (!w || !l || S.view !== 'admin' || AD.tab !== 'xabar') return;
+  w.innerHTML = l.length ? '<div class="list">' + l.map(xabarKarta).join('') + '</div>' : '<div class="empty">Hali xabar yuborilmagan.</div>';
+}
+function xabarKarta(x) {
+  var f = x.jami ? Math.round(x.yub * 100 / x.jami) : 0, nav = x.holat === 'Yuborilmoqda';
+  return '<div class="order xb" id="xb' + x.id + '"><div class="top"><b>№' + x.id + ' · ' + esc(x.aud) + '</b><span class="chip ' + (XB_CLS[x.holat] || '') + '">' + esc(x.holat) + '</span></div>' +
+    '<div class="sub">' + esc(x.sana) + (x.kim ? ' · ' + esc(x.kim) : '') + (x.tug && !nav ? ' · tugadi ' + esc(x.tug) : '') + '</div>' +
+    '<div class="xb-t">' + xabarHtml(x.matn, null) + '</div>' +
+    (x.rasm || x.tugma ? '<div class="sub">' + [x.rasm ? '🖼 rasm bilan' : '', x.tugma ? '🔘 ' + esc(x.tugma) : ''].filter(Boolean).join(' · ') + '</div>' : '') +
+    '<div class="prog" role="progressbar" aria-label="Yuborildi" aria-valuemin="0" aria-valuemax="' + x.jami + '" aria-valuenow="' + x.yub + '"><s style="width:' + f + '%"></s></div>' +
+    '<div class="xs"><span>Yuborildi: <b>' + x.yub + ' / ' + x.jami + '</b></span><span>✅ Yetdi: <b>' + x.yetdi + '</b></span>' +
+    (x.yetmadi ? '<span>⚠️ Yetmadi: <b>' + x.yetmadi + '</b></span>' : '') + (x.blok ? '<span>🚫 Bloklagan: <b>' + x.blok + '</b></span>' : '') + '</div>' +
+    (nav && isAdmin() ? '<div class="acts"><button type="button" class="btn danger" data-xstop="' + x.id + '">To\'xtatish</button></div>' : '') + '</div>';
+}
+function xabarYangila(x) {
+  (AD.xabarlar || []).forEach(function (y, i) { if (y.id === x.id) AD.xabarlar[i] = x; });
+  var el = document.getElementById('xb' + x.id);
+  if (el && S.view === 'admin' && AD.tab === 'xabar') el.outerHTML = xabarKarta(x);
+}
+/** Yuborilayotgan xabar bo'lsa: har 2,5 soniyada davom ettiradi va natijani yangilaydi. */
+function xabarKuzat() {
+  var x = (AD.xabarlar || []).filter(function (y) { return y.holat === 'Yuborilmoqda'; })[0];
+  if (!x || S.view !== 'admin' || AD.tab !== 'xabar') return;
+  pollBosh(function () {
+    return api('a_xabar_holat', { id: x.id }).then(function (r) {
+      if (!r.xabar) return;
+      xabarYangila(r.xabar);
+      if (r.xabar.holat !== 'Yuborilmoqda') { pollTox(); if (r.xabar.holat === 'Tugadi') haptic('ok'); xabarKuzat(); }
+    });
+  }, 2500);
+}
+function xabarToxtat(id) {
+  tasdiq("Yuborishni to'xtatasizmi? Yuborilganlar qaytarib olinmaydi, qolganlarga yuborilmaydi.", function () {
+    api('a_xabar_toxtat', { id: id }).then(function (r) { if (r.xabar) xabarYangila(r.xabar); pollTox(); xabarKuzat(); toast("To'xtatildi"); })
+      .catch(function (e) { toast(e.message); });
+  });
+}
+function xabarDraft(aud) {
+  return { aud: aud || { tur: 'hamma' }, matn: '', rasm: '', tugma: { tur: '', pid: '', kod: '', url: '', matn: '' }, shaxsiy: { on: false, foiz: true, qiymat: '', kun: 7 } };
+}
+function audSoni() {
+  var a = AD.xd.aud, x = AD.xaud || {};
+  if (a.tur === 'bitta') return 1;
+  if (a.tur === 'kutish' && a.pid) { var k = (x.kutMah || []).filter(function (y) { return String(y.id) === String(a.pid); })[0]; return k ? k.n : 0; }
+  if (a.tur === 'manba') { var mb = (x.manbalar || []).filter(function (y) { return y.manba === a.manba; })[0]; return mb ? mb.n : 0; }
+  return x[a.tur] || 0;
+}
+function httpsmi(u) { return /^https:\/\/\S+$/.test(String(u || '').trim()); }
+function xabarUzun() { return AD.xd.matn.trim().replace(/\*\*(?=\S)([\s\S]*?\S)\*\*/g, '$1').replace(/\{ism\}/gi, 'Abdurashidxon').length; }
+function xabarChegara() { return AD.xd.rasm ? 1000 : 3900; }
+function sonOl(x) { return Number(String(x == null ? '' : x).replace(/[\s,]/g, '')); }
+function xabarXato() {
+  var d = AD.xd, t = d.tugma;
+  if (!d.matn.trim()) return 'Xabar matnini yozing';
+  if (d.rasm && !httpsmi(d.rasm)) return 'Rasm havolasi https:// bilan boshlansin';
+  if (xabarUzun() > xabarChegara()) return (d.rasm ? 'Rasmli xabar ' : 'Xabar ') + xabarChegara() + ' belgidan oshmasin';
+  if (t.tur === 'mahsulot' && !t.pid) return 'Tugma uchun mahsulotni tanlang';
+  if (t.tur === 'promo' && !t.kod) return 'Tugma uchun promo kodni tanlang';
+  if (t.tur === 'havola' && !httpsmi(t.url)) return 'Tugma havolasi https:// bilan boshlansin';
+  if (d.aud.tur === 'manba' && !d.aud.manba) return 'Manbani tanlang';
+  if (d.aud.tur === 'bitta' && d.shaxsiy.on) { var q = sonOl(d.shaxsiy.qiymat); if (!(q > 0) || (d.shaxsiy.foiz && q > 100)) return "Shaxsiy promo kod chegirmasini to'g'ri yozing"; }
+  return '';
+}
+function xabarYuk(toliq) {
+  var d = AD.xd, t = d.tugma, p = { matn: d.matn.trim(), rasm: d.rasm.trim(), tugma: { tur: t.tur, pid: t.pid, kod: t.kod, url: t.url.trim(), matn: t.matn.trim() } };
+  if (toliq) {
+    p.aud = d.aud;
+    if (d.aud.tur === 'bitta' && d.shaxsiy.on) p.shaxsiy = { foiz: d.shaxsiy.foiz, qiymat: String(sonOl(d.shaxsiy.qiymat)), kun: Math.floor(sonOl(d.shaxsiy.kun)) || 7 };
+  }
+  return p;
+}
+function kunKeyin(n) {
+  var k = Math.min(365, Math.max(1, Math.floor(sonOl(n)) || 7)), d = new Date(Date.now() + (k - 1) * 864e5);
+  return String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0');
+}
+function aXabarEdit() {
+  var m = $('#view'), d = AD.xd;
+  if (!d) { S.view = 'admin'; render(); return; }
+  var bitta = d.aud.tur === 'bitta', sarl = '<h2>' + (bitta ? 'Shaxsiy xabar' : 'Yangi xabar') + '</h2>';
+  AD.xcta = '';
+  if (!AD.xaud) {
+    cta('');
+    m.innerHTML = sarl + '<div id="xyuk"></div>';
+    yukla($('#xyuk'));
+    api('a_xabar_aud').then(function (r) { AD.xaud = r; if (S.view === 'axabar') aXabarEdit(); }).catch(function (e) { xatoKor($('#xyuk'), e); });
+    return;
+  }
+  var x = AD.xaud, a = d.aud, t = d.tugma, h = sarl + '<div id="xform"><div class="box"><h3>Kimga</h3>';
+  if (bitta) h += '<p>👤 <b>' + esc(a.ism || 'Mijoz') + '</b> — faqat shu mijozga</p>';
+  else {
+    h += '<div class="chips small wrap">' + AUD_TUR.map(function (y) {
+      var n = x[y[0]];
+      return '<button type="button" class="chipbtn" data-xaud="' + y[0] + '" aria-pressed="' + (a.tur === y[0]) + '">' + esc(y[1]) + (typeof n === 'number' ? ' <span class="cnt">' + n + '</span>' : '') + '</button>';
+    }).join('') + '</div><p class="muted small" style="margin:0">' + esc(AUD_IZOH[a.tur] || '') + '</p>';
+    if (a.tur === 'kutish') h += '<div class="fld" style="margin:10px 0 0"><label class="lb" for="xkp">Qaysi mahsulotni kutayotganlar</label><select id="xkp"><option value="">Hammasi</option>' +
+      (x.kutMah || []).map(function (k) { return '<option value="' + esc(k.id) + '"' + (String(a.pid || '') === String(k.id) ? ' selected' : '') + '>' + esc(k.nom) + ' — ' + k.n + '</option>'; }).join('') + '</select></div>';
+    if (a.tur === 'manba') h += (x.manbalar || []).length ? '<div class="fld" style="margin:10px 0 0"><label class="lb" for="xmb">Manba</label><select id="xmb"><option value="">Tanlang</option>' +
+      x.manbalar.map(function (k) { return '<option value="' + esc(k.manba) + '"' + (a.manba === k.manba ? ' selected' : '') + '>' + esc(k.manba) + ' — ' + k.n + '</option>'; }).join('') + '</select></div>'
+      : '<p class="warn">Hali reklama havolasi orqali kelgan mijoz yo\'q.</p>';
+    if (x.yetmaydi) h += '<p class="muted small" style="margin:8px 0 0">Botni bloklagan yoki bot yoza olmaydigan ' + x.yetmaydi + ' ta mijozga yuborilmaydi.</p>';
+  }
+  h += '</div><div class="fld"><label class="lb" for="xm">Xabar matni</label><textarea id="xm" rows="6" placeholder="Masalan: Assalomu alaykum, {ism}! Yangi mahsulotimiz sotuvga chiqdi…">' + esc(d.matn) + '</textarea></div>' +
+    '<div class="mtools"><button type="button" data-xins="{ism}">+ {ism} — ismi</button><button type="button" data-xbold="1"><b>Q</b> — qalin</button><span class="cnt2" id="xcnt" aria-live="polite"></span></div>';
+  var rs = (x.mahsulotlar || []).filter(function (p) { return p.rasm; }), tanl = rs.some(function (p) { return p.rasm === d.rasm; });
+  h += '<div class="fld"><span class="lb">Rasm (ixtiyoriy)</span>' + (rs.length ? '<div class="rgrid"><button type="button" data-xrasm="" aria-pressed="' + !d.rasm + '" aria-label="Rasmsiz"><span class="no">Rasmsiz</span></button>' +
+    rs.map(function (p) { return '<button type="button" data-xrasm="' + esc(p.rasm) + '" aria-pressed="' + (d.rasm === p.rasm) + '" aria-label="' + esc(p.nom) + ' rasmi"><img src="' + esc(p.rasm) + '" alt="" loading="lazy"></button>'; }).join('') + '</div>' : '') +
+    '<input id="xr" type="url" inputmode="url" autocomplete="off" placeholder="' + (rs.length ? 'yoki rasm havolasi: https://…' : 'Rasm havolasi: https://…') + '" value="' + esc(tanl ? '' : d.rasm) + '" aria-label="Rasm havolasi"></div>';
+  h += '<div class="fld"><label class="lb" for="xtt">Tugma (ixtiyoriy)</label><select id="xtt">' + [['', 'Tugmasiz'], ['dokon', "Do'konni ochish"], ['mahsulot', 'Mahsulot sahifasi'], ['promo', 'Promo kod — chegirma bilan ochiladi'], ['havola', 'Havola (sayt, kanal)']]
+    .map(function (o) { return '<option value="' + o[0] + '"' + (t.tur === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>';
+  if (t.tur === 'mahsulot') h += '<div class="fld"><label class="lb" for="xtp">Mahsulot</label><select id="xtp"><option value="">Tanlang</option>' +
+    (x.mahsulotlar || []).map(function (p) { return '<option value="' + esc(p.id) + '"' + (String(t.pid) === String(p.id) ? ' selected' : '') + '>' + esc(p.nom) + '</option>'; }).join('') + '</select></div>';
+  if (t.tur === 'promo') h += (x.promolar || []).length ? '<div class="fld"><label class="lb" for="xtk">Promo kod</label><select id="xtk"><option value="">Tanlang</option>' +
+    x.promolar.map(function (p) { return '<option value="' + esc(p.kod) + '"' + (t.kod === p.kod ? ' selected' : '') + '>' + esc(p.kod + ' — ' + p.matn) + '</option>'; }).join('') + '</select></div>'
+    : '<p class="warn">Faol promo kod yo\'q — avval «Promo kodlar» bo\'limida yarating.</p>';
+  if (t.tur === 'havola') h += '<div class="fld"><label class="lb" for="xtu">Havola</label><input id="xtu" type="url" inputmode="url" autocomplete="off" placeholder="https://t.me/…" value="' + esc(t.url) + '"></div>';
+  if (t.tur) h += '<div class="fld"><label class="lb" for="xtm">Tugma yozuvi</label><input id="xtm" maxlength="40" placeholder="' + esc(TUGMA_STD[t.tur]) + '" value="' + esc(t.matn) + '"></div>';
+  if (bitta && isAdmin()) {
+    var sz = d.shaxsiy;
+    h += '<div class="box"><label class="swr" for="xsh"><span>🎁 Shaxsiy promo kod qo\'shish</span><input id="xsh" type="checkbox"' + (sz.on ? ' checked' : '') + '></label>' +
+      '<p class="muted small" style="margin:2px 0 0">Faqat shu mijoz uchun bir marta ishlaydigan kod yaratiladi va xabar oxiriga qo\'shiladi.</p>' +
+      (sz.on ? '<div class="chips small wrap" style="margin-top:10px"><button type="button" class="chipbtn" data-xsf="1" aria-pressed="' + !!sz.foiz + '">Foiz, %</button><button type="button" class="chipbtn" data-xsf="0" aria-pressed="' + !sz.foiz + '">Summa, ' + esc(v()) + '</button></div>' +
+        '<div class="two"><div class="fld"><label class="lb" for="xsq">' + (sz.foiz ? 'Chegirma, %' : 'Chegirma, ' + esc(v())) + '</label><input id="xsq" inputmode="numeric" value="' + esc(sz.qiymat) + '" placeholder="' + (sz.foiz ? '10' : '15 000') + '"></div>' +
+        '<div class="fld"><label class="lb" for="xsk">Necha kun amal qiladi</label><input id="xsk" inputmode="numeric" value="' + esc(sz.kun) + '"></div></div>' : '') + '</div>';
+  }
+  h += '<div class="box"><h3>Mijozda shunday ko\'rinadi</h3><div class="xb-p" id="xprev"></div></div>' +
+    '<button type="button" class="btn sec wide" id="xsin" data-xsin="1">📲 Avval o\'zimga sinab ko\'rish</button></div>';
+  m.innerHTML = h;
+  xabarBog();
+  xabarJonli();
+}
+function aXabarEditQayta() { var y = window.scrollY; aXabarEdit(); window.scrollTo(0, y); }
+function xabarBog() {
+  var f = $('#xform'), d = AD.xd;
+  if (!f) return;
+  f.addEventListener('input', function (e) {
+    var id = e.target.id, val = e.target.value;
+    if (id === 'xm') d.matn = val;
+    else if (id === 'xr') {
+      d.rasm = val.trim();
+      Array.prototype.forEach.call(f.querySelectorAll('[data-xrasm]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.xrasm === d.rasm)); });
+    }
+    else if (id === 'xtu') d.tugma.url = val;
+    else if (id === 'xtm') d.tugma.matn = val;
+    else if (id === 'xsq') d.shaxsiy.qiymat = val;
+    else if (id === 'xsk') d.shaxsiy.kun = val;
+    else return;
+    xabarJonli();
+  });
+  f.addEventListener('change', function (e) {
+    var el = e.target, id = el.id;
+    if (id === 'xtt') { d.tugma.tur = el.value; aXabarEditQayta(); }
+    else if (id === 'xtp') { d.tugma.pid = el.value; xabarJonli(); }
+    else if (id === 'xtk') { d.tugma.kod = el.value; xabarJonli(); }
+    else if (id === 'xkp') { d.aud.pid = el.value; xabarJonli(); }
+    else if (id === 'xmb') { d.aud.manba = el.value; xabarJonli(); }
+    else if (id === 'xsh') { d.shaxsiy.on = el.checked; aXabarEditQayta(); }
+  });
+}
+/** Belgilar soni, ko'rinish (Telegram'dagidek) va yuborish tugmasi. */
+function xabarJonli() {
+  var d = AD.xd;
+  if (!d || S.view !== 'axabar') return;
+  var c = $('#xcnt'), n = xabarUzun(), ch = xabarChegara();
+  if (c) { c.textContent = n + ' / ' + ch; c.classList.toggle('ort', n > ch); }
+  var w = $('#xprev');
+  if (w) {
+    var bitta = d.aud.tur === 'bitta', ism = bitta ? d.aud.ism : 'Aziz', matn = d.matn.trim() || "Xabar matni shu yerda ko'rinadi…", t = d.tugma;
+    var sh = bitta && d.shaxsiy.on && sonOl(d.shaxsiy.qiymat) > 0;
+    if (sh) matn += '\n\n🎁 Siz uchun shaxsiy promo kod: **' + ((String(ism || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 8) || 'SIZGA') + '-XXXX') + '** — ' +
+      (d.shaxsiy.foiz ? sonOl(d.shaxsiy.qiymat) + '%' : pul(sonOl(d.shaxsiy.qiymat)) + ' ' + v()) + ' chegirma, ' + kunKeyin(d.shaxsiy.kun) + ' gacha.';
+    var tb = t.tur ? (t.matn.trim() || TUGMA_STD[t.tur]) : sh ? TUGMA_STD.promo : '';
+    w.innerHTML = '<div class="xb-m">' + (httpsmi(d.rasm) ? '<img src="' + esc(d.rasm.trim()) + '" alt="">' : '') + '<div class="xt">' + xabarHtml(matn, ism) + '</div></div>' +
+      (tb ? '<div class="xb-b">' + esc(tb) + '</div>' : '');
+  }
+  var yoz = d.aud.tur === 'bitta' ? 'Yuborish · ' + (String(d.aud.ism || '').trim() || 'mijozga') : 'Yuborish · ' + audSoni() + ' kishiga';
+  if (AD.xcta !== yoz) { AD.xcta = yoz; cta(yoz, xabarYubor); }
+}
+function xabarYubor() {
+  var d = AD.xd;
+  if (!d || S.busy) return;
+  var xt = xabarXato(), n = audSoni(), bitta = d.aud.tur === 'bitta';
+  if (xt) { haptic('err'); toast(xt); return; }
+  if (!n) { haptic('err'); toast("Bu guruhda xabar yetadigan mijoz yo'q"); return; }
+  tasdiq(bitta ? '«' + (d.aud.ism || 'Mijoz') + '»ga xabar yuborilsinmi?' : 'Xabar ' + n + " ta mijozga yuboriladi. Yuborilgan xabarni qaytarib bo'lmaydi. Davom etasizmi?", function () {
+    S.busy = true; AD.xcta = ''; cta('Yuborilmoqda…', null, false);
+    api('a_xabar_yubor', xabarYuk(true)).then(function (r) {
+      S.busy = false; haptic('ok'); AD.xd = null; AD.xaud = null;
+      if (bitta) { toast('✅ Xabar yuborildi' + (r.promo ? ' · promo kod ' + r.promo : '')); AD.suhbat = null; AD.promolar = null; }
+      else { toast('📣 Yuborish boshlandi: ' + r.jami + ' kishi'); AD.tab = 'xabar'; AD.xabarlar = null; }
+      back();
+    }).catch(function (e) { S.busy = false; haptic('err'); toast(e.message); AD.xcta = ''; xabarJonli(); });
+  });
+}
+function xabarSinov() {
+  var xt = xabarXato();
+  if (xt) { haptic('err'); toast(xt); return; }
+  if (S.busy) return;
+  S.busy = true;
+  var b = $('#xsin');
+  if (b) b.disabled = true;
+  api('a_xabar_sinov', xabarYuk(false)).then(function () { haptic('ok'); toast('Sinov xabari sizga yuborildi — botdagi chatni oching'); })
+    .catch(function (e) { haptic('err'); toast(e.message); })
+    .then(function () { S.busy = false; var b2 = $('#xsin'); if (b2) b2.disabled = false; });
+}
+
 /* ---------- namuna rejim uchun boshqaruv ma'lumotlari ---------- */
 var demoA = null;
 function demoAdmin() {
@@ -2126,7 +2718,10 @@ function demoAdmin() {
 }
 function demoAdminApi(a, p) {
   var A = demoAdmin(), o;
-  if (a === 'a_init') return { rol: 'admin', yangi: A.orders.filter(function (x) { return x.holat === 'Yangi'; }).length, arizalar: A.cust.filter(function (x) { return x.turi === "Do'kon (kutilmoqda)"; }).length };
+  if (a === 'a_init') return { rol: 'admin', yangi: A.orders.filter(function (x) { return x.holat === 'Yangi'; }).length, arizalar: A.cust.filter(function (x) { return x.turi === "Do'kon (kutilmoqda)"; }).length,
+    suhbat: demoSuhSanoq(), tarqat: demoXb().some(function (x) { return x.holat === 'Yuborilmoqda'; }) };
+  var dx = demoSuhApi(a, p, A);
+  if (dx) return dx;
   if (a === 'a_stat') {
     var now = new Date(), kun = function (t) { var d = new Date(t); return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(); }, bugun = kun(now.getTime());
     var sel = A.orders.filter(function (x) { return p.davr === 'oy' ? new Date(x.t).getMonth() === now.getMonth() : p.davr === 'hafta' ? now - x.t < 7 * 864e5 : kun(x.t) === bugun; });
@@ -2179,7 +2774,7 @@ function demoAdminApi(a, p) {
   }
   if (a === 'a_tahlil') {
     var k = Number(p.kun) || 7, ko = function (n) { return Math.round(n * k / 7); };
-    return { kun: k, voronka: [{ nom: 'Do\'konni ochdi', n: ko(412) }, { nom: 'Mahsulot ko\'rdi', n: ko(268) }, { nom: 'Savatga qo\'shdi', n: ko(97) }, { nom: 'Rasmiylashtirishni boshladi', n: ko(54) }, { nom: 'Buyurtma berdi', n: ko(38) }],
+    return { kun: k, vaqt: demoVaqt(0).v, boshi: '', boshiDavrda: false, voronka: [{ nom: 'Do\'konni ochdi', n: ko(412) }, { nom: 'Mahsulot ko\'rdi', n: ko(268) }, { nom: 'Savatga qo\'shdi', n: ko(97) }, { nom: 'Rasmiylashtirishni boshladi', n: ko(54) }, { nom: 'Buyurtma berdi', n: ko(38) }],
       mahsulotlar: DEMO_D.mahsulotlar.map(function (x, i) { var b = [1, .8, .7, .55, .9, .4][i] || .3; return { id: String(x.id), nom: x.nom, korish: ko(Math.round(140 * b)), savat: ko(Math.round(42 * b)), saqladi: ko(Math.round(15 * b)), ulash: ko(Math.round(6 * b)), sotildi: x.tez ? 0 : ko(Math.round(30 * b)), summa: x.tez ? 0 : ko(Math.round(30 * b)) * (x.narx || 0) }; }),
       qidiruv: [{ q: 'bodom', n: ko(31), topilmadi: false }, { q: 'pista', n: ko(22), topilmadi: false }, { q: 'yong\'oq', n: ko(17), topilmadi: false }, { q: 'kurt', n: ko(9), topilmadi: false }, { q: 'findiq', n: ko(6), topilmadi: true }],
       promo: [{ kod: 'BAHOR10', soni: ko(14), chegirma: ko(61500), summa: ko(1960000) }, { kod: 'INSTA15', soni: ko(6), chegirma: ko(90000), summa: ko(840000) }],
@@ -2224,10 +2819,29 @@ document.addEventListener('click', function (e) {
   if (t.dataset.qayta) { qaytaBuyurtma(Number(t.dataset.qayta)); return; }
   if (t.dataset.baho) { S.bahoNo = Number(t.dataset.baho); S.bahoTayyor = null; S.bahoMa = null; go('baho'); return; }
   if (t.dataset.chat !== undefined) { chatgaQayt(); return; }
+  if (t.id === 'chb') { chatOch(null); return; }
+  if (t.dataset.ask) { chatOch({ pid: t.dataset.ask }); return; }
+  if (t.dataset.askno) { chatOch({ no: t.dataset.askno }); return; }
+  if (t.dataset.chq) { chatYoz(t.dataset.chq); return; }
+  if (t.id === 'chs') { chatYoz(); return; }
+  if (t.dataset.chkx) { S.chatKont = null; var ckx = $('.ch-k'); if (ckx) ckx.parentNode.removeChild(ckx); return; }
+  if (t.dataset.sid) { AD.sid = String(t.dataset.sid); AD.suhbatKut = null; go('asuhbat'); return; }
+  if (t.dataset.sorder !== undefined) { AD.tab = 'orders'; AD.q = t.dataset.sorder; AD.holat = ''; AD.orders = null; go('admin'); return; }
+  if (t.dataset.tj) { matnQosh($('#achm'), t.dataset.tj); return; }
+  if (t.id === 'achs') { aSuhbatYoz(); return; }
+  if (t.dataset.xnew) { if (!AD.xd || AD.xd.aud.tur === 'bitta') AD.xd = xabarDraft(); AD.xaud = null; go('axabar'); return; }
+  if (t.dataset.xbitta) { var xb = t.dataset.xbitta.split('|'); AD.xd = xabarDraft({ tur: 'bitta', id: xb[0], ism: xb.slice(1).join('|') }); go('axabar'); return; }
+  if (t.dataset.xaud && AD.xd) { AD.xd.aud = { tur: t.dataset.xaud }; aXabarEditQayta(); return; }
+  if (t.dataset.xrasm !== undefined && AD.xd) { AD.xd.rasm = t.dataset.xrasm; aXabarEditQayta(); return; }
+  if (t.dataset.xins) { matnQosh($('#xm'), t.dataset.xins); return; }
+  if (t.dataset.xbold) { matnQosh($('#xm'), '', true); return; }
+  if (t.dataset.xsf && AD.xd) { AD.xd.shaxsiy.foiz = t.dataset.xsf === '1'; aXabarEditQayta(); return; }
+  if (t.dataset.xsin) { xabarSinov(); return; }
+  if (t.dataset.xstop) { xabarToxtat(Number(t.dataset.xstop)); return; }
   if (t.dataset.go) { go(t.dataset.go); return; }
   if (t.dataset.pay) { payFor(Number(t.dataset.pay)); return; }
-  if (t.dataset.tab) { S.stack = []; S.pidStack = []; if (t.dataset.tab === 'buyurtmalar') S.orders = null; if (t.dataset.tab === 'admin') { AD.orders = null; AD.stat = null; AD.customers = null; AD.promolar = null; adminMeta(); } go(t.dataset.tab, false); return; }
-  if (t.dataset.atab) { AD.tab = t.dataset.atab; adminView(); return; }
+  if (t.dataset.tab) { S.stack = []; S.pidStack = []; if (t.dataset.tab === 'buyurtmalar') S.orders = null; if (t.dataset.tab === 'admin') { AD.orders = null; AD.stat = null; AD.customers = null; AD.promolar = null; AD.tahlil = null; adminMeta(); } go(t.dataset.tab, false); return; }
+  if (t.dataset.atab) { AD.tab = t.dataset.atab; if (AD.tab === 'tahlil') AD.tahlil = null; adminView(); return; }
   if (t.dataset.davr) { AD.davr = t.dataset.davr; aStatView(); return; }
   if (t.dataset.kun) { AD.kun = Number(t.dataset.kun); aTahlilView(); return; }
   if (t.dataset.tyangi) { AD.tahlil = null; AD.tYangi = true; aTahlilView(); return; }
@@ -2291,7 +2905,7 @@ function start() {
     else { try { S.promoKut = localStorage.getItem('chimdim_promo_' + uid()) || ''; } catch (e) {} }
     ev('ochish', '', (INTG && tg.platform) || '', SP || (q.get('p') ? 'bot:mahsulot' : pq ? 'bot:promo' : ''));
     boshlangich();
-    badge(); render();
+    badge(); chatBadge(); render();
   }).catch(function (e) {
     $('#view').innerHTML = '<div class="empty"><p>' + esc(e.message || 'Yuklab bo\'lmadi') + '</p><button type="button" class="btn" onclick="location.reload()">Qayta urinish</button></div>';
   });
@@ -2323,7 +2937,7 @@ var DEMO_D = {
   yetkazish: [{ kod: 'kuryer', nom: 'Kuryer (Toshkent)', narx: 20000, bepul: 200000 }, { kod: 'olib', nom: "O'zi olib ketadi", narx: 0, manzil: 'Toshkent (namuna manzil)' },
     { kod: 'viloyat', nom: 'Viloyatga (pochta / BTS)', narx: null, viloyatlar: ['Toshkent viloyati', 'Andijon', 'Buxoro', "Farg'ona", 'Jizzax', 'Xorazm', 'Namangan', 'Navoiy', 'Qashqadaryo', "Qoraqalpog'iston", 'Samarqand', 'Sirdaryo', 'Surxondaryo'] }],
   tolov: [{ kod: 'naqd', nom: 'Naqd (yetkazganda)' }, { kod: 'karta', nom: "Kartaga o'tkazma", karta: '8600 0000 0000 0000', egasi: 'Namuna' }, { kod: 'click', nom: 'Click' }, { kod: 'payme', nom: 'Payme' }],
-  ulgurji: { min_pochka: 5, min_summa: null }, aloqa: {}, valyuta: "so'm", rol: 'admin',
+  ulgurji: { min_pochka: 5, min_summa: null }, aloqa: {}, valyuta: "so'm", rol: 'admin', suhbat: { yangi: 0 },
   promolar: [{ kod: 'BAHOR10', matn: 'Bahor aksiyasi — 10% chegirma', kimga: 'hamma', tug: '31.03' }]
 };
 var DEMO_PROMO = [
@@ -2345,6 +2959,111 @@ function demoPromo(kod, list, sum) {
   if (x.maks && c > x.maks) c = x.maks;
   return { kod: x.kod, chegirma: Math.min(c, baza), matn: x.tavsif || x.matn };
 }
+/* ---------- namuna rejim: suhbat va xabar tarqatish ---------- */
+function demoVaqt(min) {
+  var d = new Date(Date.now() - min * 60000), z = function (n) { return String(n).padStart(2, '0'); };
+  return { v: z(d.getDate()) + '.' + z(d.getMonth() + 1) + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()), ts: d.getTime() };
+}
+function demoX(k, t, min, op, turi) { var w = demoVaqt(min); return { k: k, t: t, turi: turi || 'matn', v: w.v, ts: w.ts, op: op || '' }; }
+var DEMO_SUH = null, DEMO_XB = [];
+function demoSuh() {
+  if (DEMO_SUH) return DEMO_SUH;
+  DEMO_SUH = { demo: [], oq: { d2: 1, d1: 2 },
+    d2: [demoX('m', "Assalomu alaykum! Bodomning 1 kg lik qadog'i bormi?", 95), demoX('o', 'Vaalaykum assalom, {ism}! Hozircha 250 ml banka bor, katta qadoq tez orada chiqadi.', 80, 'Operator'),
+      demoX('m', 'Rahmat. Unda 4 ta banka olaman, bugun yetkazib bera olasizlarmi?', 6)],
+    d1: [demoX('m', "Ulgurji narxlar qachon ochiladi? Do'kon arizasini yubordim.", 40), demoX('m', '[rasm]', 39, '', 'rasm')] };
+  return DEMO_SUH;
+}
+function demoSuhSanoq() { var s = demoSuh(); return Object.keys(s.oq).reduce(function (t, k) { return t + s.oq[k]; }, 0); }
+function demoXb() {
+  if (!DEMO_XB.length) {
+    DEMO_XB.push({ id: 1, sana: demoVaqt(3 * 1440 + 50).v, kim: 'Admin', aud: 'Hammaga', rasm: '', tugma: 'Mahsulot: Quritilgan marojniy', holat: 'Tugadi',
+      matn: "**Yangi mahsulot!** 🍦\n{ism}, quritilgan marojniy tez kunda sotuvga chiqadi — birinchilardan bo'lib xabar oling.",
+      jami: 124, yub: 124, yetdi: 119, yetmadi: 1, blok: 4, tug: demoVaqt(3 * 1440 + 49).v, bitta: false });
+  }
+  return DEMO_XB;
+}
+function demoSuhApi(a, p, A) {
+  var s = demoSuh(), c, x;
+  if (a === 'a_suhbatlar') {
+    return A.cust.filter(function (y) { return s[y.id] && s[y.id].length; }).map(function (y) {
+      var l = s[y.id], o = l[l.length - 1];
+      return { id: y.id, ism: y.ism, kim: o.k === 'm' ? 'Mijoz' : o.k === 'o' ? 'Operator' : 'Bot', matn: o.t, turi: o.turi, v: o.v, ts: o.ts, yangi: s.oq[y.id] || 0 };
+    }).sort(function (y, z) { return (z.yangi ? 1 : 0) - (y.yangi ? 1 : 0) || z.ts - y.ts; });
+  }
+  if (a === 'a_suhbat') {
+    c = A.cust.filter(function (y) { return y.id === p.id; })[0];
+    if (!c) throw new Error('Mijoz topilmadi');
+    s.oq[p.id] = 0;
+    return { mijoz: { id: c.id, ism: c.ism, user: c.user, tel: c.tel, turi: c.turi, holat: c.holat || '', soni: c.soni }, xabarlar: s[p.id] || [] };
+  }
+  if (a === 'a_suhbat_yoz') {
+    var mt = String(p.matn || '').trim();
+    if (!mt) throw new Error('Javob matnini yozing');
+    if (/^\/\//.test(mt)) throw new Error('«//» bilan boshlangan ichki izohni guruhda yozing: paneldan yozilgan javob mijozga boradi');
+    (s[p.id] = s[p.id] || []).push(demoX('o', mt, 0, 'Operator'));
+    s.oq[p.id] = 0;
+    return { xabarlar: s[p.id], ogoh: '' };
+  }
+  if (a === 'a_xabar_aud') {
+    return { hamma: 124, xaridor: 58, xaridsiz: 66, dokon: 7, uzoq: 31, savat: 12, kutish: 9, yetmaydi: 4,
+      kutMah: [{ id: '5', nom: 'Quritilgan marojniy', n: 9 }], manbalar: [{ manba: 'insta', n: 41 }, { manba: 'tg_kanal', n: 23 }],
+      mahsulotlar: DEMO_D.mahsulotlar.map(function (y) { return { id: String(y.id), nom: y.nom, rasm: y.rasm || '' }; }),
+      promolar: DEMO_PROMO.filter(function (y) { return y.faol && !y.mijoz; }).map(function (y) { return { kod: y.kod, matn: y.tavsif || y.matn }; }) };
+  }
+  if (a === 'a_xabar_sinov') { if (!String(p.matn || '').trim()) throw new Error('Xabar matnini yozing'); return { ok: true, izoh: '' }; }
+  if (a === 'a_xabar_yubor') {
+    var au = demoSuhApi('a_xabar_aud', {}, A), ad = p.aud || { tur: 'hamma' }, bitta = ad.tur === 'bitta';
+    var jami = bitta ? 1 : ad.tur === 'kutish' && ad.pid ? 9 : ad.tur === 'manba' ? ((au.manbalar.filter(function (y) { return y.manba === ad.manba; })[0] || {}).n || 0) : au[ad.tur] || 0;
+    if (!jami) throw new Error("Bu guruhda xabar yetadigan mijoz yo'q");
+    var matn = String(p.matn || ''), kod = '', t = p.tugma || {};
+    if (bitta && p.shaxsiy && Number(p.shaxsiy.qiymat) > 0) {
+      kod = (String(ad.ism || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 8) || 'SIZGA') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+      var foiz = p.shaxsiy.foiz !== false, q = Number(p.shaxsiy.qiymat);
+      matn += '\n\n🎁 Siz uchun shaxsiy promo kod: **' + kod + '** — ' + (foiz ? q + '%' : pul(q) + " so'm") + ' chegirma, ' + kunKeyin(p.shaxsiy.kun) + ' gacha.';
+      DEMO_PROMO.push({ kod: kod, faol: true, ochiq: false, foiz: foiz, qiymat: q, min: null, maks: null, bosh: '', tug: '', limit: 1, birga: 1, kimga: 'hamma', mijoz: String(ad.id),
+        mahsulotlar: [], tavsif: 'Shaxsiy taklif: ' + (ad.ism || ''), ishl: 0, jcheg: 0, matn: (foiz ? q + '%' : pul(q) + " so'm") + ' chegirma', havola: '' });
+      if (!t.tur) t = { tur: 'promo', kod: kod };
+    }
+    var tg2 = !t.tur ? '' : t.tur === 'dokon' ? "Do'konni ochish" : t.tur === 'mahsulot' ? 'Mahsulot: ' + ((mahsulotTop(t.pid) || {}).nom || '#' + t.pid) : t.tur === 'promo' ? 'Promo: ' + t.kod : 'Havola: ' + t.url;
+    var nx = { id: demoXb().reduce(function (mx, y) { return Math.max(mx, y.id); }, 0) + 1, sana: demoVaqt(0).v, kim: 'Admin',
+      aud: bitta ? 'Bitta mijoz: ' + (ad.ism || '') : (AUD_TUR.filter(function (y) { return y[0] === ad.tur; })[0] || ['', 'Hammaga'])[1], matn: matn.slice(0, 300), rasm: p.rasm || '',
+      tugma: tg2 + (t.matn ? ' «' + t.matn + '»' : ''), holat: bitta ? 'Tugadi' : 'Yuborilmoqda', jami: jami, yub: bitta ? 1 : Math.min(jami, 25), yetdi: bitta ? 1 : Math.min(jami, 25),
+      yetmadi: 0, blok: 0, tug: bitta ? demoVaqt(0).v : '', bitta: bitta };
+    DEMO_XB.unshift(nx);
+    if (bitta) (s[ad.id] = s[ad.id] || []).push(demoX('o', matn, 0, 'Admin'));
+    return { id: nx.id, jami: jami, promo: kod, xabar: nx };
+  }
+  if (a === 'a_xabar_holat') {
+    x = demoXb().filter(function (y) { return y.id === Number(p.id); })[0];
+    if (x && x.holat === 'Yuborilmoqda') {
+      x.yub = Math.min(x.jami, x.yub + 40); x.blok = Math.round(x.yub * 0.03); x.yetdi = x.yub - x.blok;
+      if (x.yub >= x.jami) { x.holat = 'Tugadi'; x.tug = demoVaqt(0).v; }
+    }
+    return { xabar: x || null, tarqat: demoXb().some(function (y) { return y.holat === 'Yuborilmoqda'; }) };
+  }
+  if (a === 'a_xabar_toxtat') {
+    x = demoXb().filter(function (y) { return y.id === Number(p.id); })[0];
+    if (!x) throw new Error('Xabar topilmadi');
+    if (x.holat === 'Yuborilmoqda') { x.holat = "To'xtatildi"; x.tug = demoVaqt(0).v; }
+    return { xabar: x };
+  }
+  if (a === 'a_xabarlar') return demoXb();
+  return null;
+}
+function demoChatYoz(p) {
+  var s = demoSuh(), mt = String(p.matn || '').trim().slice(0, 1000);
+  if (!mt) throw new Error("Xabar bo'sh");
+  s.demo.push(demoX('m', mt, 0));
+  if (/buyurtma\S*\s+(qayerda|qachon)/i.test(mt)) {
+    var fo = demoOrders.filter(function (o) { return ['Yangi', 'Tasdiqlandi', "Yo'lda"].indexOf(o.holat) >= 0; }).slice(0, 3);
+    s.demo.push(demoX('b', fo.length ? fo.map(function (o) { return '📦 №' + o.no + ' · ' + o.holat; }).join('\n') : "Hozir faol buyurtmangiz yo'q. Operator tez orada javob beradi.", 0));
+  } else if (!s.izoh) {
+    s.izoh = true;
+    s.demo.push(demoX('b', "Namuna rejim: haqiqiy do'konda xabaringiz operatorga boradi, javobi shu yerda va bot chatida keladi.", 0));
+  }
+  return { xabarlar: s.demo.slice(), guruh: true };
+}
 var demoNo = 1000, demoOrders = [];
 function demoApi(a, p) {
   return new Promise(function (ok, no) {
@@ -2353,6 +3072,8 @@ function demoApi(a, p) {
       if (a === 'init') return ok(JSON.parse(JSON.stringify(DEMO_D)));
       if (a === 'promo') { try { var sp0 = savat(); return ok(demoPromo(p.kod, sp0.list, sp0.sum)); } catch (e) { return no(e); } }
       if (a === 'ev') return ok({ n: (p.l || []).length });
+      if (a === 'chat') { if (DEMO_D.suhbat) DEMO_D.suhbat.yangi = 0; return ok({ xabarlar: demoSuh().demo.slice() }); }
+      if (a === 'chat_yoz') { try { return ok(demoChatYoz(p || {})); } catch (e) { return no(e); } }
       if (a === 'order') {
         var s = savat(), yn = yetNarx(p.yetkazish, s.sum), pr = null;
         if (p.promo) { try { pr = demoPromo(p.promo, s.list, s.sum); } catch (e) { return no(e); } }
