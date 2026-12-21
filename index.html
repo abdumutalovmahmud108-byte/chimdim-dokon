@@ -4845,11 +4845,14 @@ function knKeshYoz(k, b) {
 /** Endi ishlatilmaydigan rasmlarni telefondagi keshdan o'chiradi. */
 function knKeshTozala() {
   try {
-    if (!window.caches || !S.d || !S.d.kons) return;
+    if (DEMO || !window.caches || !S.d || !S.d.kons) return;
     var bor = {};
     (S.d.kons.bannerlar || []).concat(S.d.kons.elonlar || []).forEach(function (x) { if (x.rasm && x.rasm.k) bor[x.rasm.k] = 1; });
-    caches.open(KN_KESH).then(function (c) {
-      return c.keys().then(function (ks) { ks.forEach(function (rq) { if (!bor[rq.url.split('/').pop()]) c.delete(rq); }); });
+    caches.has(KN_KESH).then(function (b) {                // kesh yo'q bo'lsa — yangisini ochmaymiz
+      if (!b) return;
+      return caches.open(KN_KESH).then(function (c) {
+        return c.keys().then(function (ks) { ks.forEach(function (rq) { if (!bor[rq.url.split('/').pop()]) c.delete(rq); }); });
+      });
     }).catch(function () {});
   } catch (e) {}
 }
