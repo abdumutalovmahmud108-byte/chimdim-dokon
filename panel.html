@@ -1379,6 +1379,12 @@ body[data-v="suhbat"] main{padding:0 0 0 0}
 /* ---- keng va tor oynalar ---- */
 @media (min-width:1600px){.pnl{--dw:480px}.pnl main{padding-left:36px;padding-right:36px}.pt,.pnl .demo{padding-left:36px;padding-right:36px}}
 @media (max-width:1400px){.det .pt-q kbd{display:none}}
+/* noutbuk ekrani + ochiq tafsilot: sarlavha o'rnini qidiruvga beradi (bo'lim nomi chap menyuda ko'rinib turadi) */
+@media (min-width:1240px) and (max-width:1400px){
+  .det .pt:has(.pt-q:not([hidden])) h1{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+  .det .pt-q{margin-left:0}
+  .det .pt-s select{max-width:150px;text-overflow:ellipsis}
+}
 @media (max-width:1239px){
   .det .pm{margin-right:0}
   .pd{box-shadow:-20px 0 60px rgba(6,20,10,.22);width:min(var(--dw),calc(100vw - 48px))}
