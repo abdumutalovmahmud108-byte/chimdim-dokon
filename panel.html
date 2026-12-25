@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a6Cd9mQQN/f3izojMBw7g5bkOg3a+YKhXQKK32SuGWw=' 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' https: data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-H8KlKaPwhFYskEMO2TxJe1w1OrFfRH4Xqi00v1aj9jc=' 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' https: data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chimdim — Boshqaruv</title>
 <meta name="robots" content="noindex,nofollow">
@@ -1091,6 +1091,8 @@ span.mhl{display:inline-flex;align-items:center;padding-right:10px}
 .mh-yoq{color:var(--muted)}
 .tm td.ke{padding:6px 6px}
 .tm th.n{padding-right:16px}
+.tm td.ke:last-child{padding-right:18px}
+.tm th.n:last-child{padding-right:28px}
 .ked{width:100%;max-width:124px;min-width:64px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--in);padding:0 9px;text-align:right;font-size:14px;font-variant-numeric:tabular-nums;color:var(--ink);transition:background .25s,border-color .25s}
 .c-poc .ked,.c-tar .ked{max-width:72px;min-width:54px}
 .ked::placeholder{color:var(--muted);font-size:12.5px;opacity:.85}
@@ -1142,13 +1144,13 @@ span.mhl{display:inline-flex;align-items:center;padding-right:10px}
 .gr-u>span.b{color:var(--ink);font-weight:640}
 .pjs{max-height:236px;overflow:auto;padding-bottom:6px}
 .pjs .ptb th{position:sticky;top:0}
-.ptp{list-style:none;padding:0 0 8px;margin-top:0;margin-bottom:0}
-.ptp li{display:flex;align-items:center;gap:11px;padding:8px 0}
-.ptp li>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.ptp{list-style:none;padding:0 0 8px;margin-top:0;margin-bottom:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+.ptp li{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;column-gap:11px;padding:8px 0}      /* chiziqlar bir xil yo'lakda — uzunligini solishtirsa bo'ladi */
+.ptp li>div{min-width:0;display:flex;flex-direction:column;gap:5px}
 .ptp li>div>span{font-weight:560;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ptp li i{display:block;height:6px;border-radius:3px;background:var(--chip)}
 .ptp li s{display:block;height:100%;border-radius:3px;background:var(--gr)}
-.ptp .n{flex:none;align-items:flex-end;gap:0;font-variant-numeric:tabular-nums}
+.ptp .n{align-items:flex-end;gap:0;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ptp .n span{font-size:12.5px;color:var(--muted);font-weight:400}
 .ptip{position:fixed;z-index:90;pointer-events:none;background:#10251A;color:#fff;border-radius:9px;padding:7px 11px;font-size:13px;display:flex;flex-direction:column;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .dark .ptip{background:#F3EEDB;color:#10251A}
@@ -1437,6 +1439,7 @@ body[data-v="suhbat"] main{padding:0 0 0 0}
 }
 @media (prefers-reduced-motion:reduce){.pt-yuk::before,.psk i,.yuk #pyan svg{animation:none}.ps{transition:none}}
 @media print{.ps,.pt,.pfl,.pd-h .pib,.pd-f,.toast{display:none!important}.pm{margin:0!important}}
+.pnl .empty p{text-wrap:balance}
 </style>
 </head>
 <body class="pnl">
@@ -4209,7 +4212,7 @@ function aStatView() {
     return '<div class="bar" title="' + esc(k.kun) + ': ' + pul(k.summa) + ' ' + v() + ', ' + k.soni + ' ta"><i style="height:' + Math.max(2, Math.round(k.summa / mx * 100)) + '%"></i><span>' + esc(k.kun.slice(0, 2)) + '</span></div>';
   }).join('') + '</div><p class="muted small">Eng yuqori kun: ' + pul(mx === 1 ? 0 : mx) + ' ' + v() + '</p></section>';
   h += '<section class="box"><h3>Ko\'p sotilgan</h3>' + (s.top.length ? '<ol class="tops">' + s.top.map(function (t) {
-    return '<li><div><span>' + esc(t.nom) + ' <small class="muted">' + t.miqdor + ' ' + esc(t.birlik) + '</small></span><b>' + pul(t.summa) + '</b></div></li>';
+    return '<li><div><span>' + esc(t.nom) + ' <small class="muted">' + esc(t.tarkib || t.miqdor + ' ' + t.birlik) + '</small></span><b>' + pul(t.summa) + '</b></div></li>';
   }).join('') + '</ol>' : '<p class="muted">Bu davrda sotuv yo\'q.</p>') + '</section>';
   p.innerHTML = h;
 }
@@ -4910,6 +4913,15 @@ function demoAdmin() {
 var demoKir = [{ id: 'k1', ism: 'Siz', q: 'Chrome · Windows', men: true, shu: false, y: demoVaqtTola(2880), k: demoVaqtTola(14) },
   { id: 'k2', ism: 'Sardor (operator)', q: 'Edge · Windows', men: false, shu: false, y: demoVaqtTola(9000), k: demoVaqtTola(190) }];
 function demoVaqtTola(min) { var d = new Date(Date.now() - min * 60000), z = function (n) { return String(n).padStart(2, '0'); }; return z(d.getDate()) + '.' + z(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()); }
+/** Serverdagi topMahsulotlar_ bilan bir xil: bir mahsulot bitta qatorda */
+function demoTop(list) {
+  var top = {};
+  list.forEach(function (o) { o.qatorlar.forEach(function (q) { var t = top[q.nom] = top[q.nom] || { id: q.id || '', nom: q.nom, summa: 0, m: {} }; t.m[q.birlik] = (t.m[q.birlik] || 0) + q.miqdor; t.summa += q.summa; }); });
+  return Object.keys(top).map(function (k) { return top[k]; }).sort(function (x, y) { return y.summa - x.summa; }).slice(0, 5).map(function (t) {
+    var b = Object.keys(t.m).sort(function (x, y) { return t.m[y] - t.m[x]; });
+    return { id: String(t.id), nom: t.nom, summa: t.summa, miqdor: t.m[b[0]], birlik: b[0], tarkib: b.map(function (k) { return t.m[k] + ' ' + k; }).join(', ') };
+  });
+}
 function demoAdminApi(a, p) {
   var A = demoAdmin(), o;
   if (a === 'a_init') return { rol: 'admin', yangi: A.orders.filter(function (x) { return x.holat === 'Yangi'; }).length, arizalar: A.cust.filter(function (x) { return x.turi === "Do'kon (kutilmoqda)"; }).length,
@@ -4925,13 +4937,13 @@ function demoAdminApi(a, p) {
   if (a === 'a_stat') {
     var now = new Date(), kun = function (t) { var d = new Date(t); return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(); }, bugun = kun(now.getTime());
     var sel = A.orders.filter(function (x) { return p.davr === 'oy' ? new Date(x.t).getMonth() === now.getMonth() : p.davr === 'hafta' ? now - x.t < 7 * 864e5 : kun(x.t) === bugun; });
-    var faol = sel.filter(function (x) { return x.holat !== 'Bekor qilindi'; }), sum = faol.reduce(function (s, x) { return s + x.jami; }, 0), hol = {}, tur = {}, top = {};
+    var faol = sel.filter(function (x) { return x.holat !== 'Bekor qilindi'; }), sum = faol.reduce(function (s, x) { return s + x.jami; }, 0), hol = {}, tur = {};
     sel.forEach(function (x) { hol[x.holat] = (hol[x.holat] || 0) + 1; });
-    faol.forEach(function (x) { tur[x.turi] = (tur[x.turi] || 0) + x.jami; x.qatorlar.forEach(function (q) { var k = q.nom + q.birlik; top[k] = top[k] || { nom: q.nom, birlik: q.birlik, miqdor: 0, summa: 0 }; top[k].miqdor += q.miqdor; top[k].summa += q.summa; }); });
+    faol.forEach(function (x) { tur[x.turi] = (tur[x.turi] || 0) + x.jami; });
     var kunlik = [];
     for (var i = 13; i >= 0; i--) { var d = new Date(now - i * 864e5), k = kun(d.getTime()), rr = A.orders.filter(function (x) { return kun(x.t) === k && x.holat !== 'Bekor qilindi'; }); kunlik.push({ kun: String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0'), soni: rr.length, summa: rr.reduce(function (s, x) { return s + x.jami; }, 0) }); }
     return { davr: p.davr, soni: faol.length, summa: sum, ortacha: faol.length ? Math.round(sum / faol.length) : 0, tolangan: faol.filter(function (x) { return x.tholat === "To'landi"; }).reduce(function (s, x) { return s + x.jami; }, 0),
-      bekor: sel.length - faol.length, holatlar: hol, turlar: tur, top: Object.keys(top).map(function (k) { return top[k]; }).sort(function (a2, b2) { return b2.summa - a2.summa; }).slice(0, 5), kunlik: kunlik };
+      bekor: sel.length - faol.length, holatlar: hol, turlar: tur, top: demoTop(faol), kunlik: kunlik };
   }
   if (a === 'a_orders') {
     var q = String(p.q || '').toLowerCase(), l = A.orders.filter(function (x) { return (!p.holat || x.holat === p.holat) && (!q || String(x.no) === q || x.ism.toLowerCase().indexOf(q) >= 0 || x.tel.indexOf(q.replace(/\D/g, '') || '~') >= 0); });
@@ -8269,15 +8281,16 @@ function statOrd(r) {
   w.innerHTML = r.list.length ? ordJadval(r.list.slice(0, 6), 'Son\'ggi buyurtmalar') : pnBosh('Hali buyurtma yo\'q. Mijoz buyurtma berganda shu yerda chiqadi.');
   pnBelgila();
 }
+function pulN(n) { return pul(n).replace(/ /g, '\u00a0'); }      // gap ichida: raqam o'rtasidan qator bo'linmasin
 function statChiz() {
   var w = $('#sbody'), s = AD.stat;
   if (!w || !s) return;
   var on = { bugun: 'kecha', hafta: 'oldingi 7 kunda', oy: "o'tgan oyning shu kunigacha" }[s.davr], o = s.oldin || {};
   var k = function (nom, qiy, izoh) { return '<div class="pk1"><span>' + nom + '</span><b>' + qiy + '</b><small>' + (izoh || '&nbsp;') + '</small></div>'; };
   w.innerHTML = '<section class="pcard pks">' +
-    k('Tushum', pul(s.summa) + ' <i>' + esc(v()) + '</i>', pnOzg(s.summa, o.summa) + on + ' ' + pul(o.summa || 0)) +
+    k('Tushum', pul(s.summa) + ' <i>' + esc(v()) + '</i>', pnOzg(s.summa, o.summa) + on + ' ' + pulN(o.summa || 0)) +
     k('Buyurtmalar', String(s.soni), pnOzg(s.soni, o.soni) + on + ' ' + (o.soni || 0) + ' ta') +
-    k("O'rtacha chek", s.soni ? pul(s.ortacha) + ' <i>' + esc(v()) + '</i>' : '—', s.turlar && s.turlar.Ulgurji ? 'ulgurji savdo ' + pul(s.turlar.Ulgurji) : '') +
+    k("O'rtacha chek", s.soni ? pul(s.ortacha) + ' <i>' + esc(v()) + '</i>' : '—', s.turlar && s.turlar.Ulgurji ? 'ulgurji savdo ' + pulN(s.turlar.Ulgurji) : '') +
     k("To'langan", pul(s.tolangan) + ' <i>' + esc(v()) + '</i>', (s.summa ? 'tushumning ' + Math.round(s.tolangan * 100 / s.summa) + ' foizi' : '') + (s.bekor ? (s.summa ? ', ' : '') + s.bekor + ' ta buyurtma bekor qilingan' : '')) + '</section>' +
     '<div class="pg2"><section class="pcard"><div class="pch1"><h3>14 kunlik tushum</h3>' + seg("Ko'rinish", [['', 'Grafik'], ['1', 'Jadval']], PN.jadval ? '1' : '', 'pjad') + '</div>' + (PN.jadval ? statJadval(s) : statGrafik(s)) + '</section>' +
     '<section class="pcard"><h3>Ko\'p sotilgan</h3>' + statTop(s) + '</section></div>';
@@ -8309,7 +8322,7 @@ function statTop(s) {
   if (!s.top.length) return '<p class="muted">Bu davrda sotuv yo\'q.</p>';
   var mx = s.top[0].summa || 1;
   return '<ol class="ptp">' + s.top.map(function (t) {
-    return '<li>' + pnMini(t.id, t.nom) + '<div><span>' + esc(t.nom) + '</span><i><s style="width:' + Math.max(2, Math.round(t.summa * 100 / mx)) + '%"></s></i></div><div class="n"><b>' + pul(t.summa) + '</b><span>' + t.miqdor + ' ' + esc(t.birlik) + '</span></div></li>';
+    return '<li>' + pnMini(t.id, t.nom) + '<div><span>' + esc(t.nom) + '</span><i><s style="width:' + Math.max(2, Math.round(t.summa * 100 / mx)) + '%"></s></i></div><div class="n"><b>' + pul(t.summa) + '</b><span>' + esc(t.tarkib || t.miqdor + ' ' + t.birlik) + '</span></div></li>';
   }).join('') + '</ol>';
 }
 
@@ -8650,7 +8663,7 @@ function aMijozView() {
   if (x.turi === "Do'kon (kutilmoqda)") h += '<section class="ds dar"><b>Ulgurji narx so\'ragan</b><p>' + esc(x.dokon) + (x.dmanzil ? ', ' + esc(x.dmanzil) : '') + '</p><div class="acts"><button type="button" class="btn" data-cset="' + esc(x.id) + '|Do\'kon">Tasdiqlash</button><button type="button" class="btn sec qz" data-cset="' + esc(x.id) + '|Chakana">Rad etish</button></div></section>';
   h += '<section class="ds"><div class="dk">' + (xr ? '<div><b>' + xr.soni + '</b><span>buyurtma</span></div><div><b>' + pul(xr.jami) + '</b><span>jami, ' + esc(v()) + '</span></div><div><b>' + (xr.soni ? pul(xr.ortacha) : '—') + '</b><span>o\'rtacha chek</span></div>' : '<div><b>' + (x.soni || 0) + '</b><span>buyurtma</span></div><div><b>' + pul(x.jami) + '</b><span>jami, ' + esc(v()) + '</span></div>') + '</div></section>';
   if (x.buyurtmalar) {
-    if (x.top.length) h += '<section class="ds"><h3>Ko\'p oladi</h3><div class="dtp">' + x.top.map(function (t) { return '<span title="' + esc(t.nom) + '">' + pnMini(t.id, t.nom) + '<span>' + esc(t.nom) + '<small>' + t.miqdor + ' ' + esc(t.birlik) + '</small></span></span>'; }).join('') + '</div></section>';
+    if (x.top.length) h += '<section class="ds"><h3>Ko\'p oladi</h3><div class="dtp">' + x.top.map(function (t) { return '<span title="' + esc(t.nom) + '">' + pnMini(t.id, t.nom) + '<span>' + esc(t.nom) + '<small>' + esc(t.tarkib || t.miqdor + ' ' + t.birlik) + '</small></span></span>'; }).join('') + '</div></section>';
     h += '<section class="ds"><h3>Buyurtmalari' + (xr.bekor ? ' <small class="muted">(' + xr.bekor + ' tasi bekor qilingan)</small>' : '') + '</h3>' + (x.buyurtmalar.length ? '<div class="dbl">' + x.buyurtmalar.map(function (o) {
       return '<button type="button" data-ano="' + o.no + '"><span><b>№' + o.no + '</b><small>' + esc(pnVaqt(o.sana)) + '</small></span><span class="n">' + pul(o.jami) + '</span>' + holatB(o.holat) + '</button>';
     }).join('') + '</div>' : '<p class="muted">Hali buyurtma bermagan.</p>') + '</section>';
@@ -9016,10 +9029,9 @@ function pnDemo(a, p) {
     if (a === 'a_mijoz') {
       var c = A.cust.filter(function (x) { return x.id === p.id; })[0];
       if (!c) throw new Error('Mijoz topilmadi');
-      var b = A.orders.filter(function (x) { return x.tgid === c.id; }), f = b.filter(function (x) { return x.holat !== 'Bekor qilindi'; }), j = f.reduce(function (s, x) { return s + x.jami; }, 0), top = {};
-      f.forEach(function (o) { o.qatorlar.forEach(function (x) { var k = x.id + x.birlik; top[k] = top[k] || { id: x.id, nom: x.nom, birlik: x.birlik, miqdor: 0, summa: 0 }; top[k].miqdor += x.miqdor; top[k].summa += x.summa; }); });
+      var b = A.orders.filter(function (x) { return x.tgid === c.id; }), f = b.filter(function (x) { return x.holat !== 'Bekor qilindi'; }), j = f.reduce(function (s, x) { return s + x.jami; }, 0);
       return Object.assign({}, c, { manzil: c.manzilX || '', javobsiz: demoSuh().oq[c.id] || 0, xarid: { soni: f.length, jami: j, ortacha: f.length ? Math.round(j / f.length) : 0, bekor: b.length - f.length }, buyurtmalar: b.slice(0, 20).map(Q),
-        top: Object.keys(top).map(function (k) { return top[k]; }).sort(function (x, y) { return y.summa - x.summa; }).slice(0, 5) });
+        top: demoTop(f) });
     }
     if (a === 'a_product_tez') {
       var m = DEMO_D.mahsulotlar.filter(function (x) { return String(x.id) === String(p.id); })[0];

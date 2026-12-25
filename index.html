@@ -3635,7 +3635,7 @@ function aStatView() {
     return '<div class="bar" title="' + esc(k.kun) + ': ' + pul(k.summa) + ' ' + v() + ', ' + k.soni + ' ta"><i style="height:' + Math.max(2, Math.round(k.summa / mx * 100)) + '%"></i><span>' + esc(k.kun.slice(0, 2)) + '</span></div>';
   }).join('') + '</div><p class="muted small">Eng yuqori kun: ' + pul(mx === 1 ? 0 : mx) + ' ' + v() + '</p></section>';
   h += '<section class="box"><h3>Ko\'p sotilgan</h3>' + (s.top.length ? '<ol class="tops">' + s.top.map(function (t) {
-    return '<li><div><span>' + esc(t.nom) + ' <small class="muted">' + t.miqdor + ' ' + esc(t.birlik) + '</small></span><b>' + pul(t.summa) + '</b></div></li>';
+    return '<li><div><span>' + esc(t.nom) + ' <small class="muted">' + esc(t.tarkib || t.miqdor + ' ' + t.birlik) + '</small></span><b>' + pul(t.summa) + '</b></div></li>';
   }).join('') + '</ol>' : '<p class="muted">Bu davrda sotuv yo\'q.</p>') + '</section>';
   p.innerHTML = h;
 }
@@ -4336,6 +4336,15 @@ function demoAdmin() {
 var demoKir = [{ id: 'k1', ism: 'Siz', q: 'Chrome · Windows', men: true, shu: false, y: demoVaqtTola(2880), k: demoVaqtTola(14) },
   { id: 'k2', ism: 'Sardor (operator)', q: 'Edge · Windows', men: false, shu: false, y: demoVaqtTola(9000), k: demoVaqtTola(190) }];
 function demoVaqtTola(min) { var d = new Date(Date.now() - min * 60000), z = function (n) { return String(n).padStart(2, '0'); }; return z(d.getDate()) + '.' + z(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()); }
+/** Serverdagi topMahsulotlar_ bilan bir xil: bir mahsulot bitta qatorda */
+function demoTop(list) {
+  var top = {};
+  list.forEach(function (o) { o.qatorlar.forEach(function (q) { var t = top[q.nom] = top[q.nom] || { id: q.id || '', nom: q.nom, summa: 0, m: {} }; t.m[q.birlik] = (t.m[q.birlik] || 0) + q.miqdor; t.summa += q.summa; }); });
+  return Object.keys(top).map(function (k) { return top[k]; }).sort(function (x, y) { return y.summa - x.summa; }).slice(0, 5).map(function (t) {
+    var b = Object.keys(t.m).sort(function (x, y) { return t.m[y] - t.m[x]; });
+    return { id: String(t.id), nom: t.nom, summa: t.summa, miqdor: t.m[b[0]], birlik: b[0], tarkib: b.map(function (k) { return t.m[k] + ' ' + k; }).join(', ') };
+  });
+}
 function demoAdminApi(a, p) {
   var A = demoAdmin(), o;
   if (a === 'a_init') return { rol: 'admin', yangi: A.orders.filter(function (x) { return x.holat === 'Yangi'; }).length, arizalar: A.cust.filter(function (x) { return x.turi === "Do'kon (kutilmoqda)"; }).length,
@@ -4351,13 +4360,13 @@ function demoAdminApi(a, p) {
   if (a === 'a_stat') {
     var now = new Date(), kun = function (t) { var d = new Date(t); return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(); }, bugun = kun(now.getTime());
     var sel = A.orders.filter(function (x) { return p.davr === 'oy' ? new Date(x.t).getMonth() === now.getMonth() : p.davr === 'hafta' ? now - x.t < 7 * 864e5 : kun(x.t) === bugun; });
-    var faol = sel.filter(function (x) { return x.holat !== 'Bekor qilindi'; }), sum = faol.reduce(function (s, x) { return s + x.jami; }, 0), hol = {}, tur = {}, top = {};
+    var faol = sel.filter(function (x) { return x.holat !== 'Bekor qilindi'; }), sum = faol.reduce(function (s, x) { return s + x.jami; }, 0), hol = {}, tur = {};
     sel.forEach(function (x) { hol[x.holat] = (hol[x.holat] || 0) + 1; });
-    faol.forEach(function (x) { tur[x.turi] = (tur[x.turi] || 0) + x.jami; x.qatorlar.forEach(function (q) { var k = q.nom + q.birlik; top[k] = top[k] || { nom: q.nom, birlik: q.birlik, miqdor: 0, summa: 0 }; top[k].miqdor += q.miqdor; top[k].summa += q.summa; }); });
+    faol.forEach(function (x) { tur[x.turi] = (tur[x.turi] || 0) + x.jami; });
     var kunlik = [];
     for (var i = 13; i >= 0; i--) { var d = new Date(now - i * 864e5), k = kun(d.getTime()), rr = A.orders.filter(function (x) { return kun(x.t) === k && x.holat !== 'Bekor qilindi'; }); kunlik.push({ kun: String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0'), soni: rr.length, summa: rr.reduce(function (s, x) { return s + x.jami; }, 0) }); }
     return { davr: p.davr, soni: faol.length, summa: sum, ortacha: faol.length ? Math.round(sum / faol.length) : 0, tolangan: faol.filter(function (x) { return x.tholat === "To'landi"; }).reduce(function (s, x) { return s + x.jami; }, 0),
-      bekor: sel.length - faol.length, holatlar: hol, turlar: tur, top: Object.keys(top).map(function (k) { return top[k]; }).sort(function (a2, b2) { return b2.summa - a2.summa; }).slice(0, 5), kunlik: kunlik };
+      bekor: sel.length - faol.length, holatlar: hol, turlar: tur, top: demoTop(faol), kunlik: kunlik };
   }
   if (a === 'a_orders') {
     var q = String(p.q || '').toLowerCase(), l = A.orders.filter(function (x) { return (!p.holat || x.holat === p.holat) && (!q || String(x.no) === q || x.ism.toLowerCase().indexOf(q) >= 0 || x.tel.indexOf(q.replace(/\D/g, '') || '~') >= 0); });
