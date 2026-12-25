@@ -1796,7 +1796,7 @@ function demoTilApi(a, p) {
   return demoTilJavob();
 }
 
-/* ---------- kun / tun rejimi: Avto (Telegram mavzusi) → Tun → Kun ---------- */
+/* ---------- kun / tun rejimi: Avto (Telegram mavzusi) → teskarisi → shu mavzuning o'zi (qotirilgan) → Avto ---------- */
 var MAVZU = 'avto';
 try { MAVZU = localStorage.getItem('chimdim_mavzu') || 'avto'; } catch (e) {}
 var MAVZU_NOM = { avto: 'Avtomatik: Telegram mavzusi bo\'yicha', tun: 'Tun rejimi', kun: 'Kun rejimi' };
@@ -1822,7 +1822,7 @@ function mavzuQoll() {
   if (b) { b.innerHTML = MAVZU_IC[MAVZU] || MAVZU_IC.avto; b.setAttribute('aria-label', 'Ko\'rinish: ' + (MAVZU_NOM[MAVZU] || '') + '. Almashtirish'); b.title = MAVZU_NOM[MAVZU] || ''; }
 }
 function mavzuAlmash() {
-  MAVZU = { avto: 'tun', tun: 'kun', kun: 'avto' }[MAVZU] || 'avto';
+  MAVZU = (tizimQora() ? { avto: 'kun', kun: 'tun', tun: 'avto' } : { avto: 'tun', tun: 'kun', kun: 'avto' })[MAVZU] || 'avto';
   try { localStorage.setItem('chimdim_mavzu', MAVZU); } catch (e) {}
   var c = cloud();
   if (c) { try { c.setItem('mavzu', MAVZU); } catch (e) {} }

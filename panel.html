@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-H8KlKaPwhFYskEMO2TxJe1w1OrFfRH4Xqi00v1aj9jc=' 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' https: data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WwFxhDvWifNrVguuD0D2Y+4DzrbkGXpVcB/z1selA8o=' 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' https: data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chimdim — Boshqaruv</title>
 <meta name="robots" content="noindex,nofollow">
@@ -2373,7 +2373,7 @@ function demoTilApi(a, p) {
   return demoTilJavob();
 }
 
-/* ---------- kun / tun rejimi: Avto (Telegram mavzusi) → Tun → Kun ---------- */
+/* ---------- kun / tun rejimi: Avto (Telegram mavzusi) → teskarisi → shu mavzuning o'zi (qotirilgan) → Avto ---------- */
 var MAVZU = 'avto';
 try { MAVZU = localStorage.getItem('chimdim_mavzu') || 'avto'; } catch (e) {}
 var MAVZU_NOM = { avto: 'Avtomatik: kompyuter mavzusi bo\'yicha', tun: 'Tun rejimi', kun: 'Kun rejimi' };
@@ -2399,7 +2399,7 @@ function mavzuQoll() {
   if (b) { b.innerHTML = MAVZU_IC[MAVZU] || MAVZU_IC.avto; b.setAttribute('aria-label', 'Ko\'rinish: ' + (MAVZU_NOM[MAVZU] || '') + '. Almashtirish'); b.title = MAVZU_NOM[MAVZU] || ''; }
 }
 function mavzuAlmash() {
-  MAVZU = { avto: 'tun', tun: 'kun', kun: 'avto' }[MAVZU] || 'avto';
+  MAVZU = (tizimQora() ? { avto: 'kun', kun: 'tun', tun: 'avto' } : { avto: 'tun', tun: 'kun', kun: 'avto' })[MAVZU] || 'avto';
   try { localStorage.setItem('chimdim_mavzu', MAVZU); } catch (e) {}
   var c = cloud();
   if (c) { try { c.setItem('mavzu', MAVZU); } catch (e) {} }
