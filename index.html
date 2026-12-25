@@ -767,6 +767,79 @@ button.bn-s:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 .tgb .bub img{display:block;width:100%;max-height:260px;object-fit:cover}
 .tgb .bub div{padding:8px 11px 9px;font-size:14px;line-height:1.42;white-space:pre-wrap;word-break:break-word}
 .kn-fk{font-size:12.5px;color:var(--muted);line-height:1.4;margin:10px 2px 0}
+/* 2.6 tillar: «Mahsulotlar» yonidagi til tugmasi va tanlash oynasi */
+.h2r{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.h2r h2{min-width:0}
+.tilb{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+  padding:0 12px 0 10px;min-height:40px;font-weight:700;font-size:13px;letter-spacing:.05em;margin:0 0 8px}
+.tilb svg{width:18px;height:18px;color:var(--green)}
+.tilb:focus-visible,.tl-opt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tl-ov{position:fixed;inset:0;z-index:40;background:rgba(6,20,10,.5);display:flex;align-items:flex-end;justify-content:center;animation:eoin .18s ease}
+.tl-sh{width:min(520px,100%);background:var(--bg);color:var(--ink);border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));
+  box-shadow:0 -10px 34px rgba(0,0,0,.25);animation:tlup .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes tlup{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+.tl-sar{display:flex;align-items:center;gap:8px;margin:2px 4px 12px;font-size:16px}
+.tl-sar svg{width:20px;height:20px;color:var(--green)}
+.tl-opt{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;
+  padding:0 14px;min-height:54px;margin:0 0 8px;font-size:16px;font-weight:600;text-align:left}
+.tl-opt[aria-pressed="true"]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.tl-q{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:28px;border-radius:8px;background:var(--chip);font-size:12px;font-weight:800;letter-spacing:.05em}
+.tl-opt[aria-pressed="true"] .tl-q{background:var(--green);color:#fff}
+.tl-n{flex:1}
+.tl-c{color:var(--green);font-weight:800;font-size:18px}
+@media (prefers-reduced-motion:reduce){.tl-ov,.tl-sh{animation:none}}
+/* Boshqaruv → Tillar va tarjimalar */
+.order .top .tops{display:flex;gap:6px;align-items:center;flex:none}
+.tlk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tlk-i{display:flex;flex-direction:column;gap:2px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);min-width:0}
+.tlk-i b{font-size:12px;letter-spacing:.04em;color:var(--muted)}
+.tlk-i span{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tlk-i i{font-style:normal;font-size:12px;color:var(--muted)}
+.tlk-i.on{border-color:var(--green)}
+.tlk-i.on b,.tlk-i.on i{color:var(--green)}
+.tlst{display:flex;flex-direction:column;gap:10px}
+.tlst-r{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr auto;gap:10px;align-items:center}
+.tlst-r.off{opacity:.55}
+.tlst-n{display:flex;gap:6px;align-items:baseline;font-size:14px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tlst-n b{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+.tlst-b{height:8px;border-radius:4px;background:var(--bg);overflow:hidden}
+.tlst-b i{display:block;height:100%;background:var(--green);border-radius:4px}
+.tlst-s{font-weight:700;font-size:14px;text-align:right;min-width:52px;font-variant-numeric:tabular-nums}
+.tlst-s small{display:block;font-weight:400;font-size:11.5px;color:var(--muted)}
+.trj-g{margin:16px 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.trj-r{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:var(--card)}
+.trj-r.ozg{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.trj-t{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.trj-uz{font-size:14.5px;line-height:1.4;white-space:pre-wrap;word-break:break-word;min-width:0}
+.trj-ch{flex:none;font-size:11.5px;font-weight:600;border-radius:999px;padding:3px 9px;background:var(--bg);color:var(--muted);white-space:nowrap}
+.trj-ch.th-yoq{background:rgba(196,43,28,.1);color:var(--danger)}
+.trj-ch.th-av{background:rgba(212,160,23,.16);color:#7a5600}
+.trj-ch.th-ok{background:rgba(11,74,22,.1);color:var(--green)}
+.trj-joy{font-size:12.5px;color:var(--muted);margin:3px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trj-r input,.trj-r textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:44px;font-size:16px;color:var(--ink);font-family:inherit;line-height:1.4}
+.trj-r textarea{resize:vertical}
+.trj-r input:focus,.trj-r textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.trj-iz{font-size:12px;color:var(--muted);margin-top:4px}
+.trj-kl{display:flex;flex-direction:column;gap:4px;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.trj-a{display:flex;gap:18px;flex-wrap:wrap;margin-top:2px}
+.trj-a .link{min-height:40px;font-size:14px}
+.trj-a .link:disabled{opacity:.5;text-decoration:none}
+.xru{margin-top:2px}
+.xru .kn-h .link{min-height:36px;padding:0;font-size:14px}
+.xru .xb-p{margin:6px 0 10px}
+.dark .trj-ch.th-av{color:#F2C94C}
+.dark .trj-ch.th-ok,.dark .tlk-i.on b,.dark .tlk-i.on i{color:#8FE0A0}
+.dark .tlk-i.on{border-color:#8FE0A0}
+.dark .tlst-b i{background:#8FE0A0}
+/* Kompyuter (sichqoncha): Boshqaruv bo'limlari qatori. Telefon va planshetda o'zgarmaydi */
+@media (hover:hover) and (pointer:fine){
+  .atabs{scrollbar-width:thin;scrollbar-color:var(--muted) transparent}
+  .atabs::-webkit-scrollbar{display:block;height:8px}
+  .atabs::-webkit-scrollbar-thumb{background:var(--muted);border-radius:4px}
+}
+@media (hover:hover) and (pointer:fine) and (min-width:640px){
+  .chips:not(.wrap){flex-wrap:wrap;overflow:visible}
+}
 </style>
 </head>
 <body>
@@ -818,6 +891,878 @@ var S = { d: null, rejim: 'chakana', cart: { chakana: {}, ulgurji: {} }, view: '
   promo: null, promoKut: '', promoMatn: '', promoOch: false, promoXato: '', promoBusy: false, promoUrindi: false,
   chat: null, chatKut: null, chatKont: null, chatMatn: '', chatSig: '', chatBand: false, chatRuxsat: false };
 var FAV = [];
+/* ---------- 2.6 Tillar: lotin → kirill (o'zbek) ----------
+ * Serverda ham, do'konda ham bir xil ishlaydi. O'girilmaydi: HTML teglar va &…; belgilari, <code>…</code>,
+ * havolalar, e-pochta, @nom, {o'zgaruvchi}, raqamli kodlar (CHIMDIM10), brend nomlari.
+ * Qoidalar: o' → ў, g' → ғ, sh → ш, ch → ч, yo/yu/ya/ye → ё/ю/я/е, so'z boshida va unlidan keyin e → э,
+ * harflar orasidagi tutuq belgisi → ъ, h → ҳ, q → қ, x → х. */
+var KIR_HARF = { a: 'а', b: 'б', c: 'ц', d: 'д', e: 'е', f: 'ф', g: 'г', h: 'ҳ', i: 'и', j: 'ж', k: 'к', l: 'л', m: 'м', n: 'н', o: 'о',
+  p: 'п', q: 'қ', r: 'р', s: 'с', t: 'т', u: 'у', v: 'в', w: 'в', x: 'х', y: 'й', z: 'з' };
+// So'z boshi shunday bo'lsa — tayyor yozilishi (ruschadan kirgan so'zlar)
+var KIR_ISTISNO = [['aktsiya', 'акция'], ['aksiya', 'акция'], ['sentabr', 'сентябр'], ['oktabr', 'октябр'], ['kuryer', 'курьер'],
+  ['kompyuter', 'компьютер'], ['obyekt', 'объект'], ['subyekt', 'субъект'], ['podyezd', 'подъезд'], ['keshyu', 'кешью'], ['sirk', 'цирк']];
+var KIR_HIMOYA = new RegExp([
+  '<code>[\\s\\S]*?<\\/code>', '<[^>]*>', '&[A-Za-z#0-9]+;', 'https?:\\/\\/[^\\s<>"]+', '\\bwww\\.[^\\s<>"]+', '\\bt\\.me\\/[^\\s<>"]*',
+  '[\\w.+-]+@[\\w-]+\\.[\\w.-]+', '@\\w+', '\\{[A-Za-z_]+\\}', '\\b[\\w-]+\\.(?:uz|com|ru|org|net|io|me|app)\\b(?:\\/[^\\s<>"]*)?',
+  '\\b(?=[A-Za-z0-9_-]*\\d)(?=[A-Za-z0-9_-]*[A-Z])[A-Za-z0-9_-]{3,}\\b',
+  '\\b(?:Chimdim|CHIMDIM|Click|Payme|Telegram|Instagram|Google|Yandex|Uzcard|Humo|Visa|Mastercard|Uzum|BTS|OpenStreetMap|Leaflet)\\b'
+].join('|'), 'g');
+var KIR_APOS = /['ʻʼ‘’`´]/;
+
+function kirillga(s) {
+  s = String(s === null || s === undefined ? '' : s);
+  if (!/[A-Za-z]/.test(s)) return s;
+  var out = '', last = 0, m;
+  KIR_HIMOYA.lastIndex = 0;
+  while ((m = KIR_HIMOYA.exec(s))) {
+    out += kirQism(s.slice(last, m.index)) + m[0];
+    last = m.index + m[0].length;
+    if (!m[0].length) KIR_HIMOYA.lastIndex++;
+  }
+  return out + kirQism(s.slice(last));
+}
+function kirQism(t) {
+  if (!/[A-Za-z]/.test(t)) return t;
+  return t.replace(/[A-Za-z]+(?:['ʻʼ‘’`´][A-Za-z]*)*/g, function (w) { return kirSoz(w); });
+}
+function kirSoz(w) {
+  var low = w.toLowerCase().replace(/['ʻʼ‘’`´]/g, "'");
+  var harflar = w.replace(/['ʻʼ‘’`´]/g, '');
+  var hammaKatta = harflar.length > 1 && harflar === harflar.toUpperCase();
+  var out = '', i = 0, n = w.length;
+  for (var e = 0; e < KIR_ISTISNO.length; e++) {
+    var st = KIR_ISTISNO[e][0];
+    if (low.indexOf(st) === 0) { out = KIR_ISTISNO[e][1]; i = st.length; if (w.charAt(0) !== low.charAt(0)) out = out.charAt(0).toUpperCase() + out.slice(1); break; }
+  }
+  for (; i < n; i++) {
+    var c = w.charAt(i), lc = low.charAt(i), nx = low.charAt(i + 1), nx2 = low.charAt(i + 2), oldin = i > 0 ? low.charAt(i - 1) : '';
+    var katta = c !== lc && lc !== "'", r;
+    if (lc === "'") {
+      r = i > 0 && i < n - 1 && /[a-z]/.test(oldin) && /[a-z]/.test(nx) ? 'ъ' : c;
+    } else if ((lc === 'o' || lc === 'g') && nx === "'") { r = lc === 'o' ? 'ў' : 'ғ'; i++; }
+    else if (lc === 's' && nx === "'" && nx2 === 'h') { r = 'сҳ'; i += 2; }
+    else if (lc === 's' && nx === 'h') { r = 'ш'; i++; }
+    else if (lc === 'c' && nx === 'h') { r = 'ч'; i++; }
+    else if (lc === 'y' && (nx === 'a' || nx === 'u' || nx === 'e' || (nx === 'o' && nx2 !== "'"))) { r = { a: 'я', u: 'ю', e: 'е', o: 'ё' }[nx]; i++; }
+    else if (lc === 'e') r = !oldin || /[aeiou]/.test(oldin) ? 'э' : 'е';
+    else r = KIR_HARF[lc] || c;
+    out += katta ? r.charAt(0).toUpperCase() + r.slice(1) : r;
+  }
+  return hammaKatta ? out.toUpperCase() : out;
+}
+/* Do'kon matnlarining ruscha tarjimasi: kalit — ekrandagi o'zbekcha matn (aynan), RU_P — o'zgaruvchili matnlar. */
+var RU = {
+  // umumiy, yuqori va pastki menyu
+  "Do'kon": 'Магазин', 'Savat': 'Корзина', 'Buyurtmalarim': 'Мои заказы', 'Boshqaruv': 'Управление', 'Chakana': 'Розница', 'Ulgurji': 'Опт',
+  'Ulgurji (pochka)': 'Опт (упаковками)', 'ulgurji': 'опт', 'Narx turi': 'Тип цены', "Bo'limlar": 'Разделы', 'Chimdim logotipi': 'Логотип Chimdim',
+  'Operator bilan suhbat': 'Чат с оператором', 'Yuklanmoqda…': 'Загрузка…', "Yuklab bo'lmadi": 'Не удалось загрузить', 'Qayta urinish': 'Повторить',
+  'Xatolik': 'Ошибка', "Xatolik yuz berdi. Qayta urinib ko'ring.": 'Произошла ошибка. Попробуйте ещё раз.',
+  "Namuna rejim: narxlar va ma'lumotlar haqiqiy emas. Do'kon Telegram'dagi bot orqali ochilganda ishlaydi.": 'Демо-режим: цены и данные ненастоящие. Магазин работает, когда открыт через бота в Telegram.',
+  "Do'konni Telegram'dagi Chimdim boti orqali oching.": 'Откройте магазин через бота Chimdim в Telegram.',
+  "Avtomatik: Telegram mavzusi bo'yicha": 'Автоматически: как в Telegram', 'Tun rejimi': 'Тёмная тема', 'Kun rejimi': 'Светлая тема',
+  "Ko'rinish: avtomatik": 'Оформление: автоматически', 'Orqaga': 'Назад', 'Yopish': 'Закрыть', 'Olish': 'Получить', 'Bekor qilish': 'Отменить',
+  "O'chirish": 'Удалить', 'Yuborish': 'Отправить', 'Yangilash': 'Обновить', 'Tanlang': 'Выберите', 'Bugun': 'Сегодня', 'Kecha': 'Вчера',
+  'bepul': 'бесплатно', 'Bepul': 'Бесплатно', 'dona': 'шт.', 'pochka': 'уп.', "so'm": 'сум', '/ dona': '/ шт.', '/ pochka': '/ уп.',
+  'Nusxalandi': 'Скопировано', 'Yuborilmoqda…': 'Отправляется…', 'yuborilmoqda…': 'отправляется…', 'saqlanmoqda…': 'сохраняется…', 'Yuborilmadi': 'Не отправлено',
+  // katalog
+  'Mahsulotlar': 'Товары', 'Ulgurji narxlar': 'Оптовые цены', 'Mahsulot qidirish': 'Поиск товаров', 'Hammasi': 'Все', 'Sevimlilar': 'Избранное',
+  'Tez kunda': 'Скоро', 'Savatga': 'В корзину', 'Narxi tez orada': 'Цена скоро появится', 'Tez kunda sotuvda': 'Скоро в продаже', "Hozircha yo'q": 'Пока нет в наличии',
+  "Mahsulotlar tez orada qo'shiladi.": 'Товары скоро появятся.', "Sevimlilar hozircha bo'sh: mahsulotdagi ♡ belgisini bosing.": 'В избранном пока пусто: нажмите ♡ на товаре.',
+  'Hech narsa topilmadi.': 'Ничего не найдено.', "Do'kon egasimisiz?": 'Вы владелец магазина?', 'Pochkalab ulgurji narxlarda oling.': 'Покупайте упаковками по оптовым ценам.',
+  "Do'kon sifatida ro'yxatdan o'tish": 'Зарегистрироваться как магазин',
+  "Do'kon arizangiz ko'rib chiqilmoqda. Tasdiqlangach, ulgurji narxlar shu yerda ochiladi.": 'Заявка магазина рассматривается. После подтверждения здесь откроются оптовые цены.',
+  'Kamaytirish': 'Уменьшить', "Ko'paytirish": 'Увеличить', "Sevimlilarga qo'shildi": 'Добавлено в избранное', 'Sevimlilardan olindi': 'Удалено из избранного',
+  'Aksiyalar': 'Акции', 'Aksiya va yangiliklar': 'Акции и новости', "E'lonni yopish": 'Закрыть объявление', "Ko'rish": 'Смотреть', 'Aksiya': 'Акция',
+  'Kod': 'Код', 'birinchi buyurtmaga': 'на первый заказ', 'Chegirma': 'Скидка', 'Tanlandi': 'Выбрано', '✓ Tanlandi': '✓ Выбрано',
+  // mahsulot sahifasi
+  "Ma'lumotlar": 'Характеристики', 'Mahsulot haqida': 'О товаре', 'Tarkibi': 'Состав', "Og'irligi": 'Вес', 'Saqlash sharti': 'Условия хранения',
+  'Yaroqlilik muddati': 'Срок годности', 'Hajmi': 'Объём', 'Sizga yoqishi mumkin': 'Вам может понравиться', 'Izohlar va baholar': 'Отзывы и оценки',
+  'Ulashish': 'Поделиться', "Do'stlarga ulashing": 'Поделитесь с друзьями', "Do'stlarga Chimdim'ni ulashing": 'Поделитесь Chimdim с друзьями',
+  'Havolani ochgan odamga shu mahsulot ochiladi': 'По ссылке откроется этот товар', "Havolani ochgan do'stingizga do'kon ochiladi": 'По ссылке у друга откроется магазин',
+  'Havolani nusxalash': 'Копировать ссылку', 'Havola tayyorlanmadi': 'Не удалось подготовить ссылку', 'Namuna rejim: ulashish bot ichida ishlaydi': 'Демо-режим: «Поделиться» работает внутри бота',
+  'Savol berish': 'Задать вопрос', "Mahsulot haqida so'rang — operator shu yerda javob beradi": 'Спросите о товаре — оператор ответит здесь',
+  'Boshqa mahsulotlar': 'Другие товары', "Bu mahsulot hozir sotuvda yo'q.": 'Этого товара сейчас нет в продаже.', 'Tez kunda sotuvga chiqadi': 'Скоро в продаже',
+  'Bu mahsulot hali sotuvda emas.': 'Этот товар ещё не в продаже.', 'Hozircha qolmagan.': 'Временно нет в наличии.',
+  'Sotuvga chiqqanda xabar olish uchun pastdagi tugmani bosing.': 'Чтобы получить уведомление о поступлении, нажмите кнопку ниже.',
+  'Xabar bering': 'Сообщить мне', 'Sotuvga chiqqanda xabar bering': 'Сообщить о начале продаж', 'Kelganda xabar bering': 'Сообщить о поступлении',
+  'Xabar beramiz': 'Сообщим', 'Sotuvga chiqqanda botda xabar beramiz.': 'Сообщим в боте, когда товар поступит в продажу.',
+  'Kelganda botda xabar beramiz.': 'Сообщим в боте, когда товар появится.', 'Xabar bekor qilindi': 'Уведомление отменено',
+  'Saqlandi. Xabar kelishi uchun botga yozish ruxsatini bering': 'Сохранено. Чтобы получить сообщение, разрешите боту писать вам',
+  "Savatga qo'shish": 'В корзину', "Savatga o'tish": 'Перейти в корзину', "Savatga qo'shildi": 'Добавлено в корзину', 'Savatga solindi': 'Добавлено в корзину',
+  'Rasmni kattalashtirish': 'Увеличить фото', 'Keyingi rasm': 'Следующее фото', 'Oldingi rasm': 'Предыдущее фото',
+  'Ikki barmoq bilan yoki ikki marta bosib kattalashtiring': 'Увеличьте двумя пальцами или двойным нажатием',
+  // izohlar
+  'Siz': 'Вы', 'Xarid qilgan': 'Покупатель', 'Sizning bahoingiz': 'Ваша оценка', 'Siz ham baholang': 'Оцените и вы',
+  "Fikringiz (ixtiyoriy): ta'mi, yangiligi, qadog'i…": 'Ваш отзыв (необязательно): вкус, свежесть, упаковка…', 'Fikringiz (ixtiyoriy)': 'Ваш отзыв (необязательно)',
+  'Izoh matni': 'Текст отзыва', "Izohingiz hozircha do'konda ko'rinmaydi.": 'Ваш отзыв пока не виден в магазине.',
+  'Baho va izohni shu mahsulotni olganlar qoldiradi: buyurtmangiz yetkazilgach shu yerda yozasiz.': 'Оценки и отзывы оставляют покупатели этого товара: напишете здесь после доставки заказа.',
+  "Hali izoh yo'q.": 'Отзывов пока нет.', "Birinchi bo'lib yozing!": 'Напишите первым!', 'Izohlar yuklanmadi. Sahifani keyinroq qayta oching.': 'Не удалось загрузить отзывы. Откройте страницу позже.',
+  'Rahmat! Bahoingiz saqlandi': 'Спасибо! Ваша оценка сохранена', 'Yulduzlarni tanlang': 'Выберите звёзды', 'Baho: 1 dan 5 gacha': 'Оценка: от 1 до 5',
+  'Baholash': 'Оценка', 'Baholarni yuborish': 'Отправить оценки', "Har bir mahsulotga yulduz qo'ying, xohlasangiz fikr yozing.": 'Поставьте звёзды каждому товару и при желании напишите отзыв.',
+  'Baholaringiz saqlandi. Ular boshqa xaridorlarga tanlashda yordam beradi.': 'Ваши оценки сохранены. Они помогут другим покупателям с выбором.',
+  "Bu mahsulot uchun baho qo'yib bo'lmaydi.": 'Этот товар нельзя оценить.',
+  // savat va promo kod
+  'Promo kodingiz bormi?': 'Есть промокод?', 'Promo kod': 'Промокод', 'Masalan: BAHOR10': 'Например: BAHOR10', "Qo'llash": 'Применить', 'Tekshirilmoqda…': 'Проверяем…',
+  'Promo kodni yozing.': 'Введите промокод.', 'Promo kod ishlamadi': 'Промокод не сработал', 'Olib tashlash': 'Убрать', 'Promo kod tekshirilmoqda…': 'Проверяем промокод…',
+  "rasmiylashtirishda qo'llanadi.": 'применится при оформлении.', 'Rasmiylashtirish': 'Оформить заказ', "Bu mahsulotlar hozir sotuvda yo'q": 'Этих товаров сейчас нет в продаже',
+  // rasmiylashtirish
+  'Ismingiz': 'Ваше имя', 'Telefon raqam': 'Номер телефона', 'Telefon': 'Телефон', 'Telegram raqamim': 'Мой номер в Telegram', 'Raqam yuborilmadi': 'Номер не отправлен',
+  'Yetkazish': 'Доставка', 'Kuryer (Toshkent)': 'Курьер (Ташкент)', "O'zi olib ketadi": 'Самовывоз', 'Viloyatga (pochta / BTS)': 'В регион (почта / BTS)',
+  'Narxini operator aytadi': 'Стоимость уточнит оператор', 'operator aytadi': 'уточнит оператор', 'keyingi qadamda': 'на следующем шаге',
+  'Yetkazish manzili': 'Адрес доставки', 'Manzil': 'Адрес', "Tuman, ko'cha, uy, kvartira": 'Район, улица, дом, квартира', "Tuman/shahar, ko'cha, uy": 'Район/город, улица, дом',
+  "Shahar/tuman, ko'cha, mo'ljal": 'Город/район, улица, ориентир', "Mo'ljal (ixtiyoriy)": 'Ориентир (необязательно)', 'Izoh (ixtiyoriy)': 'Комментарий (необязательно)',
+  "Masalan: qo'ng'iroq qilib keling": 'Например: позвоните перед приездом', 'Viloyat': 'Регион',
+  'Toshkent viloyati': 'Ташкентская область', 'Andijon': 'Андижан', 'Buxoro': 'Бухара', "Farg'ona": 'Фергана', 'Jizzax': 'Джизак', 'Xorazm': 'Хорезм',
+  'Namangan': 'Наманган', 'Navoiy': 'Навои', 'Qashqadaryo': 'Кашкадарья', "Qoraqalpog'iston": 'Каракалпакстан', 'Samarqand': 'Самарканд', 'Sirdaryo': 'Сырдарья',
+  'Surxondaryo': 'Сурхандарья', 'Toshkent': 'Ташкент',
+  "To'lov": 'Оплата', 'Naqd (yetkazganda)': 'Наличными (при получении)', "Naqd to'lov": 'Оплата наличными', 'Naqd': 'Наличные',
+  "Mahsulotni olganda to'laysiz": 'Оплата при получении товара', "Kartaga o'tkazma": 'Перевод на карту', 'Karta': 'Карта',
+  'Karta raqami buyurtmadan keyin chiqadi': 'Номер карты появится после заказа', "Hozir Telegram ichida to'lanadi": 'Оплата прямо в Telegram',
+  'Jami': 'Итого', 'Buyurtma berish': 'Оформить заказ', '+ yetkazish': '+ доставка',
+  'Avtomatik aniqlash': 'Определить автоматически', 'Xaritada belgilash': 'Отметить на карте', "Xaritada o'zgartirish": 'Изменить на карте',
+  'Aniqlanmoqda…': 'Определяем…', 'Manzil aniqlanmoqda…': 'Определяем адрес…',
+  'Xaritadagi nuqta kerak — kuryer aynan shu joyga keladi.': 'Нужна точка на карте — курьер приедет именно сюда.',
+  'Kuryer adashmasligi uchun manzilni xaritada belgilang: «Avtomatik aniqlash» yoki «Xaritada belgilash».': 'Чтобы курьер не ошибся, отметьте адрес на карте: «Определить автоматически» или «Отметить на карте».',
+  "Joylashuv belgilandi: kuryer aniq nuqtani ko'radi": 'Местоположение отмечено: курьер увидит точную точку',
+  'Joy belgilandi. Manzilni ham yozing.': 'Место отмечено. Напишите и адрес.', 'Joy belgilandi. Uy va xonadon raqamini tekshiring.': 'Место отмечено. Проверьте номер дома и квартиры.',
+  'Manzil aniqlandi. Uy va xonadon raqamini tekshiring.': 'Адрес определён. Проверьте номер дома и квартиры.',
+  'Joylashuv aniqlanmadi. Manzilni yozing.': 'Не удалось определить местоположение. Напишите адрес.', 'Joylashuv biriktirildi. Manzilni ham yozing.': 'Местоположение прикреплено. Напишите и адрес.',
+  'Joylashuvga ruxsat berilmadi. Manzilni yozing yoki ruxsat bering.': 'Доступ к геолокации не дан. Напишите адрес или разрешите доступ.',
+  'Joylashuvga ruxsat berilmagan. Manzilni yozing yoki ruxsat bering.': 'Доступ к геолокации не дан. Напишите адрес или разрешите доступ.',
+  'Joylashuvga ruxsat berilmagan. Telegram sozlamalarini ochaymi?': 'Доступ к геолокации не разрешён. Открыть настройки Telegram?',
+  "Bu qurilmada joylashuvni aniqlab bo'lmadi. Manzilni yozing.": 'На этом устройстве не удалось определить местоположение. Напишите адрес.',
+  'Manzil nomi topilmadi: kuryerga xaritadagi nuqta yuboriladi': 'Название адреса не найдено: курьеру отправится точка на карте',
+  "Oldingi buyurtmadagi nuqta. Boshqa joy bo'lsa, o'zgartiring": 'Точка из прошлого заказа. Если адрес другой — измените',
+  'Xarita yuklanmoqda…': 'Загрузка карты…', 'Xarita yuklanmadi. Internetni tekshirib qayta oching.': 'Карта не загрузилась. Проверьте интернет и откройте снова.',
+  "Xaritani suring yoki qidiring: belgi turgan joy yetkazish manzili bo'ladi": 'Двигайте карту или ищите: место под меткой станет адресом доставки',
+  'Belgini kerakli joyga keltiring…': 'Наведите метку на нужное место…', 'Shu joyni tanlash': 'Выбрать это место', 'Manzilni qidirish': 'Поиск адреса',
+  "Ko'cha, mahalla yoki joy nomi": 'Улица, махалля или название места', 'Qidirilmoqda…': 'Ищем…', "Topilmadi. Xaritani surib, joyni o'zingiz belgilang.": 'Не найдено. Сдвиньте карту и отметьте место сами.',
+  'Mening joylashuvim': 'Моё местоположение', 'Xarita': 'Карта',
+  'Ismingizni yozing.': 'Напишите ваше имя.', "Telefon raqamni to'g'ri kiriting.": 'Введите правильный номер телефона.', "Telefon raqam noto'g'ri.": 'Неверный номер телефона.',
+  'Yetkazish usulini tanlang.': 'Выберите способ доставки.', 'Viloyatni tanlang.': 'Выберите регион.', "Manzilni to'liq yozing.": 'Напишите адрес полностью.',
+  'Manzilni yozing.': 'Напишите адрес.', "To'lov usulini tanlang.": 'Выберите способ оплаты.',
+  // tayyor ekran
+  "Buyurtma holati botda va «Buyurtmalarim» bo'limida ko'rinadi.": 'Статус заказа виден в боте и в разделе «Мои заказы».',
+  "Mahsulotni olganingizda to'laysiz. Operatorimiz tez orada bog'lanadi.": 'Оплатите при получении товара. Наш оператор скоро свяжется с вами.',
+  "Ro'yxatdan o'tdingiz.": 'Вы зарегистрированы.', "Keyingi buyurtmada ism, telefon va manzilingiz o'zi to'ldiriladi.": 'В следующем заказе имя, телефон и адрес заполнятся автоматически.',
+  'Botga qaytish': 'Вернуться в бот', "Do'konga qaytish": 'Вернуться в магазин', 'Yana xarid qilish': 'Купить ещё', "Kartaga o'tkazing": 'Переведите на карту',
+  'Karta raqamini nusxalash': 'Копировать номер карты', "To'lagach": 'После оплаты', 'chek rasmini botga yuboring': 'отправьте фото чека боту',
+  'Tekshirilgach xabar beramiz.': 'Сообщим после проверки.', "To'lash": 'Оплатить', "To'lov qabul qilindi": 'Оплата получена', "To'lov amalga oshmadi": 'Оплата не прошла',
+  "To'lov oynasi ochilmasa, tugmani bosing.": 'Если окно оплаты не открылось, нажмите кнопку.', "Namuna rejim: to'lov oynasi Telegram ichida ochiladi": 'Демо-режим: окно оплаты открывается в Telegram',
+  "Bot sizga xabar yubora olmaydi: buyurtma holatini «Buyurtmalarim» bo'limida kuzating.": 'Бот не может отправлять вам сообщения: следите за статусом заказа в разделе «Мои заказы».',
+  'Buyurtmangiz tez orada tasdiqlanadi.': 'Ваш заказ скоро подтвердят.',
+  // buyurtmalarim
+  "Hali buyurtma yo'q.": 'Заказов пока нет.', 'Yangi': 'Новый', 'Tasdiqlandi': 'Подтверждён', "Yo'lda": 'В пути', 'Yetkazildi': 'Доставлен', 'Bekor qilindi': 'Отменён',
+  "To'lanmagan": 'Не оплачен', 'Chek yuborildi': 'Чек отправлен', "To'landi": 'Оплачен', 'Topilmadi': 'Оплата не найдена',
+  '⭐ Baholash': '⭐ Оценить', 'Qayta buyurtma': 'Повторить заказ', 'Savol': 'Вопрос', "Kuryerni xaritada ko'rish": 'Курьер на карте', 'Kuryer': 'Курьер', 'jonli joylashuv': 'живая геолокация',
+  "Kuryer qayerdaligi bot chatidagi xaritada ko'rinib turadi.": 'Где сейчас курьер — видно на карте в чате с ботом.',
+  "Kuryer joylashuvi bot chatida ko'rinadi": 'Местоположение курьера видно в чате с ботом',
+  // ulgurji ro'yxatdan o'tish
+  "Do'konlar uchun": 'Для магазинов', "Ro'yxatdan o'ting — tasdiqlangach, pochkalab ulgurji narxlar ochiladi.": 'Зарегистрируйтесь — после подтверждения откроются оптовые цены за упаковку.',
+  "Do'kon nomi": 'Название магазина', 'Arizani yuborish': 'Отправить заявку', 'Ariza yuborildi': 'Заявка отправлена',
+  "Tasdiqlangach, botda xabar keladi va do'konda ulgurji narxlar ochiladi.": 'После подтверждения придёт сообщение в боте, и в магазине откроются оптовые цены.',
+  "Do'kon nomini yozing.": 'Напишите название магазина.',
+  // suhbat
+  'Operator': 'Оператор', 'Bot': 'Бот', 'javob kutmoqda': 'ждёт ответа', 'Rasm': 'Фото', 'Ovozli xabar': 'Голосовое сообщение', 'Video': 'Видео', 'Audio': 'Аудио',
+  'Stiker': 'Стикер', 'Fayl': 'Файл', 'Xabar': 'Сообщение', "E'lon": 'Объявление', 'Rahmat': 'Спасибо', 'Mahsulot tanlash': 'Выбрать товары',
+  "To'lov usullari hali sozlanmagan.": 'Способы оплаты ещё не настроены.',
+  'Suhbat': 'Чат', 'Savolingiz bormi?': 'Есть вопрос?',
+  'Mahsulot, narx, yetkazib berish yoki buyurtmangiz haqida yozing — operator tez orada javob beradi.': 'Напишите о товаре, цене, доставке или своём заказе — оператор скоро ответит.',
+  'Xabar yozing…': 'Напишите сообщение…', 'Xabar matni': 'Текст сообщения', 'Tez savollar': 'Быстрые вопросы',
+  'Buyurtmam qayerda?': 'Где мой заказ?', 'Yetkazib berish qancha turadi?': 'Сколько стоит доставка?', "Qanday to'lasa bo'ladi?": 'Как можно оплатить?',
+  'Ulgurji narxlar haqida': 'Об оптовых ценах', 'Avtomatik javob': 'Автоответ', "Bog'lanishni olib tashlash": 'Убрать привязку',
+  // ulashish matni (Telegram'ga ketadi)
+  "Havolani bosing, Chimdim do'konida ochiladi.": 'Нажмите на ссылку — откроется в магазине Chimdim.',
+  "Chimdim — yong'oq, qurt, quritilgan marojniy va quruq mevalar. Havolani bosing, do'kon Telegram ichida ochiladi.": 'Chimdim — орехи, курт, сушёное мороженое и сухофрукты. Нажмите на ссылку — магазин откроется прямо в Telegram.',
+  // server xatolari (do'konda chiqadi)
+  'Mahsulot tanlanmagan': 'Товар не выбран', 'Izohlar hozircha yopilgan': 'Отзывы временно закрыты', "Noto'g'ri so'rov": 'Неверный запрос', 'Mahsulot topilmadi': 'Товар не найден',
+  'Yulduzlardan birini tanlang (1 dan 5 gacha)': 'Выберите оценку (от 1 до 5)', "Ulashish hozircha o'chirilgan": '«Поделиться» временно отключено',
+  "Havola yaratilmadi. Birozdan keyin qayta urinib ko'ring.": 'Не удалось создать ссылку. Попробуйте чуть позже.', "Mahsulot topilmadi yoki do'konda yo'q": 'Товар не найден или его нет в магазине',
+  "Savat bo'sh": 'Корзина пуста', "Juda ko'p mahsulot": 'Слишком много товаров', "Mahsulot topilmadi yoki sotuvda yo'q": 'Товар не найден или его нет в продаже',
+  'Promo kodni yozing': 'Введите промокод', 'Bunday promo kod topilmadi': 'Такой промокод не найден', 'Bu promo kod hozir ishlamaydi': 'Этот промокод сейчас не действует',
+  'Promo kod muddati tugagan': 'Срок действия промокода истёк', 'Bu promo kod boshqa mijoz uchun': 'Этот промокод для другого покупателя',
+  'Promo kod faqat chakana xarid uchun': 'Промокод только для розничной покупки', "Promo kod faqat do'konlar (ulgurji xarid) uchun": 'Промокод только для магазинов (оптовая покупка)',
+  'Promo kod faqat birinchi buyurtma uchun': 'Промокод только для первого заказа', 'Promo kod limiti tugagan': 'Лимит промокода исчерпан',
+  "Siz bu promo kodni ishlatib bo'lgansiz": 'Вы уже использовали этот промокод', 'Promo kod savatdagi mahsulotlarga tegishli emas': 'Промокод не относится к товарам в корзине',
+  'Promo kodlar hozircha ishlamaydi': 'Промокоды временно не работают', "Ulgurji savdo hozircha to'xtatilgan": 'Оптовая торговля временно приостановлена',
+  "Ulgurji narxlar faqat tasdiqlangan do'konlar uchun": 'Оптовые цены — только для подтверждённых магазинов',
+  "Do'kondagi suhbat hozircha yopiq. Savolingizni botning o'ziga yozing — operator javob beradi": 'Чат в магазине временно закрыт. Напишите вопрос прямо боту — оператор ответит',
+  "Xabar bo'sh": 'Сообщение пустое', "Juda ko'p xabar yuborildi. Birozdan keyin yozing.": 'Слишком много сообщений. Напишите чуть позже.',
+  "Juda ko'p urinish. Manzilni qo'lda yozing.": 'Слишком много попыток. Напишите адрес вручную.', "Joylashuv noto'g'ri": 'Неверное местоположение',
+  'Kamida 3 ta harf yozing': 'Напишите минимум 3 буквы', 'Buyurtma topilmadi': 'Заказ не найден', "Bu buyurtma to'langan": 'Этот заказ оплачен',
+  'Bu buyurtma bekor qilingan': 'Этот заказ отменён', "Bu buyurtma onlayn to'lanmaydi": 'Этот заказ нельзя оплатить онлайн',
+  "To'lov havolasi yaratilmadi. Birozdan keyin urinib ko'ring.": 'Не удалось создать ссылку на оплату. Попробуйте чуть позже.',
+  "Do'kon nomini yozing": 'Напишите название магазина', "Do'kon manzilini yozing": 'Напишите адрес магазина', "Telefon raqam noto'g'ri": 'Неверный номер телефона',
+  "Ulgurji savdo hozircha to'xtatilgan. Chakana narxda buyurtma bering": 'Оптовая торговля приостановлена. Оформите заказ по розничной цене',
+  "Telefon raqamni to'g'ri kiriting": 'Введите правильный номер телефона', 'Yetkazish usulini tanlang': 'Выберите способ доставки',
+  "Yetkazish manzilini to'liq yozing": 'Напишите адрес доставки полностью', 'Viloyatni tanlang': 'Выберите регион',
+  "Manzilni to'liq yozing (tuman, ko'cha, uy)": 'Напишите адрес полностью (район, улица, дом)', "To'lov usulini tanlang": 'Выберите способ оплаты',
+  'Rasm topilmadi': 'Фото не найдено', "Rasm Telegram'da topilmadi": 'Фото не найдено в Telegram', "Rasm yuklanmadi, birozdan keyin urinib ko'ring": 'Фото не загрузилось, попробуйте чуть позже',
+  'Rasm yuklanmadi': 'Фото не загрузилось', "Noma'lum til": 'Неизвестный язык', 'Bu til yoqilmagan': 'Этот язык не включён',
+  "Bu mahsulot uchun xabar berish yoqilmagan.": 'Для этого товара уведомления не включены.', 'Xabar bekor qilindi.': 'Уведомление отменено.'
+};
+function ruPul(s) { return String(s).replace(/so'm/g, 'сум'); }
+var RU_P = [
+  [/^(\d[\d\s\u00a0]*) so'm$/, function (m) { return m[1] + ' сум'; }],
+  [/^(\d+(?:[.,]\d+)?)\s*(g|gr|gramm|kg|ml|l|litr)\.?( banka(?:da)?)?$/i, function (m) {
+    var u = { g: 'г', gr: 'г', gramm: 'г', kg: 'кг', ml: 'мл', l: 'л', litr: 'л' }[m[2].toLowerCase()];
+    return m[3] ? 'банка ' + m[1] + ' ' + u : m[1] + ' ' + u; }],
+  [/^(\d+) (dona|ta)$/, function (m) { return m[1] + ' шт.'; }],
+  [/^(\d+) pochka$/, function (m) { return m[1] + ' уп.'; }],
+  [/^(\d+) (oy|kun|yil)$/, function (m) { var n = m[1]; return n + ' ' + { oy: ruKop(n, 'месяц', 'месяца', 'месяцев'), kun: ruKop(n, 'день', 'дня', 'дней'), yil: ruKop(n, 'год', 'года', 'лет') }[m[2]]; }],
+  [/^(\d) yulduz$/, function (m) { return m[1] + ' ' + ruKop(m[1], 'звезда', 'звезды', 'звёзд'); }],
+  [/^(\d+) ta baho$/, function (m) { return m[1] + ' ' + ruKop(m[1], 'оценка', 'оценки', 'оценок'); }],
+  [/^1 pochka = (\d+) dona$/, function (m) { return '1 уп. = ' + m[1] + ' шт.'; }],
+  [/^Sevimlilar: (.+)$/, function (m) { return 'Избранное: ' + Lt(m[1]); }],
+  [/^(.+): batafsil$/, function (m) { return Lt(m[1]) + ': подробнее'; }],
+  [/^(.+): rasmlar$/, function (m) { return 'Фото: ' + Lt(m[1]); }],
+  [/^(.+) miqdori$/, function (m) { return 'Количество: ' + Lt(m[1]); }],
+  [/^(.+) haqida fikr$/, function (m) { return 'Отзыв: ' + Lt(m[1]); }],
+  [/^Rasmni kattalashtirish \((\d+)\/(\d+)\)$/, function (m) { return 'Увеличить фото (' + m[1] + '/' + m[2] + ')'; }],
+  [/^(\d+) \/ (\d+): ([\s\S]+)$/, function (m) { return m[1] + ' / ' + m[2] + ': ' + Lt(m[3]); }],
+  [/^Ko'rinish: ([\s\S]+)\. Almashtirish$/, function (m) { return 'Оформление: ' + Lt(m[1]) + '. Сменить'; }],
+  [/^(.+) gacha$/, function (m) { return 'до ' + m[1]; }],
+  [/^(.+) dan oshsa bepul$/, function (m) { return 'бесплатно от ' + ruPul(m[1]); }],
+  [/^(.+) \+ yetkazish$/, function (m) { return m[1] + ' + доставка'; }],
+  [/^🎁 (\S+) promo kodi bilan (.+) tejadingiz\.?$/, function (m) { return '🎁 С промокодом ' + m[1] + ' вы сэкономили ' + ruPul(m[2]); }],
+  [/^Promo kod qo'llandi: −(.+)$/, function (m) { return 'Промокод применён: −' + ruPul(m[1]); }],
+  [/^Promo (\S+): −(.+)$/, function (m) { return 'Промокод ' + m[1] + ': −' + ruPul(m[2]); }],
+  [/^Buyurtma №(\d+) qabul qilindi$/, function (m) { return 'Заказ №' + m[1] + ' принят'; }],
+  [/^Buyurtma №(\d+)$/, function (m) { return 'Заказ №' + m[1]; }],
+  [/^Mahsulot: ([\s\S]+)$/, function (m) { return 'Товар: ' + Lt(m[1]); }],
+  [/^№(\d+) — baholash$/, function (m) { return '№' + m[1] + ' — оценка'; }],
+  [/^№(\d+) buyurtma topilmadi\.$/, function (m) { return 'Заказ №' + m[1] + ' не найден.'; }],
+  [/^№(\d+) buyurtma yetkazilgach mahsulotlarni baholaysiz\.$/, function (m) { return 'Оценить товары можно после доставки заказа №' + m[1] + '.'; }],
+  [/^Ulgurji buyurtma kamida (.+) bo'lishi kerak\.?$/, function (m) { return 'Минимальный оптовый заказ — ' + ruPul(m[1]).replace(/ pochka$/, ' уп.') + '.'; }],
+  [/^Savatga solindi\. Hozir yo'q: ([\s\S]+)$/, function (m) { return 'Добавлено в корзину. Сейчас нет: ' + m[1].split(', ').map(Lt).join(', '); }],
+  [/^Savolingizni yozing — operator javobi shu yerda va bot chatida keladi(?:\. Ish vaqti: ([\s\S]+?))?\.?$/, function (m) {
+    return 'Напишите вопрос — ответ оператора придёт сюда и в чат с ботом' + (m[1] ? '. Время работы: ' + Lt(m[1]) : '') + '.'; }],
+  [/^Operator bilan suhbat — (\d+) ta yangi javob$/, function (m) { return 'Чат с оператором — новых ответов: ' + m[1]; }],
+  [/^([\s\S]+)\. Promo kodsiz buyurtma berish uchun tugmani yana bosing\.$/, function (m) { return Lt(m[1]) + '. Чтобы оформить заказ без промокода, нажмите кнопку ещё раз.'; }],
+  [/^Promo kod (\S+) savatda o'zi qo'llanadi$/, function (m) { return 'Промокод ' + m[1] + ' применится в корзине автоматически'; }],
+  [/^Promo kod (\S+) dan boshlab ishlaydi$/, function (m) { return 'Промокод действует с ' + m[1]; }],
+  [/^Promo kod (.+) dan katta buyurtmaga ishlaydi$/, function (m) { return 'Промокод действует для заказа от ' + ruPul(m[1]); }],
+  [/^Siz bu promo kodni (\d+) marta ishlatib bo'lgansiz$/, function (m) { return 'Вы уже использовали этот промокод ' + m[1] + ' ' + ruKop(m[1], 'раз', 'раза', 'раз'); }],
+  [/^(.+) hali sotuvga chiqmagan — tez kunda\. Savatdan olib tashlang$/, function (m) { return Lt(m[1]) + ' ещё не в продаже — скоро появится. Уберите из корзины'; }],
+  [/^(.+) hozircha yo'q$/, function (m) { return Lt(m[1]) + ' — временно нет в наличии'; }],
+  [/^Miqdor noto'g'ri: (.+)$/, function (m) { return 'Неверное количество: ' + Lt(m[1]); }],
+  [/^(.+) narxi hali kiritilmagan$/, function (m) { return 'Цена товара «' + Lt(m[1]) + '» ещё не указана'; }],
+  [/^Baho faqat olgan mahsulotingizga qo'yiladi: (.+)$/, function (m) { return 'Оценку можно поставить только купленному товару: ' + Lt(m[1]); }],
+  [/^(.+) orqali to'lash$/, function (m) { return 'Оплатить через ' + m[1]; }],
+  [/^(.+) to'lash$/, function (m) { return 'Оплатить ' + ruPul(m[1]); }],
+  [/^([\s\S]+) × (\d+(?:[.,]\d+)?) (dona|pochka)((?:, [\s\S]+ × \d+(?:[.,]\d+)? (?:dona|pochka))*)$/, function (m) {
+    return m[0].split(', ').map(function (q) { var x = /^([\s\S]+) × (\S+) (dona|pochka)$/.exec(q); return x ? Lt(x[1]) + ' × ' + x[2] + ' ' + RU[x[3]] : Lt(q); }).join(', '); }]
+];
+/* ---------- 2.6 Tillar: o'zbekcha (lotin), ўзбекча (кирилл), русский ----------
+ * Do'kon matnlari ekranga chiqqanda tarjima qilinadi (trDom + MutationObserver): ruscha — lug'atdan (RU, RU_P),
+ * kirill — o'girib. Siz yozgan matnlar (mahsulot, banner…) — serverdagi «Tarjimalar»dan (TIL_TR).
+ * Boshqaruv paneli o'zbekchada qoladi. .notr ichidagi matnlar (mijoz yozganlari, kodlar) tarjima qilinmaydi. */
+var TIL = 'uz', TIL_TR = {}, TIL_YOQ = ['uz', 'kir', 'ru'], TIL_TANLANGAN = false, TIL_MO = null, TIL_OCH = false;
+var TIL_NOM = { uz: "O'zbekcha", kir: 'Ўзбекча', ru: 'Русский' };
+var TIL_QISQA = { uz: 'UZ', kir: 'ЎЗ', ru: 'RU' };
+var TIL_HTML = { uz: 'uz', kir: 'uz-Cyrl', ru: 'ru' };
+var TIL_ATTR = ['placeholder', 'title', 'aria-label', 'alt'];
+var TIL_ADMIN = { admin: 1, aorder: 1, aproduct: 1, apromo: 1, asuhbat: 1, axabar: 1, akatalog: 1, abanner: 1, aelon: 1, amenyu: 1, amatn: 1, atarjima: 1 };
+(function () {
+  var t = '';
+  try { t = localStorage.getItem('chimdim_til') || ''; } catch (e) {}
+  var qt = q.get('til');
+  if (qt) t = qt;
+  if (!t) {
+    var lc = String((INTG && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) || '').toLowerCase().split('-')[0];
+    t = ['ru', 'be', 'uk', 'kk', 'ky'].indexOf(lc) >= 0 ? 'ru' : 'uz';
+  }
+  TIL = TIL_NOM[t] ? t : 'uz';
+})();
+function tilAdmin() { return !!TIL_ADMIN[S.view]; }
+function tlKalit(s) { return String(s).replace(/[ʻʼ‘’`´]/g, "'").replace(/[ \t\u00a0]+/g, ' ').replace(/ *\n */g, '\n').trim(); }
+function ruKop(n, bir, ikki, kop) {
+  var a = Math.abs(Math.floor(Number(String(n).replace(/\s/g, '')) || 0)) % 100, b = a % 10;
+  return a > 10 && a < 20 ? kop : b === 1 ? bir : b >= 2 && b <= 4 ? ikki : kop;
+}
+function ruQolip(k) {
+  for (var i = 0; i < RU_P.length; i++) {
+    var m = RU_P[i][0].exec(k);
+    if (m) return typeof RU_P[i][1] === 'function' ? RU_P[i][1](m) : k.replace(RU_P[i][0], RU_P[i][1]);
+  }
+  return null;
+}
+function ruBir(k) {
+  if (RU[k] !== undefined) return RU[k];
+  var g = TIL_TR[k];
+  if (g && g.r) return g.r;
+  return ruQolip(k);
+}
+var TIL_LOTIN_OK = /\b(?:[A-Z]{2,}|Chimdim|Click|Payme|Telegram|Uzcard|Humo|Visa|Mastercard)\b/g;
+var TIL_KOD = /^[^A-Za-z0-9]*[A-Z][A-Z0-9_-]{2,}$/;           // promo kod: BAHOR10 — o'zgarmaydi
+var TIL_BREND = /^(?:Chimdim|CHIMDIM|Click|Payme|Telegram|Uzcard|Humo|Visa|Mastercard|BTS|Bir chimdim — maza qildim!)$/;
+/** Bitta bo'lak: lug'at, tarjimalar, qoliplar; boshidagi belgi (🎁, ·) va oxiridagi tinish belgisisiz ham. */
+function tarjBir(k) {
+  var r = ruBir(k);
+  if (r !== null) return r;
+  var bosh = '', ox = '', m = /^([^A-Za-z0-9]+)([A-Za-z0-9][\s\S]*)$/.exec(k), o = k;
+  if (m) { bosh = m[1]; o = m[2]; r = ruBir(o); if (r !== null) return bosh + r; }
+  m = /^([\s\S]*?[A-Za-z)'])([\s:.!?…,;—–›»→-]+)$/.exec(o);
+  if (m) { ox = m[2]; r = ruBir(m[1]); if (r !== null) return bosh + r + ox; }
+  return null;
+}
+/** Bitta matn (o'zbekcha) → joriy til. Topilmasa — null. «A · B · C» — har bo'lagi alohida. */
+function tarj(t) {
+  var k = tlKalit(t), g = TIL_TR[k];
+  if (TIL === 'kir') return g && g.k ? g.k : kirillga(t);
+  if (g && g.r) return g.r;
+  if (TIL_BREND.test(k) || TIL_KOD.test(k) || (/[\u0400-\u04ff]/.test(k) && !/[A-Za-z]/.test(k.replace(TIL_LOTIN_OK, '')))) return k;
+  var r = tarjBir(k);
+  if (r !== null) return r;
+  var jm = k.match(/[^.!?]+[.!?]+(\s+|$)/g);
+  if (jm && jm.length > 1 && jm.join('') === k) {
+    var jr = jm.map(function (x) { return tarjBir(x.trim()); });
+    if (jr.every(function (x) { return x !== null; })) return jr.join(' ');
+  }
+  if (k.indexOf(' · ') > 0) {
+    var ok = false;
+    var bo = k.split(' · ').map(function (x) {
+      if (!/[A-Za-z]/.test(x) || TIL_KOD.test(x) || TIL_BREND.test(x)) return x;
+      var y = tarjBir(x);
+      if (y === null && window.__tilYoq && /[A-Za-z]{3}/.test(x)) window.__tilYoq.add(x);
+      if (y !== null) { ok = true; return y; }
+      return x;
+    });
+    if (ok) return bo.join(' · ');
+  }
+  return null;
+}
+function Lt(s) {
+  if (TIL === 'uz' || s === null || s === undefined) return s;
+  var str = String(s);
+  if (!/[A-Za-z]/.test(str)) return str;
+  var t = str.trim();
+  if (!t) return str;
+  var i = str.indexOf(t), r = tarj(t);
+  if (r === null && window.__tilYoq) window.__tilYoq.add(tlKalit(t));     // sinov: tarjimasi yo'q matnlar
+  return r === null ? str : str.slice(0, i) + r + str.slice(i + t.length);
+}
+/** Matn tugunlari: asli (o'zbekcha) saqlanadi — til almashsa, qaytadan tarjima qilinadi. */
+function trTugun(n) {
+  var v = n.nodeValue;
+  if (v === null || (n.__tr === undefined && !/[A-Za-z]/.test(v))) return;
+  var p = n.parentNode;
+  if (!p || (p.closest && p.closest('.notr,[translate="no"],script,style,textarea,code,.leaflet-control-attribution'))) return;
+  if (tilAdmin() && p.closest && p.closest('#view,#toast')) return;
+  var asl = n.__tr !== undefined && v === n.__tr ? n.__uz : v;
+  var r = TIL === 'uz' ? asl : Lt(asl);
+  n.__uz = asl; n.__tr = r;
+  if (r !== v) n.nodeValue = r;
+}
+function trEl(el) {
+  if (!el.getAttribute || (el.closest && el.closest('.notr,[translate="no"],.leaflet-control-attribution'))) return;
+  if (tilAdmin() && el.closest && el.closest('#view,#toast')) return;
+  for (var i = 0; i < TIL_ATTR.length; i++) {
+    var a = TIL_ATTR[i], v = el.getAttribute(a);
+    if (v === null) continue;
+    var uz = el.__uzA || (el.__uzA = {}), tr = el.__trA || (el.__trA = {});
+    var asl = tr[a] !== undefined && v === tr[a] ? uz[a] : v;
+    var r = TIL === 'uz' ? asl : Lt(asl);
+    uz[a] = asl; tr[a] = r;
+    if (r !== v) el.setAttribute(a, r);
+  }
+}
+function trDom(root, majburiy) {
+  if ((TIL === 'uz' && !majburiy) || !root || root.isConnected === false) return;   // o'chirib bo'lingan tugun — kerak emas
+  if (root.nodeType === 3) { trTugun(root); return; }
+  if (root.nodeType !== 1 && root.nodeType !== 11) return;
+  if (root.nodeType === 1) { if (root.closest && root.closest('.notr,[translate="no"]')) return; trEl(root); }
+  var w = document.createTreeWalker(root, 5, { acceptNode: function (n) {
+    return n.nodeType === 1 && n.classList && (n.classList.contains('notr') || n.getAttribute('translate') === 'no') ? 2 : 1;
+  } });
+  var n;
+  while ((n = w.nextNode())) { if (n.nodeType === 3) trTugun(n); else trEl(n); }
+}
+function tilKuzat() {
+  if (TIL_MO) { TIL_MO.disconnect(); TIL_MO = null; }
+  if (TIL === 'uz' || typeof MutationObserver === 'undefined') return;
+  TIL_MO = new MutationObserver(function (list) {
+    for (var i = 0; i < list.length; i++) {
+      var m = list[i];
+      if (m.target && m.target.isConnected === false) continue;
+      if (m.type === 'characterData') trTugun(m.target);
+      else if (m.type === 'attributes') trEl(m.target);
+      else for (var j = 0; j < m.addedNodes.length; j++) trDom(m.addedNodes[j]);
+    }
+  });
+  TIL_MO.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: TIL_ATTR });
+}
+
+/* ---- ma'lumotlar (mahsulot, banner, aksiya…) joriy tilda; asli S.d0 da ---- */
+var TIL_DATA = ['mahsulotlar', 'kons', 'promolar', 'yetkazish', 'tolov', 'aloqa', 'valyuta'];
+var TIL_BELGI = { yangi: 'Новинка', top: 'Топ', xit: 'Хит', hit: 'Хит', aksiya: 'Акция', chegirma: 'Скидка', 'tez kunda': 'Скоро' };
+function tilBelgi(b) {
+  if (TIL !== 'ru') return Lt(b);
+  var std = TIL_BELGI[String(b).trim().toLowerCase()];      // standart belgi — doim o'z tarjimasi
+  if (std) return std;
+  var g = TIL_TR[tlKalit(b)];
+  return g && g.r ? g.r : Lt(b);
+}
+function tilMahsulot(p) {
+  if (TIL === 'uz' || !p) return p;
+  var o = {};
+  Object.keys(p).forEach(function (k) { o[k] = p[k]; });
+  ['nom', 'tavsif', 'hajm', 'toifa', 'batafsil', 'tarkib', 'vazn', 'saqlash', 'muddat'].forEach(function (k) { if (o[k]) o[k] = Lt(o[k]); });
+  if (o.belgi) o.belgi = tilBelgi(o.belgi);
+  if (Array.isArray(o.qosh)) o.qosh = o.qosh.map(function (x) { return [x[0] ? Lt(x[0]) : x[0], Lt(x[1])]; });
+  o._uz = p;
+  return o;
+}
+function tilKons(k) {
+  if (TIL === 'uz' || !k) return k;
+  var tr = function (x) {
+    var o = {};
+    Object.keys(x).forEach(function (j) { o[j] = x[j]; });
+    ['sar', 'matn', 'tugma'].forEach(function (j) { if (o[j]) o[j] = Lt(o[j]); });
+    return o;
+  };
+  var o = {};
+  Object.keys(k).forEach(function (j) { o[j] = k[j]; });
+  o.bannerlar = (k.bannerlar || []).map(tr);
+  o.elonlar = (k.elonlar || []).map(tr);
+  return o;
+}
+function tilQoll() {
+  if (!S.d) return;
+  if (!S.d0) S.d0 = {};
+  TIL_DATA.forEach(function (k) { if (S.d0[k] === undefined && S.d[k] !== undefined) S.d0[k] = S.d[k]; });
+  var d = S.d0;
+  if (d.mahsulotlar) S.d.mahsulotlar = d.mahsulotlar.map(tilMahsulot);
+  if (d.kons) S.d.kons = tilKons(d.kons);
+  if (d.promolar) S.d.promolar = d.promolar.map(function (x) { var o = {}; Object.keys(x).forEach(function (j) { o[j] = x[j]; }); o.matn = Lt(o.matn); return o; });
+  if (d.yetkazish) S.d.yetkazish = d.yetkazish.map(function (x) { var o = {}; Object.keys(x).forEach(function (j) { o[j] = x[j]; }); o.nom = Lt(o.nom); if (o.manzil) o.manzil = Lt(o.manzil); return o; });
+  if (d.tolov) S.d.tolov = d.tolov.map(function (x) { var o = {}; Object.keys(x).forEach(function (j) { o[j] = x[j]; }); o.nom = Lt(o.nom); return o; });
+  if (d.aloqa) { var a = {}; Object.keys(d.aloqa).forEach(function (j) { a[j] = d.aloqa[j]; }); a.ish_vaqti = Lt(a.ish_vaqti); S.d.aloqa = a; }
+  if (d.valyuta) S.d.valyuta = Lt(d.valyuta);
+}
+/** Yangi init javobi (yoki uning bir qismi): asli saqlanadi, ko'rinishi joriy tilda. */
+function tilMalumot(d) {
+  if (!S.d0) S.d0 = {};
+  TIL_DATA.forEach(function (k) { if (d[k] !== undefined) S.d0[k] = d[k]; });
+  if (d.til) {
+    TIL_TR = d.til.tarjima || {};
+    TIL_YOQ = d.til.yoqilgan || TIL_YOQ;
+    TIL_TANLANGAN = !!d.til.tanlangan;
+  }
+  tilQoll();
+}
+/** Init kelganda: serverda tanlangan til ustun; bo'lmasa — shu qurilmada tanlangani, bo'lmasa — Telegram tili. */
+function tilBoshla(d) {
+  var t = d && d.til, mahalliy = '';
+  try { mahalliy = localStorage.getItem('chimdim_til') || ''; } catch (e) {}
+  if (q.get('til')) mahalliy = q.get('til');
+  var yangi = TIL;
+  if (t) yangi = t.tanlangan || !mahalliy ? t.til : mahalliy;
+  if (TIL_YOQ.indexOf(yangi) < 0 || (t && (t.yoqilgan || []).indexOf(yangi) < 0)) yangi = 'uz';
+  TIL = yangi;
+  tilMalumot(d);
+  if (t && !t.tanlangan && mahalliy && mahalliy === TIL && TIL !== t.til) api('til', { til: TIL, xabar: false }).catch(function () {});
+  tilSahifa();
+}
+function tilSahifa() {
+  document.documentElement.setAttribute('lang', TIL_HTML[TIL]);
+  document.body.classList.toggle('til-ru', TIL === 'ru');
+  document.body.classList.toggle('til-kir', TIL === 'kir');
+  tilKuzat();
+  trDom(document.body, true);
+}
+function tilAlmashtir(t) {
+  if (!TIL_NOM[t] || t === TIL) { tilYop(); return; }
+  TIL = t;
+  try { localStorage.setItem('chimdim_til', t); } catch (e) {}
+  tilYop();
+  S.filtr = ''; S.qidir = '';
+  tilQoll();
+  tilSahifa();
+  render();
+  if (!DEMO) api('til', { til: t }).catch(function () {});
+  ev('til', '', t);
+  haptic('light');
+}
+
+/* ---- til tugmasi va tanlash oynasi ---- */
+var GLOBUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>';
+function tilChip() {
+  if ((TIL_YOQ || []).length < 2) return '';
+  return '<button type="button" class="tilb notr" data-tilo="1" aria-haspopup="dialog" aria-label="' + esc(tilTugmaNomi()) + '">' + GLOBUS + '<span>' + TIL_QISQA[TIL] + '</span></button>';
+}
+function tilTugmaNomi() { return { uz: 'Til: ', kir: 'Тил: ', ru: 'Язык: ' }[TIL] + TIL_NOM[TIL]; }
+function tilOch() {
+  if (TIL_OCH) return;
+  TIL_OCH = true;
+  var sar = { uz: 'Tilni tanlang', kir: 'Тилни танланг', ru: 'Выберите язык' }[TIL];
+  var h = '<div class="tl-ov notr" id="tlov"><div class="tl-sh" role="dialog" aria-modal="true" aria-label="' + esc(sar) + '"><div class="tl-sar">' + GLOBUS + '<b>' + esc(sar) + '</b></div>' +
+    TIL_YOQ.map(function (t) {
+      return '<button type="button" class="tl-opt" data-til="' + t + '" aria-pressed="' + (t === TIL) + '"><span class="tl-q">' + TIL_QISQA[t] + '</span><span class="tl-n">' + TIL_NOM[t] +
+        '</span><span class="tl-c" aria-hidden="true">' + (t === TIL ? '✓' : '') + '</span></button>';
+    }).join('') + '</div></div>';
+  var o = el(h);
+  document.body.appendChild(o);
+  o.addEventListener('click', function (e) { if (e.target === o) tilYop(); });
+  backBtn();
+  setTimeout(function () { var b = document.querySelector('.tl-opt[aria-pressed="true"]'); if (b) b.focus(); }, 30);
+}
+function tilYop() {
+  if (!TIL_OCH) return;
+  TIL_OCH = false;
+  var o = $('#tlov');
+  if (o) o.remove();
+  backBtn();
+  var b = document.querySelector('.tilb');
+  if (b) b.focus();
+}
+function tilBosish(t) {
+  if (t.closest('[data-tilo]')) { tilOch(); return true; }
+  var o = t.closest('[data-til]');
+  if (o) { tilAlmashtir(o.dataset.til); return true; }
+  return false;
+}
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && TIL_OCH) tilYop(); });
+/** Boshqaruv uchun: bo'limlar asl (o'zbekcha) nomi bilan. */
+function toifalarAsl() {
+  var l = [];
+  (((S.d0 && S.d0.mahsulotlar) || (S.d && S.d.mahsulotlar)) || []).forEach(function (p) { if (p.toifa && l.indexOf(p.toifa) < 0) l.push(p.toifa); });
+  return l;
+}
+/* ---- namuna rejim: til va namuna mahsulotlarning tarjimalari ---- */
+var DEMO_TARJIMA = {
+  'Qovurilgan bodom': { r: 'Жареный миндаль' }, 'Saralangan bodom': { r: 'Отборный миндаль' }, 'Gajak (keshyu)': { r: 'Кешью (гажак)' },
+  'Xandon pista': { r: 'Фисташки (хандон)' }, 'Milliy qurt': { r: 'Национальный курт' }, 'Quritilgan marojniy': { r: 'Сушёное мороженое' },
+  'Quruq meva miks': { r: 'Микс сухофруктов' }, "Yong'oqlar": { r: 'Орехи' }, 'Qurt': { r: 'Курт' }, 'Shirinliklar': { r: 'Сладости' },
+  'Quruq mevalar': { r: 'Сухофрукты' }, "Namuna matn: mahsulot haqidagi to'liq ma'lumot shu yerda ko'rinadi.": { r: 'Пример текста: здесь отображается полное описание товара.' },
+  "Bodom mag'izi": { r: 'Ядро миндаля' }, 'Quruq, salqin joyda': { r: 'В сухом прохладном месте' }, 'Allergen': { r: 'Аллерген' }, "yong'oq": { r: 'орехи' },
+  'Bahor aksiyasi — 10% chegirma': { r: 'Весенняя акция — скидка 10%' }, 'Toshkent (namuna manzil)': { r: 'Ташкент (пример адреса)' }
+};
+function demoTilInit(d) {
+  var t = '';
+  try { t = localStorage.getItem('chimdim_til') || ''; } catch (e) {}
+  if (q.get('til')) t = q.get('til');
+  d.til = { til: TIL_NOM[t] ? t : TIL, tanlangan: !!TIL_NOM[t], yoqilgan: ['uz', 'kir', 'ru'], tarjima: DEMO_TARJIMA };
+  return d;
+}
+/* ---------- Boshqaruv → Konstruktor → «Tillar va tarjimalar» (panel doim o'zbekcha) ---------- */
+var TRJ = { f: 'yoq', q: '', n: 40, och: {}, saq: {}, ish: '' };
+var TRJ_GURUH = [['mahsulot', 'Mahsulotlar'], ['bolim', "Bo'limlar"], ['kons', "Bannerlar va e'lonlar"], ['bot', 'Bot matnlari va menyu'], ['soz', 'Sozlamalar'], ['promo', 'Promo kodlar']];
+var TRJ_HOLAT = { yoq: ['Tarjimasiz', 'th-yoq'], avto: ['Avto-tarjima', 'th-av'], ok: ['Tekshirilgan', 'th-ok'], birlik: ["O'lchov — o'zi", 'th-bir'] };
+var TRJ_FILTR = [['yoq', 'Tarjimasiz'], ['avto', 'Avto-tarjima'], ['ok', 'Tekshirilgan'], ['', 'Hammasi']];
+var TUGMA_STD_RU = { dokon: '🛍 Открыть магазин', mahsulot: '👀 Посмотреть товар', promo: '🎁 Получить скидку', havola: 'Открыть' };
+
+/** Konstruktordagi bo'lim: qaysi tillar yoqilgani va tarjimalar sahifasi. */
+function knTilBolim() {
+  var l = TIL_YOQ || ['uz'], t = AD.til;
+  return '<section class="box kn"><div class="kn-h"><h3>🌐 Tillar</h3>' + (t && t.yoq && l.indexOf('ru') >= 0 ? '<span class="muted small">' + t.yoq + ' ta matn tarjimasiz</span>' : '') + '</div>' +
+    '<p class="kn-d">Mijoz do\'kon va botni o\'zi tanlagan tilda ko\'radi. Boshqaruv va guruhdagi xabarlar o\'zbekcha qoladi.</p><div class="tlk">' +
+    ['uz', 'kir', 'ru'].map(function (k) {
+      var on = l.indexOf(k) >= 0;
+      return '<span class="tlk-i' + (on ? ' on' : '') + '"><b>' + TIL_QISQA[k] + '</b><span>' + esc(TIL_NOM[k]) + '</span><i>' + (on ? 'yoqilgan' : "o'chiq") + '</i></span>';
+    }).join('') + '</div><button type="button" class="btn wide sec" data-go="atarjima" style="margin-top:10px">Tillar va tarjimalar</button></section>';
+}
+function aTarjimaView() {
+  var m = $('#view'), sar = '<h2>🌐 Tillar va tarjimalar</h2>';
+  if (!AD.til) {
+    cta('');
+    m.innerHTML = sar + '<div id="trjy"></div>';
+    yukla($('#trjy'));
+    api('a_tillar').then(function (r) { AD.til = r; if (S.view === 'atarjima') aTarjimaView(); }).catch(function (e) { xatoKor($('#trjy'), e); });
+    return;
+  }
+  var t = AD.til, yq = t.yoqilgan || ['uz'], ru = yq.indexOf('ru') >= 0;
+  var h = sar + '<div id="trjf"><section class="box kn"><div class="kn-h"><h3>Tillar</h3></div>' +
+    '<p class="kn-d">Do\'kon va botda mijozga taklif qilinadigan tillar. O\'zgarish darrov saqlanadi.</p>' +
+    trjOpt('uz', "O'zbekcha (lotin)", 'Asosiy til — doim yoqilgan', true, true) +
+    trjOpt('kir', 'Ўзбекча (kirill)', "Hamma matnlar o'zi kirillga o'giriladi, tarjima kerak emas", yq.indexOf('kir') >= 0) +
+    trjOpt('ru', 'Русский', "Bot va do'konning o'z matnlari tayyor. Mahsulot, banner va e'lonlar tarjimasi pastda", ru) + '</section>' +
+    '<section class="box kn" id="trjo"><div class="kn-h"><h3>Til qanday tanlanadi</h3></div>' +
+    '<label class="opt' + (t.avto ? ' on' : '') + '"><input type="checkbox" data-trs="avto"' + (t.avto ? ' checked' : '') + '><span class="ot"><b>Telegram tilidan aniqlash</b>' +
+    '<span>Tilni hali tanlamagan mijozga Telegram\'i qaysi tilda bo\'lsa, do\'kon va bot shu tilda ochiladi (Telegram ruscha — ruscha). O\'chirilsa, hammaga avval o\'zbekcha.</span></span></label>' +
+    (ru ? '<label class="opt' + (t.avtoTarjima ? ' on' : '') + '"><input type="checkbox" data-trs="avtoTarjima"' + (t.avtoTarjima ? ' checked' : '') + '><span class="ot"><b>Yangi matnlarni avto-tarjima qilish</b>' +
+      '<span>Mahsulot, banner, e\'lon yoki bot matni saqlanganda ruschasi Google tarjimasi bilan to\'ldiriladi. Pastda tekshirib, tuzatib qo\'yasiz.</span></span></label>' : '') +
+    '<p class="muted small" style="margin:8px 0 0">Mijoz tilni istalgan payt almashtiradi: botda «🌐 Til» tugmasi yoki /til, do\'konda yuqoridagi til tugmasi.</p></section>' +
+    trjStat(t.stat || {}, yq) +
+    (ru ? trjRoyxat(t) : '<section class="box kn" id="trjs"><div class="kn-h"><h3>Ruscha tarjimalar</h3></div><div class="kn-bos">Rus tili o\'chiq. Yoqilsa, shu yerda mahsulot va e\'lonlar tarjimasi chiqadi.</div></section>') +
+    '</div>';
+  m.innerHTML = h;
+  trjBog();
+  trjCta();
+}
+function trjOpt(k, nom, izoh, on, qulf) {
+  return '<label class="opt' + (on ? ' on' : '') + '"><input type="checkbox" data-trl="' + k + '"' + (on ? ' checked' : '') + (qulf ? ' disabled' : '') + '><span class="ot"><b>' +
+    esc(nom) + '</b><span>' + esc(izoh) + '</span></span></label>';
+}
+function trjStat(st, yq) {
+  var jami = st.jami || 0;
+  var h = '<section class="box kn"><div class="kn-h"><h3>Mijozlar tili</h3>' + (jami ? '<span class="muted small">' + jami + ' ta mijoz</span>' : '') + '</div>';
+  if (!jami) return h + '<div class="kn-bos">Hali mijoz yo\'q</div></section>';
+  return h + '<div class="tlst">' + ['uz', 'kir', 'ru'].map(function (k) {
+    var n = st[k] || 0, f = Math.round(n * 100 / jami), w = n ? Math.max(2, f) : 0;
+    return '<div class="tlst-r' + (yq.indexOf(k) < 0 ? ' off' : '') + '"><span class="tlst-n"><b>' + TIL_QISQA[k] + '</b>' + esc(TIL_NOM[k]) + '</span><span class="tlst-b"><i style="width:' + w + '%"></i></span><span class="tlst-s">' + n +
+      '<small>' + f + '%</small></span></div>';
+  }).join('') + '</div><p class="muted small" style="margin:8px 0 0">' + (st.tanlagan || 0) + ' tasi tilni o\'zi tanlagan, qolganlari Telegram tilidan aniqlangan.</p></section>';
+}
+function trjSoni(l) {
+  var sn = { yoq: 0, avto: 0, ok: 0, '': l.length };
+  l.forEach(function (x) { sn[x.holat === 'birlik' ? 'ok' : x.holat] = (sn[x.holat === 'birlik' ? 'ok' : x.holat] || 0) + 1; });
+  return sn;
+}
+function trjFiltrla(l) {
+  var q = TRJ.q.trim().toLowerCase();
+  return l.map(function (x, i) { return { x: x, i: i }; }).filter(function (y) {
+    var x = y.x;
+    if (TRJ.saq[x.uz]) return true;                       // tahrirlanayotgani ko'rinib tursin
+    if (TRJ.f && !(x.holat === TRJ.f || (TRJ.f === 'ok' && x.holat === 'birlik'))) return false;
+    return !q || (x.uz + ' ' + (x.ru || '') + ' ' + (x.joy || []).join(' ')).toLowerCase().indexOf(q) >= 0;
+  });
+}
+function trjRoyxat(t) {
+  var l = t.list || [], sn = trjSoni(l), f = trjFiltrla(l);
+  var h = '<section class="box kn" id="trjs"><div class="kn-h"><h3>Ruscha tarjimalar</h3><span class="muted small">' + l.length + ' ta matn</span></div>' +
+    '<p class="kn-d">Mahsulot nomi va tavsiflari, bo\'limlar, bannerlar, e\'lonlar va siz o\'zgartirgan bot matnlari. «Avto-tarjima» belgisi borlarini bir ko\'zdan kechirib chiqing.</p>';
+  if (sn.yoq) h += '<button type="button" class="btn wide" data-trav="*"' + (TRJ.ish ? ' disabled' : '') + '>' + (TRJ.ish === '*' ? 'Tarjima qilinmoqda…' : '✨ Avto-tarjima qilish · ' + sn.yoq + ' ta') + '</button>';
+  h += '<div class="chips small wrap" style="margin-top:12px">' + TRJ_FILTR.map(function (x) {
+    return '<button type="button" class="chipbtn" data-trf="' + x[0] + '" aria-pressed="' + (TRJ.f === x[0]) + '">' + x[1] + ' <span class="cnt">' + (sn[x[0]] || 0) + '</span></button>';
+  }).join('') + '</div><div class="fld" style="margin-bottom:6px"><input id="trjq" type="search" autocomplete="off" placeholder="Qidirish: matn yoki mahsulot nomi" value="' + esc(TRJ.q) + '" aria-label="Tarjimalardan qidirish"></div>';
+  if (!f.length) {
+    h += '<div class="kn-bos">' + (!l.length ? 'Tarjima qilinadigan matn yo\'q' : TRJ.q ? 'Topilmadi' : TRJ.f === 'yoq' ? 'Hamma matnlar tarjima qilingan ✓' : 'Bu turdagi matn yo\'q') + '</div>';
+    return h + '</section>';
+  }
+  var kor = f.slice(0, TRJ.n);
+  TRJ_GURUH.forEach(function (g) {
+    var gl = kor.filter(function (y) { return y.x.guruh === g[0]; });
+    if (gl.length) h += '<h4 class="trj-g">' + esc(g[1]) + '</h4>' + gl.map(function (y) { return trjQator(y.x, y.i); }).join('');
+  });
+  if (f.length > TRJ.n) h += '<button type="button" class="btn wide sec" data-trko="1" style="margin-top:10px">Yana ko\'rsatish · ' + (f.length - TRJ.n) + ' ta</button>';
+  return h + '</section>';
+}
+function trjQator(x, i) {
+  var e = TRJ.saq[x.uz] || {}, ru = e.ru !== undefined ? e.ru : x.ru || '', kir = e.kir !== undefined ? e.kir : x.kir || '', hl = TRJ_HOLAT[x.holat] || TRJ_HOLAT.yoq;
+  var uzun = x.html || x.uz.length > 70 || x.uz.indexOf('\n') >= 0, ph = x.birlik ? "Avtomatik: " + x.birlik : 'Ruscha tarjima';
+  var och = TRJ.och[x.uz] || !!kir;
+  return '<div class="trj-r' + (TRJ.saq[x.uz] ? ' ozg' : '') + '" data-tri="' + i + '">' +
+    '<div class="trj-t"><span class="trj-uz">' + esc(x.uz) + '</span><span class="trj-ch ' + hl[1] + '">' + hl[0] + '</span></div>' +
+    '<div class="trj-joy">' + esc((x.joy || []).join(' · ')) + '</div>' +
+    (uzun ? '<textarea data-trr rows="' + Math.min(6, Math.max(2, Math.ceil(x.uz.length / 42))) + '" placeholder="' + esc(ph) + '" aria-label="Ruscha tarjima">' + esc(ru) + '</textarea>'
+      : '<input data-trr autocomplete="off" placeholder="' + esc(ph) + '" value="' + esc(ru) + '" aria-label="Ruscha tarjima">') +
+    (x.html ? '<div class="trj-iz">&lt;b&gt;, &lt;i&gt;, {ism} kabi belgilarni o\'zgartirmang</div>' : '') +
+    (och ? '<label class="trj-kl"><span>Ўзбекча (kirill) — ixtiyoriy</span><input data-trk autocomplete="off" placeholder="' + esc('Avtomatik: ' + kirillga(x.uz).slice(0, 80)) + '" value="' + esc(kir) + '"></label>' : '') +
+    '<div class="trj-a"><button type="button" class="link" data-trav="' + i + '"' + (TRJ.ish ? ' disabled' : '') + '>' + (TRJ.ish === String(i) ? 'Tarjima qilinmoqda…' : '✨ Avto-tarjima') + '</button>' +
+    (och ? '' : '<button type="button" class="link" data-trkir="' + i + '">Kirill yozuvi</button>') + '</div></div>';
+}
+function trjBog() {
+  var f = $('#trjf');
+  if (!f) return;
+  f.addEventListener('input', function (e) {
+    var el = e.target;
+    if (el.id === 'trjq') { trjQidir(el.value); return; }
+    var r = el.closest('.trj-r');
+    if (!r || (!el.hasAttribute('data-trr') && !el.hasAttribute('data-trk'))) return;
+    var x = AD.til.list[Number(r.dataset.tri)];
+    if (!x) return;
+    var s = TRJ.saq[x.uz] || {};
+    if (el.hasAttribute('data-trr')) s.ru = el.value; else s.kir = el.value;
+    var ru = s.ru !== undefined ? s.ru : x.ru || '', kir = s.kir !== undefined ? s.kir : x.kir || '';
+    if (ru.trim() === (x.ru || '') && kir.trim() === (x.kir || '')) delete TRJ.saq[x.uz]; else TRJ.saq[x.uz] = s;
+    r.classList.toggle('ozg', !!TRJ.saq[x.uz]);
+    trjCta();
+  });
+  f.addEventListener('change', function (e) {
+    var el = e.target;
+    if (el.dataset.trl) trjTil(el);
+    else if (el.dataset.trs) trjSoz(el);
+  });
+}
+var trjQidir = debounce(function () {
+  var q = $('#trjq');
+  if (!q || S.view !== 'atarjima') return;
+  TRJ.q = q.value; TRJ.n = 40;
+  trjRoyxatQayta(true);
+}, 250);
+/** Faqat tarjimalar ro'yxatini qayta chizadi (qidiruv maydonida kursor qoladi). */
+function trjRoyxatQayta(fokus) {
+  var s = $('#trjs');
+  if (!s || !AD.til) return;
+  var q = $('#trjq'), poz = q ? q.selectionStart : 0;
+  s.outerHTML = trjRoyxat(AD.til);
+  if (fokus) { var q2 = $('#trjq'); if (q2) { q2.focus(); try { q2.setSelectionRange(poz, poz); } catch (e) {} } }
+}
+function trjCta() {
+  if (S.view !== 'atarjima') return;
+  var n = Object.keys(TRJ.saq).length;
+  cta(n ? 'Saqlash · ' + n + ' ta tarjima' : '', trjSaqla);
+}
+function trjSaqla() {
+  var l = Object.keys(TRJ.saq).map(function (uz) { var s = TRJ.saq[uz], o = { uz: uz }; if (s.ru !== undefined) o.ru = s.ru; if (s.kir !== undefined) o.kir = s.kir; return o; });
+  if (!l.length || S.busy) return;
+  var x0 = {}; (AD.til.list || []).forEach(function (x) { x0[x.uz] = x; });
+  l.forEach(function (o) { if (o.ru === undefined) o.ru = (x0[o.uz] || {}).ru || ''; });
+  S.busy = true;
+  cta('Saqlanmoqda…', function () {}, false);
+  api('a_tarjima', { list: l }).then(function (r) {
+    S.busy = false; haptic('ok');
+    l.forEach(function (o) { TIL_TR[tlKalit(o.uz)] = { r: o.ru, k: o.kir !== undefined ? o.kir : (TIL_TR[tlKalit(o.uz)] || {}).k }; });
+    TRJ.saq = {}; AD.til = r;
+    toast(l.length + ' ta tarjima saqlandi');
+    trjQayta();
+    if (TIL !== 'uz') tilQoll();
+  }).catch(function (e) { S.busy = false; haptic('err'); toast(e.message || 'Saqlanmadi'); trjCta(); });
+}
+function trjQayta() { if (S.view !== 'atarjima') return; var y = window.scrollY; aTarjimaView(); window.scrollTo(0, y); }
+function trjTil(inp) {
+  var t = AD.til, k = inp.dataset.trl, on = inp.checked, yq = (t.yoqilgan || ['uz']).filter(function (x) { return x !== k; });
+  if (on) yq.push(k);
+  var qil = function () {
+    inp.disabled = true;
+    api('a_til_soz', { tillar: ['uz', 'kir', 'ru'].filter(function (x) { return x === 'uz' || yq.indexOf(x) >= 0; }) }).then(function (r) {
+      AD.til = r; TIL_YOQ = r.yoqilgan || TIL_YOQ; AD.kons = null; haptic('ok');
+      toast(TIL_NOM[k] + (on ? ' yoqildi' : " o'chirildi"));
+      trjQayta();
+    }).catch(function (e) { inp.disabled = false; inp.checked = !on; haptic('err'); toast(e.message || 'Saqlanmadi'); });
+  };
+  var n = (t.stat || {})[k] || 0;
+  if (!on && n) { inp.checked = true; tasdiq(TIL_NOM[k] + ' tilidagi ' + n + ' ta mijoz endi do\'kon va botni o\'zbekcha ko\'radi. O\'chirasizmi?', function () { inp.checked = false; qil(); }); }
+  else qil();
+}
+function trjSoz(inp) {
+  var k = inp.dataset.trs, on = inp.checked, p = {};
+  p[k] = on;
+  inp.disabled = true;
+  inp.closest('.opt').classList.toggle('on', on);
+  api('a_til_soz', p).then(function (r) {
+    AD.til = r; haptic('ok'); inp.disabled = false;
+    toast(k === 'avto' ? (on ? 'Til endi Telegram tilidan aniqlanadi' : 'Tilni tanlamaganlarga o\'zbekcha ochiladi') : (on ? 'Avto-tarjima yoqildi' : "Avto-tarjima o'chirildi"));
+  }).catch(function (e) { inp.disabled = false; inp.checked = !on; inp.closest('.opt').classList.toggle('on', !on); haptic('err'); toast(e.message || 'Saqlanmadi'); });
+}
+function trjAvto(i) {
+  if (TRJ.ish) return;
+  var bitta = i !== '*', x = bitta ? AD.til.list[Number(i)] : null;
+  if (bitta && !x) return;
+  TRJ.ish = String(i);
+  trjRoyxatQayta();
+  api('a_tarjima_avto', bitta ? { uz: x.uz } : {}).then(function (r) {
+    TRJ.ish = ''; AD.til = r; haptic('ok');
+    if (bitta) delete TRJ.saq[x.uz];
+    (r.list || []).forEach(function (y) { if (y.ru) TIL_TR[tlKalit(y.uz)] = { r: y.ru, k: y.kir || undefined }; });
+    var n = r.toldirildi || 0;
+    toast(!n ? "Tarjima qilinmadi. Birozdan keyin qayta urinib ko'ring" : bitta ? 'Tarjima qilindi — tekshirib qo\'ying' :
+      n + ' ta matn tarjima qilindi' + (r.yoq ? ' · ' + r.yoq + ' tasi qoldi, yana bosing' : ''));
+    if (!bitta && n && TRJ.f === 'yoq') TRJ.f = 'avto';
+    trjQayta();
+  }).catch(function (e) { TRJ.ish = ''; haptic('err'); toast(e.message || 'Tarjima qilinmadi'); trjRoyxatQayta(); });
+}
+/** Panel tugmalari (Tillar sahifasi va xabardagi ruscha matn). true — bosish shu yerda ishlandi. */
+function trjBosish(t) {
+  var d = t.dataset;
+  if (d.trf !== undefined) { TRJ.f = d.trf; TRJ.n = 40; trjRoyxatQayta(); return true; }
+  if (d.trko) { TRJ.n += 40; trjRoyxatQayta(); return true; }
+  if (d.trav !== undefined) { trjAvto(d.trav); return true; }
+  if (d.trkir !== undefined) { var x = AD.til.list[Number(d.trkir)]; if (x) { TRJ.och[x.uz] = true; trjRoyxatQayta(); var r = document.querySelector('.trj-r[data-tri="' + d.trkir + '"] [data-trk]'); if (r) r.focus(); } return true; }
+  if (d.xrutr) { xabarRuTarjima(t); return true; }
+  if (d.xrusin) { xabarRuSinov(t); return true; }
+  return false;
+}
+
+/* ---- Xabar tarqatishda ruscha matn (ixtiyoriy) ---- */
+function xabarRuHtml(d) {
+  if (TIL_YOQ.indexOf('ru') < 0) return '';
+  var t = d.tugma;
+  return '<div class="box xru"><div class="kn-h"><h3>Русский — ruscha matn</h3><button type="button" class="link" data-xrutr="1">✨ Avto-tarjima</button></div>' +
+    '<p class="muted small" style="margin:0 0 8px">Rus tilidagi mijozlarga shu matn boradi. Bo\'sh qolsa, ularga ham o\'zbekcha matn ketadi.</p>' +
+    '<div class="fld" style="margin-bottom:' + (t.tur ? '10px' : '6px') + '"><textarea id="xru" rows="5" aria-label="Ruscha matn" placeholder="Здравствуйте, {ism}! …">' + esc(d.ru || '') + '</textarea></div>' +
+    (t.tur ? '<div class="fld" style="margin-bottom:6px"><label class="lb" for="xtmr">Tugma yozuvi (ruscha)</label><input id="xtmr" maxlength="40" placeholder="' + esc(TUGMA_STD_RU[t.tur] || '') + '" value="' + esc(t.ru || '') + '"></div>' : '') +
+    '<div class="xb-p" id="xprevru"' + (String(d.ru || '').trim() ? '' : ' hidden') + '></div>' +
+    (isAdmin() ? '<button type="button" class="btn sec wide" data-xrusin="1"' + (String(d.ru || '').trim() ? '' : ' hidden') + '>📲 Ruschasini o\'zimga sinab ko\'rish</button>' : '') + '</div>';
+}
+function xabarRuJonli() {
+  var d = AD.xd, w = $('#xprevru');
+  if (!d || !w) return;
+  var bor = !!String(d.ru || '').trim(), t = d.tugma, sb = document.querySelector('[data-xrusin]');
+  w.hidden = !bor;
+  if (sb) sb.hidden = !bor;
+  if (!bor) return;
+  var bitta = d.aud.tur === 'bitta', ism = bitta ? d.aud.ism : 'Иван';
+  var tb = t.tur ? (String(t.ru || '').trim() || TUGMA_STD_RU[t.tur]) : '';
+  w.innerHTML = '<div class="xb-m">' + (httpsmi(d.rasm) ? '<img src="' + esc(d.rasm.trim()) + '" alt="">' : '') + '<div class="xt">' + xabarHtml(d.ru.trim(), ism) + '</div></div>' + (tb ? '<div class="xb-b">' + esc(tb) + '</div>' : '');
+}
+function xabarRuTarjima(b) {
+  var d = AD.xd;
+  if (!d || !d.matn.trim()) { toast('Avval o\'zbekcha matnni yozing'); return; }
+  b.disabled = true; b.textContent = 'Tarjima qilinmoqda…';
+  api('a_tarjima_matn', { matn: d.matn, tugma: d.tugma.tur ? (d.tugma.matn.trim() || '') : '' }).then(function (r) {
+    d.ru = r.ru || ''; if (r.tugma) d.tugma.ru = r.tugma;
+    haptic('ok'); toast('Tarjima tayyor — tekshirib qo\'ying');
+    aXabarEditQayta();
+  }).catch(function (e) { b.disabled = false; b.textContent = '✨ Avto-tarjima'; haptic('err'); toast(e.message || 'Tarjima qilinmadi'); });
+}
+function xabarRuSinov(b) {
+  var xt = xabarXato();
+  if (xt) { haptic('err'); toast(xt); return; }
+  b.disabled = true;
+  var p = xabarYuk(false); p.sinovTil = 'ru';
+  api('a_xabar_sinov', p).then(function () { b.disabled = false; haptic('ok'); toast('📨 Ruschasi botdagi chatingizga yuborildi'); })
+    .catch(function (e) { b.disabled = false; haptic('err'); toast(e.message || 'Yuborilmadi'); });
+}
+
+/* ---- namuna rejim: Tillar sahifasi xotirada ---- */
+var DEMO_TIL = null;
+function demoTil() {
+  if (DEMO_TIL) return DEMO_TIL;
+  DEMO_TIL = { yoqilgan: ['uz', 'kir', 'ru'], avto: true, avtoTarjima: true, tar: {} };
+  Object.keys(DEMO_TARJIMA).forEach(function (k) { DEMO_TIL.tar[k] = { ru: DEMO_TARJIMA[k].r, kir: '', tur: 'Avto' }; });
+  return DEMO_TIL;
+}
+function demoTilRoyxat() {
+  var T = demoTil(), out = [], kor = {};
+  var qosh = function (s, joy, guruh, html) {
+    var k = tlKalit(s || '');
+    if (!k || !/[A-Za-z]{2}/.test(k)) return;
+    if (kor[k]) { if (kor[k].joy.indexOf(joy) < 0 && kor[k].joy.length < 4) kor[k].joy.push(joy); return; }
+    var t = T.tar[k] || {}, bir = /^\d+([.,]\d+)?\s*(g|gr|kg|ml|l|dona|ta)$/i.test(k) ? k.replace(/gr?$/i, 'г').replace(/ml$/i, 'мл').replace(/kg$/i, 'кг') : '';
+    kor[k] = { uz: k, joy: [joy], guruh: guruh, html: !!html, ru: t.ru || '', kir: t.kir || '', tur: t.tur || '', birlik: bir,
+      holat: t.ru ? (t.tur === 'Avto' ? 'avto' : 'ok') : bir ? 'birlik' : 'yoq' };
+    out.push(kor[k]);
+  };
+  (DEMO_D.mahsulotlar || []).forEach(function (p) {
+    qosh(p.toifa, "Bo'lim", 'bolim');
+    ['nom', 'tavsif', 'hajm', 'batafsil', 'tarkib', 'vazn', 'saqlash', 'muddat'].forEach(function (f) { qosh(p[f], p.nom, 'mahsulot'); });
+    (p.qosh || []).forEach(function (x) { qosh(x[0], p.nom, 'mahsulot'); qosh(x[1], p.nom, 'mahsulot'); });
+  });
+  var k = demoKn();
+  k.bannerlar.forEach(function (b) { [b.sar, b.matn, b.tugma].forEach(function (x) { qosh(x, 'Banner №' + b.id, 'kons'); }); });
+  k.elonlar.forEach(function (e) { [e.sar, e.matn, e.tugma].forEach(function (x) { qosh(x, "E'lon №" + e.id, 'kons'); }); });
+  return out;
+}
+function demoTilJavob() {
+  var T = demoTil(), l = demoTilRoyxat();
+  return { yoqilgan: T.yoqilgan.slice(), avto: T.avto, avtoTarjima: T.avtoTarjima, stat: { uz: 14, kir: 3, ru: 6, tanlagan: 9, jami: 23 }, list: l,
+    yoq: l.filter(function (x) { return x.holat === 'yoq'; }).length, avtoSoni: l.filter(function (x) { return x.holat === 'avto'; }).length };
+}
+var DEMO_TIL_A = { a_tillar: 1, a_til_soz: 1, a_tarjima: 1, a_tarjima_avto: 1, a_tarjima_matn: 1 };
+function demoTilApi(a, p) {
+  var T = demoTil();
+  if (a === 'a_til_soz') {
+    if (p.tillar) T.yoqilgan = ['uz'].concat(p.tillar.filter(function (x) { return x === 'kir' || x === 'ru'; }));
+    if (p.avto !== undefined) T.avto = !!p.avto;
+    if (p.avtoTarjima !== undefined) T.avtoTarjima = !!p.avtoTarjima;
+  }
+  if (a === 'a_tarjima') (p.list || []).forEach(function (x) { var o = T.tar[tlKalit(x.uz)] || {}; T.tar[tlKalit(x.uz)] = { ru: String(x.ru || '').trim(), kir: x.kir !== undefined ? String(x.kir || '').trim() : o.kir || '', tur: "Qo'lda" }; });
+  if (a === 'a_tarjima_avto') {
+    var n = 0;
+    demoTilRoyxat().forEach(function (x) {
+      if (p.uz ? x.uz !== tlKalit(p.uz) : x.holat !== 'yoq') return;
+      T.tar[x.uz] = { ru: (DEMO_TARJIMA[x.uz] || {}).r || 'Перевод: ' + x.uz, kir: x.kir, tur: 'Avto' }; n++;
+    });
+    var j = demoTilJavob(); j.toldirildi = n; j.tarjimaXato = 0; return j;
+  }
+  if (a === 'a_tarjima_matn') {
+    if (!String(p.matn || '').trim()) throw new Error("Matn bo'sh");
+    return { ru: 'Здравствуйте, {ism}! ' + String(p.matn).replace(/^assalomu alaykum,?\s*\{ism\}!?\s*/i, '').slice(0, 400) + ' (namuna tarjima)', tugma: p.tugma ? 'Открыть' : '' };
+  }
+  return demoTilJavob();
+}
 
 /* ---------- kun / tun rejimi: Avto (Telegram mavzusi) → Tun → Kun ---------- */
 var MAVZU = 'avto';
@@ -1049,8 +1994,8 @@ function havolaQur(pid, kodsiz) {
 }
 // Telegram xabarda havolani birinchi qatorga, matnni ikkinchi qatorga qo'yadi. Narx doim chakana narx.
 function ulashMatn(p) {
-  return p ? p.nom + (p.narx ? ' — ' + pul(p.narx) + ' ' + v() : '') + '. Havolani bosing, Chimdim do\'konida ochiladi.'
-    : 'Chimdim — yong\'oq, qurt, quritilgan marojniy va quruq mevalar. Havolani bosing, do\'kon Telegram ichida ochiladi.';
+  return p ? p.nom + (p.narx ? ' — ' + pul(p.narx) + ' ' + v() : '') + '. ' + Lt('Havolani bosing, Chimdim do\'konida ochiladi.')
+    : Lt('Chimdim — yong\'oq, qurt, quritilgan marojniy va quruq mevalar. Havolani bosing, do\'kon Telegram ichida ochiladi.');
 }
 function ulashUrl(link, matn) {
   var u = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(matn);
@@ -1109,7 +2054,7 @@ function setQty(id, n) {
   save(); badge();
 }
 function badge() { var b = $('#badge'), n = soni(); b.hidden = !n; b.textContent = n > 99 ? '99+' : n; }
-function birlik() { return S.rejim === 'ulgurji' ? 'pochka' : 'dona'; }
+function birlik() { return Lt(S.rejim === 'ulgurji' ? 'pochka' : 'dona'); }
 function yetNarx(kod, sum) {
   var y = (S.d.yetkazish || []).filter(function (x) { return x.kod === kod; })[0];
   if (!y) return null;
@@ -1137,6 +2082,20 @@ function sxTikla(r) {
   var rb = r.getBoundingClientRect(), ab = a.getBoundingClientRect();
   if (ab.left < rb.left + 8 || ab.right > rb.right - 8) r.scrollLeft += (ab.left + ab.width / 2) - (rb.left + rb.width / 2);
 }
+/** Kompyuterda: g'ildirak ingichka qator ustida aylantirilsa — qator suriladi. Sahifa surilayotganda qator uni ushlab qolmaydi,
+ *  qator oxiriga yetganda esa sahifa shu aylantirishning o'zida sakrab ketmaydi (keyingi aylantirishda suriladi). */
+var GL = { t: 0, r: null, s: false };
+document.addEventListener('wheel', function (e) {
+  var hozir = Date.now(), r = e.target && e.target.closest ? e.target.closest('.chips,.ch-q,.kt-pages') : null;
+  if (hozir - GL.t > 260) { GL.r = r; GL.s = false; }        // yangi aylantirish: qayerda boshlangani eslab qolinadi
+  GL.t = hozir;
+  if (!r || GL.r !== r || e.ctrlKey || e.shiftKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX) || r.scrollWidth <= r.clientWidth + 1) return;
+  var d = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * r.clientWidth : e.deltaY, x = r.scrollLeft;
+  if (d < 0 ? x <= 0 : x + r.clientWidth >= r.scrollWidth - 1) { if (GL.s) e.preventDefault(); return; }
+  GL.s = true;
+  r.scrollLeft = x + d;
+  e.preventDefault();
+}, { passive: false });
 document.addEventListener('scroll', function (e) {
   var r = e.target;
   if (r && r.classList && r.classList.contains('chips') && !r.classList.contains('wrap')) { var k = sxKalit(r); if (k) SX[k] = r.scrollLeft; }
@@ -1176,6 +2135,7 @@ function syQayt(y) {
   })();
 }
 function back() {
+  if (TIL_OCH) { tilYop(); return; }
   if (ZM.ochiq) { zmYop(); return; }
   if (KN.pop) { elonYop(); return; }
   if (konsOrqaga()) return;
@@ -1206,7 +2166,7 @@ function ochMahsulot(id) {
 }
 function tabsSync() {
   var map = { katalog: 'katalog', mahsulot: 'katalog', savat: 'savat', checkout: 'savat', xarita: 'savat', done: 'savat', buyurtmalar: 'buyurtmalar', baho: 'buyurtmalar', dokon: 'katalog', admin: 'admin', aorder: 'admin', aproduct: 'admin', apromo: 'admin',
-    asuhbat: 'admin', axabar: 'admin', akatalog: 'admin', abanner: 'admin', aelon: 'admin', amenyu: 'admin', amatn: 'admin' };
+    asuhbat: 'admin', axabar: 'admin', akatalog: 'admin', abanner: 'admin', aelon: 'admin', amenyu: 'admin', amatn: 'admin', atarjima: 'admin' };
   Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function (b) {
     if (b.dataset.tab === map[S.view]) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   });
@@ -1217,7 +2177,7 @@ function cta(text, fn, enabled) {
   var on = !!text;
   if (INTG && tg.MainButton) {
     var mb = tg.MainButton;
-    if (on) { mb.setParams({ text: text, color: '#0B4A16', text_color: '#FFFFFF', is_active: enabled !== false, is_visible: true }); }
+    if (on) { mb.setParams({ text: tilAdmin() ? text : Lt(text), color: '#0B4A16', text_color: '#FFFFFF', is_active: enabled !== false, is_visible: true }); }
     else mb.hide();
     $('#cta').hidden = true;
   } else {
@@ -1226,7 +2186,7 @@ function cta(text, fn, enabled) {
 }
 function backBtn() {
   if (!INTG || !tg.BackButton) return;
-  if (ZM.ochiq || ktZoomOchiq() || KN.pop) { tg.BackButton.show(); return; }
+  if (ZM.ochiq || ktZoomOchiq() || KN.pop || TIL_OCH) { tg.BackButton.show(); return; }
   if (S.view === 'katalog' || S.view === 'buyurtmalar' || S.view === 'admin' || (S.view === 'savat' && !S.stack.length)) tg.BackButton.hide(); else tg.BackButton.show();
 }
 
@@ -1258,7 +2218,7 @@ function render() {
   if (S.view !== 'xarita') xaritaYop();
   var f = { katalog: katalog, mahsulot: mahsulotView, savat: savatView, checkout: checkout, xarita: xaritaView, done: done, buyurtmalar: buyurtmalar, baho: bahoView, dokon: dokonForm, admin: adminView, aorder: aOrderView, aproduct: aProductView, apromo: aPromoEdit,
     suhbat: suhbatView, asuhbat: aSuhbatView, axabar: aXabarEdit, akatalog: aKatalogView,
-    abanner: aBannerEdit, aelon: aElonEdit, amenyu: aMenyuEdit, amatn: aMatnEdit }[S.view] || katalog;
+    abanner: aBannerEdit, aelon: aElonEdit, amenyu: aMenyuEdit, amatn: aMatnEdit, atarjima: aTarjimaView }[S.view] || katalog;
   f();
 }
 
@@ -1284,7 +2244,8 @@ function katalogRoyxat() {
     if (f === 'fav' && !favBor(p.id)) return false;
     if (f === 'tez' && !p.tez) return false;
     if (f && f !== 'fav' && f !== 'tez' && p.toifa !== f) return false;
-    return !qq || (p.nom + ' ' + (p.tavsif || '') + ' ' + (p.toifa || '')).toLowerCase().indexOf(qq) >= 0;
+    var u = p._uz || p, hs = p.nom + ' ' + (p.tavsif || '') + ' ' + (p.toifa || '') + ' ' + u.nom + ' ' + (u.tavsif || '') + ' ' + (u.toifa || '');
+    return !qq || (hs + ' ' + (TIL === 'kir' ? '' : kirillga(hs))).toLowerCase().indexOf(qq) >= 0;
   });
 }
 function katalogGrid() {
@@ -1301,7 +2262,7 @@ function katalog() {
   if (S.filtr && S.filtr !== 'fav' && S.filtr !== 'tez' && tl.indexOf(S.filtr) < 0) S.filtr = '';
   if (S.filtr === 'fav' && !FAV.length) S.filtr = '';
   if (S.filtr === 'tez' && !tezSoni) S.filtr = '';
-  var h = konsTepa() + '<h2>' + (S.rejim === 'ulgurji' ? 'Ulgurji narxlar' : 'Mahsulotlar') + '</h2>';
+  var h = konsTepa() + '<div class="h2r"><h2>' + (S.rejim === 'ulgurji' ? 'Ulgurji narxlar' : 'Mahsulotlar') + '</h2>' + tilChip() + '</div>';
   if (all.length > 4) h += '<label class="srch">' + SEARCH_IC + '<input id="qidir" type="search" placeholder="Mahsulot qidirish" autocomplete="off" enterkeyhint="search" value="' + esc(S.qidir) + '" aria-label="Mahsulot qidirish"></label>';
   h += aksiyaHtml();
   var favSoni = all.filter(function (p) { return favBor(p.id); }).length;
@@ -1623,9 +2584,9 @@ function yulduzTanla(val, k, pid) {
   return h + '</div>';
 }
 function izohHtml(x) {
-  return '<article class="rv"><div class="rv-h"><b>' + esc(x.ism) + '</b>' + (x.men ? '<span class="chip ok">Siz</span>' : '') + '<span class="muted small">' + esc(x.sana) + '</span></div>' +
-    yulduzlar(x.baho) + '<div class="rv-xr">✓ Xarid qilgan</div>' + (x.matn ? '<p>' + esc(x.matn).replace(/\n/g, '<br>') + '</p>' : '') +
-    (x.javob ? '<div class="rv-j"><b>Chimdim:</b> ' + esc(x.javob) + '</div>' : '') + '</article>';
+  return '<article class="rv"><div class="rv-h"><b class="notr">' + esc(x.ism) + '</b>' + (x.men ? '<span class="chip ok">Siz</span>' : '') + '<span class="muted small">' + esc(x.sana) + '</span></div>' +
+    yulduzlar(x.baho) + '<div class="rv-xr">✓ Xarid qilgan</div>' + (x.matn ? '<p class="notr">' + esc(x.matn).replace(/\n/g, '<br>') + '</p>' : '') +
+    (x.javob ? '<div class="rv-j"><b>Chimdim:</b> <span class="notr">' + esc(x.javob) + '</span></div>' : '') + '</article>';
 }
 function izohlarChiz(pid) {
   var b = $('#izb'), r = S.iz[pid];
@@ -1647,7 +2608,7 @@ function izohlarChiz(pid) {
   var sb = $('#rvsend');
   if (sb) sb.addEventListener('click', function () { izohYubor(pid); });
 }
-function reytinglarYoz(rt) { (S.d.mahsulotlar || []).forEach(function (p) { p.reyting = (rt || {})[String(p.id)] || null; }); }
+function reytinglarYoz(rt) { (S.d.mahsulotlar || []).concat((S.d0 && S.d0.mahsulotlar) || []).forEach(function (p) { p.reyting = (rt || {})[String(p.id)] || null; }); }
 function izohYubor(pid) {
   var f = S.izForm[pid];
   if (!f || !f.baho || S.busy) return;
@@ -1766,7 +2727,7 @@ function checkout() {
   } else if (f.yet === 'viloyat') {
     var vy = (d.yetkazish.filter(function (x) { return x.kod === 'viloyat'; })[0] || {}).viloyatlar || [];
     h += '<div class="fld"><label class="lb" for="viloyat">Viloyat</label><select id="viloyat" name="viloyat" required><option value="">Tanlang</option>' +
-      vy.map(function (x) { return '<option' + (f.viloyat === x ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select></div>' +
+      vy.map(function (x) { return '<option value="' + esc(x) + '"' + (f.viloyat === x ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') + '</select></div>' +
       '<div class="fld"><label class="lb" for="manzil">Manzil</label>' + geoBlok(f) + '<textarea id="manzil" name="manzil" placeholder="Tuman/shahar, ko\'cha, uy" required>' + esc(f.manzil) + '</textarea></div>';
   }
   h += '<fieldset><legend>To\'lov</legend><div class="opts">';
@@ -1864,7 +2825,7 @@ function geoAniqla() {
 }
 function ruxsatSora(e) {
   if (!(e && e.sozlama && INTG && tg.showConfirm && tg.LocationManager)) return false;
-  tg.showConfirm('Joylashuvga ruxsat berilmagan. Telegram sozlamalarini ochaymi?', function (ha) { if (ha) tg.LocationManager.openSettings(); });
+  tg.showConfirm(Lt('Joylashuvga ruxsat berilmagan. Telegram sozlamalarini ochaymi?'), function (ha) { if (ha) tg.LocationManager.openSettings(); });
   return true;
 }
 
@@ -1936,7 +2897,7 @@ function xaritaView() {
     api('geoq', { q: v }).then(function (r) {
       if (S.view !== 'xarita') return;
       if (!r.list || !r.list.length) { res.innerHTML = '<div class="xr-r muted">Topilmadi. Xaritani surib, joyni o\'zingiz belgilang.</div>'; return; }
-      res.innerHTML = r.list.map(function (x, i) { return '<button type="button" class="xr-r" data-i="' + i + '">' + esc(x.nom) + '</button>'; }).join('');
+      res.innerHTML = r.list.map(function (x, i) { return '<button type="button" class="xr-r notr" data-i="' + i + '">' + esc(x.nom) + '</button>'; }).join('');
       Array.prototype.forEach.call(res.querySelectorAll('[data-i]'), function (b) {
         b.addEventListener('click', function () {
           var x = r.list[Number(b.dataset.i)];
@@ -1956,13 +2917,13 @@ function pinManzil() {
   if (!S.xr) return;
   var c = S.xr.map.getCenter(), k = c.lat.toFixed(4) + ',' + c.lng.toFixed(4);
   var a = $('#xadr');
-  if (S.xr.kalit === k) { if (a && S.xr.manzil) a.textContent = S.xr.manzil; return; }
+  if (S.xr.kalit === k) { if (a && S.xr.manzil) a.innerHTML = '<span class="notr">' + esc(S.xr.manzil) + '</span>'; return; }
   S.xr.kalit = k; S.xr.manzil = '';
   if (a) a.textContent = 'Manzil aniqlanmoqda…';
   api('geo', { lat: c.lat, lng: c.lng }).then(function (r) {
     if (!S.xr || S.xr.kalit !== k) return;
     S.xr.manzil = r.manzil || '';
-    var el = $('#xadr'); if (el) el.textContent = r.manzil || 'Manzil nomi topilmadi: kuryerga xaritadagi nuqta yuboriladi';
+    var el = $('#xadr'); if (el) { if (r.manzil) el.innerHTML = '<span class="notr">' + esc(r.manzil) + '</span>'; else el.textContent = 'Manzil nomi topilmadi: kuryerga xaritadagi nuqta yuboriladi'; }
   }).catch(function (e) { if (S.xr && S.xr.kalit === k) { var el = $('#xadr'); if (el) el.textContent = e.message; } });
 }
 function xaritaTanla() {
@@ -2080,14 +3041,14 @@ function buyurtmalar() {
   S.orders.forEach(function (o) {
     var online = (o.tusul === 'click' || o.tusul === 'payme') && o.tholat !== "To'landi" && o.holat !== 'Bekor qilindi';
     var q = o.qatorlar || [];
-    var mah = q.length ? q.map(function (x) { return esc(x.nom) + ' × ' + x.miqdor + ' ' + esc(x.birlik); }).join(', ') : esc(o.mah);
+    var mah = q.length ? q.map(function (x) { return esc(Lt(x.nom)) + ' × ' + x.miqdor + ' ' + esc(Lt(x.birlik)); }).join(', ') : esc(o.mah);
     var acts = (online ? '<button type="button" class="btn" data-pay="' + o.no + '">To\'lash</button>' : '') +
       (o.jonli ? '<button type="button" class="btn" data-chat="1">Kuryerni xaritada ko\'rish</button>' : '') +
       (o.holat === 'Yetkazildi' && q.length ? '<button type="button" class="btn sec" data-baho="' + o.no + '">⭐ Baholash</button>' : '') +
       (q.length ? '<button type="button" class="btn sec" data-qayta="' + o.no + '">🔁 Qayta buyurtma</button>' : '') +
       '<button type="button" class="btn sec" data-askno="' + o.no + '">💬 Savol</button>';
     h += '<div class="order"><div class="top"><b>№' + o.no + '</b><span class="chip ' + (cls[o.holat] || '') + '">' + esc(o.holat) + '</span></div>' +
-      '<div class="sub">' + esc(o.sana) + ' · ' + esc(o.turi) + '</div><div style="font-size:14px">' + mah + '</div>' +
+      '<div class="sub">' + esc(o.sana) + ' · ' + esc(Lt(o.turi)) + '</div><div style="font-size:14px">' + mah + '</div>' +
       '<div class="line2" style="display:flex;justify-content:space-between;align-items:center"><b>' + pul(o.jami) + ' ' + v() + '</b><span class="sub">' + esc(o.tholat) + '</span></div>' +
       (o.promo ? '<div class="sub" style="color:var(--ok)">🎁 Promo ' + esc(o.promo) + ': −' + pul(o.chegirma) + ' ' + v() + '</div>' : '') +
       (o.kuryer && o.holat === "Yo'lda" ? '<div class="kur">🛵 Kuryer: <b>' + esc(o.kuryer) + '</b>' + (o.jonli ? ' · <span class="live">jonli joylashuv</span><br>Kuryer qayerdaligi bot chatidagi xaritada ko\'rinib turadi.' : '') + '</div>' : '') +
@@ -2158,10 +3119,10 @@ function xabarHtml(t, ism) {
 function mediaMi(x) { var t = String(x.t || ''), tur = x.turi || 'matn'; return tur !== 'matn' && (!t || t === '[' + tur + ']'); }
 function bubMatn(x, ism) {
   var tur = x.turi || 'matn';
-  if (mediaMi(x)) return '<i>' + (TUR_NOM[tur] || TUR_NOM.boshqa) + '</i>';
+  if (mediaMi(x)) return '<i>' + esc(Lt(TUR_NOM[tur] || TUR_NOM.boshqa)) + '</i>';
   return (tur !== 'matn' ? (TUR_NOM[tur] || TUR_NOM.boshqa).split(' ')[0] + ' ' : '') + xabarHtml(x.t, ism);
 }
-function bubQisqa(x) { return mediaMi(x) ? (TUR_NOM[x.turi] || TUR_NOM.boshqa) : String(x.t || '').replace(/\*\*/g, '').replace(/\s+/g, ' '); }
+function bubQisqa(x) { return mediaMi(x) ? Lt(TUR_NOM[x.turi] || TUR_NOM.boshqa) : String(x.t || '').replace(/\*\*/g, '').replace(/\s+/g, ' '); }
 function kunNomi(dm) {
   var z = function (n) { return String(n).padStart(2, '0'); }, d = new Date(), b = z(d.getDate()) + '.' + z(d.getMonth() + 1);
   d.setDate(d.getDate() - 1);
@@ -2175,13 +3136,13 @@ function bubblar(list, rol, ism) {
     if (dm && dm !== kun) { kun = dm; h += '<div class="ch-d">' + esc(kunNomi(dm)) + '</div>'; }
     if (x.k === 'i') {                                   // ichki izoh — faqat xodimlar ko'radi
       h += '<div class="bb izoh' + (x.kut ? ' kut' : '') + '"><span class="bw">📝 Izoh · ' + esc(x.op || 'Xodim') + " — mijoz ko'rmaydi</span>" +
-        '<span class="bt">' + bubMatn(x, ism) + '</span><span class="bv">' + (x.kut ? 'saqlanmoqda…' : esc(v.slice(6))) + '</span></div>';
+        '<span class="bt notr">' + bubMatn(x, ism) + '</span><span class="bv">' + (x.kut ? 'saqlanmoqda…' : esc(v.slice(6))) + '</span></div>';
       return;
     }
     var men = rol === 'mijoz' ? x.k === 'm' : x.k === 'o', jk = rol === 'xodim' && x.jk;
     var kim = x.k === 'b' ? '🤖 Avtomatik javob' : rol === 'mijoz' && x.k === 'o' ? 'Chimdim' : rol === 'xodim' && x.k === 'o' ? (x.op || 'Operator') : '';
     h += '<div class="bb ' + (x.k === 'b' ? 'bot' : men ? 'me' : 'siz') + (x.kut ? ' kut' : '') + (jk ? ' jk' : '') + '">' + (kim ? '<span class="bw">' + esc(kim) + '</span>' : '') +
-      '<span class="bt">' + bubMatn(x, ism) + '</span><span class="bv">' + (jk ? '<span class="jkb">⏳ javob kutmoqda</span>' : '') +
+      '<span class="bt notr">' + bubMatn(x, ism) + '</span><span class="bv">' + (jk ? '<span class="jkb">⏳ javob kutmoqda</span>' : '') +
       (x.kut ? 'yuborilmoqda…' : esc(v.slice(6))) + '</span></div>';
   });
   return h;
@@ -2228,7 +3189,7 @@ function suhbatView() {
   m.innerHTML = '<h2>Suhbat</h2><p class="muted small ch-sub">Savolingizni yozing — operator javobi shu yerda va bot chatida keladi' + (al.ish_vaqti ? '. Ish vaqti: ' + esc(al.ish_vaqti) : '') + '.</p>' +
     '<div class="ch-l" id="chl" aria-live="polite"></div><div class="ch-in">' +
     (km ? '<div class="ch-k"><span>📌 ' + esc(km) + '</span><button type="button" data-chkx="1" aria-label="Bog\'lanishni olib tashlash">×</button></div>' : '') +
-    '<div class="ch-q" role="group" aria-label="Tez savollar">' + SAVOLLAR.map(function (x) { return '<button type="button" data-chq="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' +
+    '<div class="ch-q" role="group" aria-label="Tez savollar">' + SAVOLLAR.map(function (x) { return '<button type="button" data-chq="' + esc(Lt(x)) + '">' + esc(x) + '</button>'; }).join('') + '</div>' +
     '<div class="ch-f"><textarea id="chm" rows="1" maxlength="1000" placeholder="Xabar yozing…" aria-label="Xabar matni">' + esc(S.chatMatn || '') + '</textarea>' +
     '<button type="button" class="ch-s" id="chs" aria-label="Yuborish">' + SEND_IC + '</button></div></div>';
   var ta = $('#chm');
@@ -2295,7 +3256,7 @@ var HOLAT_CLS = { 'Yangi': 'go', 'Tasdiqlandi': 'ok', "Yo'lda": 'go', 'Yetkazild
 var TOLOV_NOM = { naqd: 'Naqd', karta: 'Karta', click: 'Click', payme: 'Payme' };
 var YET_NOM = { kuryer: 'Kuryer', olib: "O'zi olib ketadi", viloyat: 'Viloyat' };
 function isAdmin() { return !!(S.d && S.d.rol === 'admin'); }
-function tasdiq(msg, fn) { if (INTG && tg.showConfirm) tg.showConfirm(msg, function (ok) { if (ok) fn(); }); else fn(); }
+function tasdiq(msg, fn) { if (INTG && tg.showConfirm) tg.showConfirm(tilAdmin() ? msg : Lt(msg), function (ok) { if (ok) fn(); }); else fn(); }
 function yukla(m) { m.innerHTML = '<div class="loader"><div class="spin" aria-hidden="true"></div>Yuklanmoqda…</div>'; }
 function xatoKor(m, e) { if (m) m.innerHTML = '<p class="warn">' + esc((e && e.message) || e) + '</p>'; }
 function debounce(fn, ms) { var h; return function () { clearTimeout(h); h = setTimeout(fn, ms); }; }
@@ -2338,7 +3299,7 @@ function adminTab(tab) {
   if (window.scrollY > yuq) window.scrollTo(0, yuq);
 }
 function refreshInit(cb) {
-  api('init').then(function (d) { ['mahsulotlar', 'yetkazish', 'tolov', 'ulgurji', 'aloqa', 'rejimlar', 'bot', 'kutish', 'promolar', 'kons'].forEach(function (k) { if (d[k] !== undefined) S.d[k] = d[k]; }); funkQoll(); if (cb) cb(); }).catch(function () {});
+  api('init').then(function (d) { ['mahsulotlar', 'yetkazish', 'tolov', 'ulgurji', 'aloqa', 'rejimlar', 'bot', 'kutish', 'promolar', 'kons'].forEach(function (k) { if (d[k] !== undefined) S.d[k] = d[k]; }); tilMalumot(d); funkQoll(); if (cb) cb(); }).catch(function () {});
 }
 function kpi(t, val, sub) { return '<div class="kpi"><span>' + t + '</span><b>' + val + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>'; }
 
@@ -2462,7 +3423,7 @@ function aPromoEdit() {
       return '<label class="opt' + (on ? ' on' : '') + '"><input type="radio" name="' + name + '" value="' + o[0] + '"' + (on ? ' checked' : '') + '><span class="ot"><b>' + o[1] + '</b>' + (o[2] ? '<span>' + o[2] + '</span>' : '') + '</span></label>';
     }).join('') + '</div>';
   };
-  var mahs = AD.products || (S.d && S.d.mahsulotlar) || [], tanlangan = (x.mahsulotlar || []).map(String);
+  var mahs = AD.products || (S.d0 && S.d0.mahsulotlar) || (S.d && S.d.mahsulotlar) || [], tanlangan = (x.mahsulotlar || []).map(String);
   var h = '<h2>' + (yangi ? 'Yangi promo kod' : 'Promo kod') + '</h2><form id="prfrm" novalidate>' +
     f('pr_kod', 'Kod', x.kod, '', 'Masalan: BAHOR10') + '<p class="hint" style="margin-top:-8px">Lotin harflari va raqamlar, bo\'sh joysiz. Mijoz savatda shu kodni yozadi.</p>' +
     '<fieldset><legend>Chegirma</legend>' + radio('pr_tur', [['foiz', 'Foiz', 'Masalan, 10% chegirma'], ['summa', 'Summa', 'Masalan, 15 000 so\'m chegirma']], foiz ? 'foiz' : 'summa') + '</fieldset>' +
@@ -2593,7 +3554,8 @@ function aOrderView() {
   if (!o || o.loading) { yukla(m); return; }
   var yetM = o.yet === 'olib' ? 'bepul' : o.ynarx === null ? 'kelishiladi' : o.ynarx === 0 ? 'bepul' : pul(o.ynarx) + ' ' + v();
   var h = '<div class="adhead"><h2>№' + o.no + '</h2><span class="chip ' + (HOLAT_CLS[o.holat] || '') + '">' + esc(o.holat) + '</span></div><p class="muted">' + esc(o.sanaTola) + ' · ' + esc(o.turi) + '</p>';
-  h += '<section class="box"><h3>Mijoz</h3><p><b>' + esc(o.ism) + '</b>' + (o.dokon ? ' · ' + esc(o.dokon) : '') + '</p><div class="acts">' +
+  h += '<section class="box"><h3>Mijoz</h3><p><b>' + esc(o.ism) + '</b>' + (o.dokon ? ' · ' + esc(o.dokon) : '') + '</p>' +
+    (o.til && o.til !== 'uz' && TIL_NOM[o.til] ? '<p class="muted small" style="margin:-6px 0 10px">🌐 ' + esc(TIL_NOM[o.til]) + ' — mijozga shu tilda yozing</p>' : '') + '<div class="acts">' +
     (o.tel ? '<a class="btn sec" href="tel:' + esc(o.tel) + '">' + esc(o.tel) + '</a>' : '') +
     (o.user ? '<button type="button" class="btn sec" data-tgopen="' + esc(o.user) + '">@' + esc(o.user) + '</button>' : '') +
     (o.tgid ? '<button type="button" class="btn sec" data-sid="' + esc(o.tgid) + '">💬 Suhbat</button>' : '') + '</div></section>';
@@ -2746,7 +3708,8 @@ function drawCustomers() {
     var blok = x.holat === 'Botni bloklagan' || x.holat === 'Bot yoza olmaydi';
     btn += '<button type="button" class="btn sec" data-sid="' + esc(x.id) + '">💬 Suhbat</button>' +
       (isAdmin() && !blok ? '<button type="button" class="btn sec" data-xbitta="' + esc(x.id + '|' + (x.ism || '')) + '">✉️ Xabar</button>' : '');
-    return '<div class="order"><div class="top"><b>' + esc(x.dokon || x.ism) + '</b><span class="chip ' + (cls[x.turi] || '') + '">' + esc(x.turi) + '</span></div>' +
+    return '<div class="order"><div class="top"><b>' + esc(x.dokon || x.ism) + '</b><span class="tops">' + (x.til && x.til !== 'uz' && TIL_QISQA[x.til] ? '<span class="chip" title="' + esc(TIL_NOM[x.til]) + '">' + TIL_QISQA[x.til] + '</span>' : '') +
+      '<span class="chip ' + (cls[x.turi] || '') + '">' + esc(x.turi) + '</span></span></div>' +
       '<div class="sub">' + esc(x.ism) + (x.user ? ' · @' + esc(x.user) : '') + (x.tel ? ' · ' + esc(x.tel) : '') + '</div>' +
       (x.dmanzil ? '<div class="sub">' + esc(x.dmanzil) + '</div>' : '') +
       '<div class="sub">Yetkazilgan: ' + x.soni + ' ta · ' + pul(x.jami) + ' ' + v() + (x.sana ? ' · ' + esc(x.sana) + ' dan' : '') + '</div>' +
@@ -3017,7 +3980,7 @@ function xabarToxtat(id) {
   });
 }
 function xabarDraft(aud) {
-  return { aud: aud || { tur: 'hamma' }, matn: '', rasm: '', tugma: { tur: '', pid: '', kod: '', url: '', matn: '' }, shaxsiy: { on: false, foiz: true, qiymat: '', kun: 7 } };
+  return { aud: aud || { tur: 'hamma' }, matn: '', ru: '', rasm: '', tugma: { tur: '', pid: '', kod: '', url: '', matn: '', ru: '' }, shaxsiy: { on: false, foiz: true, qiymat: '', kun: 7 } };
 }
 function audSoni() {
   var a = AD.xd.aud, x = AD.xaud || {};
@@ -3039,11 +4002,14 @@ function xabarXato() {
   if (t.tur === 'promo' && !t.kod) return 'Tugma uchun promo kodni tanlang';
   if (t.tur === 'havola' && !httpsmi(t.url)) return 'Tugma havolasi https:// bilan boshlansin';
   if (d.aud.tur === 'manba' && !d.aud.manba) return 'Manbani tanlang';
+  if (String(d.ru || '').trim() && TIL_YOQ.indexOf('ru') >= 0 && d.ru.trim().replace(/\*\*(?=\S)([\s\S]*?\S)\*\*/g, '$1').replace(/\{ism\}/gi, 'Abdurashidxon').length > xabarChegara())
+    return 'Ruscha matn ' + xabarChegara() + ' belgidan oshmasin';
   if (d.aud.tur === 'bitta' && d.shaxsiy.on) { var q = sonOl(d.shaxsiy.qiymat); if (!(q > 0) || (d.shaxsiy.foiz && q > 100)) return "Shaxsiy promo kod chegirmasini to'g'ri yozing"; }
   return '';
 }
 function xabarYuk(toliq) {
-  var d = AD.xd, t = d.tugma, p = { matn: d.matn.trim(), rasm: d.rasm.trim(), tugma: { tur: t.tur, pid: t.pid, kod: t.kod, url: t.url.trim(), matn: t.matn.trim() } };
+  var d = AD.xd, t = d.tugma, p = { matn: d.matn.trim(), rasm: d.rasm.trim(), tugma: { tur: t.tur, pid: t.pid, kod: t.kod, url: t.url.trim(), matn: t.matn.trim(), ru: String(t.ru || '').trim() } };
+  if (TIL_YOQ.indexOf('ru') >= 0 && String(d.ru || '').trim()) p.ru = d.ru.trim();
   if (toliq) {
     p.aud = d.aud;
     if (d.aud.tur === 'bitta' && d.shaxsiy.on) p.shaxsiy = { foiz: d.shaxsiy.foiz, qiymat: String(sonOl(d.shaxsiy.qiymat)), kun: Math.floor(sonOl(d.shaxsiy.kun)) || 7 };
@@ -3081,7 +4047,7 @@ function aXabarEdit() {
     if (x.yetmaydi) h += '<p class="muted small" style="margin:8px 0 0">Botni bloklagan yoki bot yoza olmaydigan ' + x.yetmaydi + ' ta mijozga yuborilmaydi.</p>';
   }
   h += '</div><div class="fld"><label class="lb" for="xm">Xabar matni</label><textarea id="xm" rows="6" placeholder="Masalan: Assalomu alaykum, {ism}! Yangi mahsulotimiz sotuvga chiqdi…">' + esc(d.matn) + '</textarea></div>' +
-    '<div class="mtools"><button type="button" data-xins="{ism}">+ {ism} — ismi</button><button type="button" data-xbold="1"><b>Q</b> — qalin</button><span class="cnt2" id="xcnt" aria-live="polite"></span></div>';
+    '<div class="mtools"><button type="button" data-xins="{ism}">+ {ism} — ismi</button><button type="button" data-xbold="1"><b>Q</b> — qalin</button><span class="cnt2" id="xcnt" aria-live="polite"></span></div>' + xabarRuHtml(d);
   var rs = (x.mahsulotlar || []).filter(function (p) { return p.rasm; }), tanl = rs.some(function (p) { return p.rasm === d.rasm; });
   h += '<div class="fld"><span class="lb">Rasm (ixtiyoriy)</span>' + (rs.length ? '<div class="rgrid"><button type="button" data-xrasm="" aria-pressed="' + !d.rasm + '" aria-label="Rasmsiz"><span class="no">Rasmsiz</span></button>' +
     rs.map(function (p) { return '<button type="button" data-xrasm="' + esc(p.rasm) + '" aria-pressed="' + (d.rasm === p.rasm) + '" aria-label="' + esc(p.nom) + ' rasmi"><img src="' + esc(p.rasm) + '" alt="" loading="lazy"></button>'; }).join('') + '</div>' : '') +
@@ -3122,6 +4088,8 @@ function xabarBog() {
     }
     else if (id === 'xtu') d.tugma.url = val;
     else if (id === 'xtm') d.tugma.matn = val;
+    else if (id === 'xru') d.ru = val;
+    else if (id === 'xtmr') d.tugma.ru = val;
     else if (id === 'xsq') d.shaxsiy.qiymat = val;
     else if (id === 'xsk') d.shaxsiy.kun = val;
     else return;
@@ -3154,6 +4122,7 @@ function xabarJonli() {
       (tb ? '<div class="xb-b">' + esc(tb) + '</div>' : '');
   }
   var yoz = d.aud.tur === 'bitta' ? 'Yuborish · ' + (String(d.aud.ism || '').trim() || 'mijozga') : 'Yuborish · ' + audSoni() + ' kishiga';
+  xabarRuJonli();
   if (AD.xcta !== yoz) { AD.xcta = yoz; cta(yoz, xabarYubor); }
 }
 function xabarYubor() {
@@ -3297,6 +4266,7 @@ document.addEventListener('click', function (e) {
   var t = e.target.closest('button,[data-go]');
   if (!t) return;
   if (ktBosish(t)) return;
+  if (tilBosish(t) || trjBosish(t)) return;
   if (konsBosish(t)) return;
   if (t.dataset.inc !== undefined) {
     var id = t.dataset.inc, c = cart()[id] || 0;
@@ -3405,8 +4375,10 @@ function start() {
   mavzuQoll();
   mavzuBulut();
   $('#demo').hidden = !DEMO;
+  tilSahifa();
   api('init').then(function (d) {
     S.d = d;
+    tilBoshla(d);
     if (!S.hot) { try { var c = JSON.parse(localStorage.getItem('chimdim_cart_' + uid()) || 'null'); if (c && c.chakana) S.cart = c; } catch (e) {} }
     if (d.rejimlar.indexOf('ulgurji') >= 0 && q.get('rejim') === 'ulgurji') S.rejim = 'ulgurji';
     if (d.rol) { $('#admtab').hidden = false; $('.tabs').classList.add('four'); adminMeta(); }
@@ -4991,7 +5963,7 @@ function konsHavola(h) {
   if (!h) return;
   if (h.tur === 'mahsulot') { ochMahsulot(h.qiy); return; }
   if (h.tur === 'toifa') {
-    S.filtr = h.qiy; S.qidir = '';
+    S.filtr = Lt(h.qiy); S.qidir = '';
     if (S.view !== 'katalog') { S.stack = []; go('katalog', false); } else render();
     var g = $('#kgrid');
     if (g) { var y = g.getBoundingClientRect().top + window.scrollY - 70; window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }
@@ -5073,7 +6045,7 @@ function knHavMatn(htur, hav) {
   return '→ ' + String(hav).replace(/^https:\/\//, '').slice(0, 40);
 }
 function knMenyuKor(l, tugma) {
-  var on = (l || []).filter(function (x) { return x.on && (x.k !== 'ulg' || funkAdm('ulgurji')); });
+  var on = (l || []).filter(function (x) { return x.on && (x.k !== 'ulg' || funkAdm('ulgurji')) && (x.k !== 'til' || TIL_YOQ.length > 1); });
   var q = [];
   if (on.length) q.push([on[0]]);
   for (var i = 1; i < on.length; i += 2) q.push(on.slice(i, i + 2));
@@ -5137,6 +6109,7 @@ function aKonsView() {
       (m.k === 'salom' && k.salom && k.salom.rasm ? '<span class="ph">🖼 rasm</span>' : '') + '<span class="r" aria-hidden="true">›</span></button>';
   }).join('') + '</div></section>';
 
+  h += knTilBolim();
   h += '<section class="box kn" id="knf"><div class="kn-h"><h3>⚙️ Bo\'limlar</h3></div><p class="kn-d">O\'chirilgan bo\'lim do\'konda ham, botda ham ko\'rinmaydi. O\'zgarish darrov saqlanadi.</p>' + FUNK_UI.map(function (f) {
     var on = funkAdm(f[0]);
     return '<label class="opt' + (on ? ' on' : '') + '"><input type="checkbox" data-fk="' + f[0] + '"' + (on ? ' checked' : '') + '><span class="ot"><b>' + f[1] + '</b><span>' + f[2] + '</span></span></label>';
@@ -5202,7 +6175,7 @@ function knVal(id) { var e = document.getElementById(id); return e ? String(e.va
 function knTan(name, d) { var e = document.querySelector('input[name="' + name + '"]:checked'); return e ? e.value : d; }
 /** Havola tanlash: turi va unga mos maydon (mahsulot, bo'lim, promo, sayt). */
 function knHavMaydon(pf, htur, hav) {
-  var mahs = (S.d && S.d.mahsulotlar) || [], tl = toifalar(), prs = (AD.kons && AD.kons.promolar) || [];
+  var mahs = (S.d0 && S.d0.mahsulotlar) || (S.d && S.d.mahsulotlar) || [], tl = toifalarAsl(), prs = (AD.kons && AD.kons.promolar) || [];
   var h = knSel(pf + '_htur', 'Bosilganda nima ochilsin', KN_HAV.filter(function (x) { return x[0] !== 'promo' || funkAdm('promo'); }), htur || 'yoq');
   if (htur === 'mahsulot') h += knSel(pf + '_hav', 'Mahsulot', [['', 'Tanlang…']].concat(mahs.map(function (p) { return [String(p.id), p.nom + (p.tez ? ' (tez kunda)' : '')]; })), hav || '');
   if (htur === 'toifa') h += tl.length ? knSel(pf + '_hav', "Bo'lim", [['', 'Tanlang…']].concat(tl.map(function (t) { return [t, t]; })), hav || '') : '<p class="hint">Mahsulotlarga hali toifa yozilmagan.</p>';
@@ -5438,7 +6411,7 @@ function aMenyuEdit() {
   var h = '<div id="mnw"><h2>Bot menyusi</h2><div class="kn-pv"><span>Botdagi ko\'rinishi</span><div id="mnpv">' + knMenyuKor(l, AD.mn.tugma) + '</div></div>' +
     '<p class="muted small" style="margin:0 0 10px">Yoqish/o\'chirish, nomini o\'zgartirish (emoji ham bo\'ladi) va ↑ ↓ bilan tartib. Birinchi tugma alohida qatorda turadi.</p><div class="mn-l">' +
     l.map(function (x, i) {
-      var izoh = x.k === 'ulg' && !funkAdm('ulgurji') ? '<div class="mn-n">Ulgurji savdo o\'chirilgan — bu tugma ko\'rinmaydi</div>' : x.k === 'dokon' && !x.on ? '<div class="mn-n">Do\'kon pastdagi «' + esc(AD.mn.tugma) + '» tugmasidan ochiladi</div>' : '';
+      var izoh = x.k === 'til' && TIL_YOQ.length < 2 ? '<div class="mn-n">Bitta til yoqilgan — bu tugma ko\'rinmaydi</div>' : x.k === 'ulg' && !funkAdm('ulgurji') ? '<div class="mn-n">Ulgurji savdo o\'chirilgan — bu tugma ko\'rinmaydi</div>' : x.k === 'dokon' && !x.on ? '<div class="mn-n">Do\'kon pastdagi «' + esc(AD.mn.tugma) + '» tugmasidan ochiladi</div>' : '';
       return '<div><div class="mn-r' + (x.on ? '' : ' off') + '"><label class="tg"><input type="checkbox" data-mnon="' + i + '"' + (x.on ? ' checked' : '') + ' aria-label="' + esc(x.std) + ': yoqilgan"><i></i></label>' +
         '<input type="text" data-mnt="' + i + '" value="' + esc(x.t) + '" maxlength="32" placeholder="' + esc(x.std) + '" aria-label="Tugma nomi: ' + esc(x.std) + '">' +
         '<span class="ud"><button type="button" data-mnud="' + i + ':-1" aria-label="Yuqoriga"' + (i ? '' : ' disabled') + '>↑</button><button type="button" data-mnud="' + i + ':1" aria-label="Pastga"' + (i < l.length - 1 ? '' : ' disabled') + '>↓</button></span></div>' + izoh + '</div>';
@@ -5606,7 +6579,7 @@ function konsBosish(t) {
     return true;
   }
   if (d.mnstd) {
-    var tartib = ['dokon', 'narx', 'buy', 'yet', 'tol', 'ulg', 'aloqa', 'biz'];
+    var tartib = ['dokon', 'narx', 'buy', 'yet', 'tol', 'ulg', 'aloqa', 'biz', 'til'];
     AD.mn.l.sort(function (a, b2) { return tartib.indexOf(a.k) - tartib.indexOf(b2.k); }).forEach(function (x) { x.on = true; x.t = x.std; });
     AD.mn.tugma = "Do'kon"; aMenyuEdit(); return true;
   }
@@ -5632,6 +6605,7 @@ function konsOrqaga() {
   else if (S.view === 'aelon' && AD.elAsl && $('#elfrm') && knElHolat() !== AD.elAsl) t = function () { AD.elAsl = undefined; AD.elYerli = null; };
   else if (S.view === 'amenyu' && AD.mnAsl && knMnHolat() !== AD.mnAsl) t = function () { AD.mnAsl = undefined; AD.mn = null; };
   else if (S.view === 'amatn' && AD.mtAsl && $('#mt_t') && knMtHolat() !== AD.mtAsl) t = function () { AD.mtAsl = undefined; AD.mtYerli = null; };
+  else if (S.view === 'atarjima' && Object.keys(TRJ.saq).length) t = function () { TRJ.saq = {}; };
   if (!t) { if (S.view === 'amenyu') AD.mn = null; return false; }
   tasdiq("O'zgarishlar saqlanmadi. Saqlamasdan chiqasizmi?", function () { t(); back(); });
   return true;
@@ -5652,7 +6626,7 @@ var DEMO_MATN = [
 function demoIso(d) { var x = new Date(Date.now() + d * 864e5); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); }
 function demoKn() {
   if (DEMO_KN) return DEMO_KN;
-  var std = [['dokon', "🛍 Do'kon"], ['narx', '📋 Narxlar'], ['buy', '📦 Buyurtmalarim'], ['yet', '🚚 Yetkazish'], ['tol', "💳 To'lov"], ['ulg', '🏪 Ulgurji'], ['aloqa', '📞 Aloqa'], ['biz', 'ℹ️ Biz haqimizda']];
+  var std = [['dokon', "🛍 Do'kon"], ['narx', '📋 Narxlar'], ['buy', '📦 Buyurtmalarim'], ['yet', '🚚 Yetkazish'], ['tol', "💳 To'lov"], ['ulg', '🏪 Ulgurji'], ['aloqa', '📞 Aloqa'], ['biz', 'ℹ️ Biz haqimizda'], ['til', '🌐 Til']];
   DEMO_KN = {
     bannerlar: [
       { id: 1, faol: true, tartib: 1, turi: 'matn', sar: 'Yangi hosil bodom', matn: 'Qarsildoq, yangi qovurilgan', tugma: "Ko'rish", fon: 'yashil', htur: 'mahsulot', hav: '1', kim: 'hamma', bosh: '', tug: '', kor: 124, bos: 18, fid: '' },
@@ -5892,8 +6866,10 @@ var demoNo = 1000, demoOrders = [];
 function demoApi(a, p) {
   return new Promise(function (ok, no) {
     setTimeout(function () {
+      if (DEMO_TIL_A[a]) { try { return ok(JSON.parse(JSON.stringify(demoTilApi(a, p || {})))); } catch (e) { return no(e); } }
       if (String(a).indexOf('a_') === 0) { try { return ok(JSON.parse(JSON.stringify(demoAdminApi(a, p || {})))); } catch (e) { return no(e); } }
-      if (a === 'init') return ok(demoKonsInit(JSON.parse(JSON.stringify(DEMO_D))));
+      if (a === 'init') return ok(demoTilInit(demoKonsInit(JSON.parse(JSON.stringify(DEMO_D)))));
+      if (a === 'til') return ok({ til: p.til });
       if (a === 'rasm') { var dr = demoKn().rasmlar[(p || {}).k]; return dr ? ok(dr) : no(new Error('Rasm topilmadi')); }
       if (a === 'promo') { try { var sp0 = savat(); return ok(demoPromo(p.kod, sp0.list, sp0.sum)); } catch (e) { return no(e); } }
       if (a === 'ev') return ok({ n: (p.l || []).length });
