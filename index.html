@@ -1135,6 +1135,7 @@ var RU = {
 };
 function ruPul(s) { return String(s).replace(/so'm/g, 'сум'); }
 var RU_P = [
+  [/^(\d[\d\s\u00a0]*?)(%| so'm) chegirma( \(tanlangan mahsulotlarga\))?$/, function (m) { return 'Скидка ' + m[1] + (m[2] === '%' ? '%' : ' сум') + (m[3] ? ' (на выбранные товары)' : ''); }],
   [/^(\d[\d\s\u00a0]*) so'm$/, function (m) { return m[1] + ' сум'; }],
   [/^(\d+(?:[.,]\d+)?)\s*(g|gr|gramm|kg|ml|l|litr)\.?( banka(?:da)?)?$/i, function (m) {
     var u = { g: 'г', gr: 'г', gramm: 'г', kg: 'кг', ml: 'мл', l: 'л', litr: 'л' }[m[2].toLowerCase()];
@@ -1153,7 +1154,7 @@ var RU_P = [
   [/^Rasmni kattalashtirish \((\d+)\/(\d+)\)$/, function (m) { return 'Увеличить фото (' + m[1] + '/' + m[2] + ')'; }],
   [/^(\d+) \/ (\d+): ([\s\S]+)$/, function (m) { return m[1] + ' / ' + m[2] + ': ' + Lt(m[3]); }],
   [/^Ko'rinish: ([\s\S]+)\. Almashtirish$/, function (m) { return 'Оформление: ' + Lt(m[1]) + '. Сменить'; }],
-  [/^(.+) gacha$/, function (m) { return 'до ' + m[1]; }],
+  [/^(\d[\d.:]*(?: \d[\d.:]*)?) gacha$/, function (m) { return 'до ' + m[1]; }],
   [/^(.+) dan oshsa bepul$/, function (m) { return 'бесплатно от ' + ruPul(m[1]); }],
   [/^(.+) \+ yetkazish$/, function (m) { return m[1] + ' + доставка'; }],
   [/^🎁 (\S+) promo kodi bilan (.+) tejadingiz\.?$/, function (m) { return '🎁 С промокодом ' + m[1] + ' вы сэкономили ' + ruPul(m[2]); }],
@@ -1359,6 +1360,8 @@ function tilKons(k) {
   o.elonlar = (k.elonlar || []).map(tr);
   return o;
 }
+/** Aksiya matni joriy tilda: ruschasi serverdan tayyor keladi (x.ru), bo'lmasa — tarjimalar va qoliplar. */
+function prMatnL(x) { return TIL === 'ru' && x && x.ru ? x.ru : Lt(x && x.matn); }
 function tilQoll() {
   if (!S.d) return;
   if (!S.d0) S.d0 = {};
@@ -1366,7 +1369,7 @@ function tilQoll() {
   var d = S.d0;
   if (d.mahsulotlar) S.d.mahsulotlar = d.mahsulotlar.map(tilMahsulot);
   if (d.kons) S.d.kons = tilKons(d.kons);
-  if (d.promolar) S.d.promolar = d.promolar.map(function (x) { var o = {}; Object.keys(x).forEach(function (j) { o[j] = x[j]; }); o.matn = Lt(o.matn); return o; });
+  if (d.promolar) S.d.promolar = d.promolar.map(function (x) { var o = {}; Object.keys(x).forEach(function (j) { o[j] = x[j]; }); o.matn = prMatnL(x); return o; });
   if (d.yetkazish) S.d.yetkazish = d.yetkazish.map(function (x) { var o = {}; Object.keys(x).forEach(function (j) { o[j] = x[j]; }); o.nom = Lt(o.nom); if (o.manzil) o.manzil = Lt(o.manzil); return o; });
   if (d.tolov) S.d.tolov = d.tolov.map(function (x) { var o = {}; Object.keys(x).forEach(function (j) { o[j] = x[j]; }); o.nom = Lt(o.nom); return o; });
   if (d.aloqa) { var a = {}; Object.keys(d.aloqa).forEach(function (j) { a[j] = d.aloqa[j]; }); a.ish_vaqti = Lt(a.ish_vaqti); S.d.aloqa = a; }
@@ -1879,7 +1882,7 @@ function aksiyaHtml() {
 }
 function promoBlok() {
   var pr = S.promo, h = '<div class="pk" id="pk">';
-  if (pr) return h + '<div class="pk-ok"><span>🎁 <code>' + esc(pr.kod) + '</code> · ' + esc(pr.matn) + '</span><button type="button" class="link" data-promo-x="1">Olib tashlash</button></div></div>';
+  if (pr) return h + '<div class="pk-ok"><span>🎁 <code>' + esc(pr.kod) + '</code> · ' + esc(prMatnL(pr)) + '</span><button type="button" class="link" data-promo-x="1">Olib tashlash</button></div></div>';
   var ochiq = ((S.d && S.d.promolar) || []).filter(promoMos);
   if (!S.promoOch && !S.promoXato && !S.promoBusy) h += '<button type="button" class="pk-h" data-promo-och="1" aria-expanded="false"><span>🎁 Promo kodingiz bormi?</span><span aria-hidden="true">＋</span></button>';
   else h += '<label class="lb" for="pkod">Promo kod</label><div class="pk-f"><input id="pkod" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" enterkeyhint="done" value="' +
@@ -1899,7 +1902,7 @@ function promoQoll(kod, jim) {
   if (!jim && S.view === 'checkout') render();
   api('promo', { kod: kod, rejim: rejim, items: s.list.map(function (x) { return { id: x.p.id, qty: x.n }; }) }).then(function (r) {
     S.promoBusy = false; S.promoXato = '';
-    S.promo = { kod: r.kod, chegirma: Number(r.chegirma) || 0, matn: r.matn, sum: s.sum, rejim: rejim };
+    S.promo = { kod: r.kod, chegirma: Number(r.chegirma) || 0, matn: r.matn, ru: r.ru || '', sum: s.sum, rejim: rejim };
     promoKutSaqla(r.kod);
     ev('promo', '', r.kod, jim ? 'avto' : 'ok');
     if (!jim) { haptic('ok'); toast('Promo kod qo\'llandi: −' + (pul(r.chegirma) + ' ' + v()).replace(/ /g, '\u00a0')); }
