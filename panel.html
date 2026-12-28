@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6Ltunep4SJQYxjRJeDAGpQ0ZxOSUYRg+am3mIonthW8=' 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' https: data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EoeW4kksCLBiS08aUkpyq3G3k5RwlAfY59H7DDCcrfM=' 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' https: data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chimdim — Boshqaruv</title>
 <meta name="robots" content="noindex,nofollow">
@@ -1991,7 +1991,7 @@ function tilSahifa() {
 }
 function tilAlmashtir(t) {
   if (!TIL_NOM[t] || t === TIL) { tilYop(); return; }
-  TIL = t;
+  TIL = t; S.tilQolda = 1;
   try { localStorage.setItem('chimdim_til', t); } catch (e) {}
   tilYop();
   S.filtr = ''; S.qidir = '';
@@ -2425,19 +2425,135 @@ function mavzuBulut() {
 var EVQ = [], EVT = null;
 function ev(kod, pid, qiy, manba) {
   if (DEMO) return;
-  EVQ.push([kod, pid === undefined || pid === null ? '' : String(pid), qiy === undefined || qiy === null ? '' : String(qiy).slice(0, 80), String(manba || '').slice(0, 30), Date.now()]);
+  EVQ.push([kod, pid === undefined || pid === null ? '' : String(pid), qiy === undefined || qiy === null ? '' : String(qiy).slice(0, 80), String(manba || '').slice(0, 30), Date.now(), kuzEkran()]);
   if (EVQ.length >= 40) evYubor(false);
-  else if (!EVT) EVT = setTimeout(function () { evYubor(false); }, 8000);
+  else evReja(8000);
 }
-function evYubor(chiqish) {
+var EVT_QACHON = 0;
+function evReja(ms) {
+  var qachon = Date.now() + ms;
+  if (EVT && EVT_QACHON <= qachon) return;
+  clearTimeout(EVT); EVT_QACHON = qachon; EVT = setTimeout(function () { evYubor(false); }, ms);
+}
+
+/* ---------- kuzatuv 2.0: sessiya, ekranlar, bosishlar, ko'zga ko'ringan mahsulotlar ---------- */
+var APP_V = '2.8';
+var KUZ = { ses: '', t0: 0, ekr: '', ekrT: 0, ekrN: 0, kor: {}, korQ: [], korT: null, xato: 0, yashT: 0, io: null };
+function sesYangi() {
+  var a = 'abcdefghijklmnopqrstuvwxyz0123456789', x = '';
+  for (var i = 0; i < 10; i++) x += a.charAt(Math.floor(Math.random() * a.length));
+  KUZ.ses = x; KUZ.t0 = Date.now(); KUZ.ekr = ''; KUZ.ekrT = Date.now(); KUZ.ekrN = 0; KUZ.kor = {}; KUZ.korQ = []; KUZ.xato = 0;
+}
+sesYangi();
+/** Kuzatiladigan ekran nomi. Boshqaruv sahifalari kuzatilmaydi (xodim ishi — marketing ma'lumoti emas). */
+function kuzEkran() { var v = (S && S.view) || ''; return v === 'admin' || /^a[a-z]/.test(v) ? '' : v; }
+/** Mayda harakat («Bosishlar» varag'iga): to'planib, 12 soniyada bir marta yoki do'kon yopilganda yuboriladi. */
+function bos(kod, pid, qiy, nima) {
+  if (DEMO) return;
+  try {
+    EVQ.push([kod, pid === undefined || pid === null ? '' : String(pid), qiy === undefined || qiy === null ? '' : String(qiy).slice(0, 80), String(nima || '').slice(0, 30), Date.now(), kuzEkran()]);
+    if (EVQ.length >= 40) evYubor(false); else evReja(12000);
+  } catch (e) {}
+}
+/** Har chizishdan keyin: ekran almashgan bo'lsa yozadi (oldingi ekranda o'tgan soniya bilan), mahsulot kartalarini kuzatuvga qo'yadi. */
+function kuzRender() {
+  try {
+    var v = kuzEkran(), k = v === 'mahsulot' ? v + ':' + S.pid : v;
+    if (k !== KUZ.ekr) {
+      var oldin = KUZ.ekr.split(':')[0], son = Math.round((Date.now() - KUZ.ekrT) / 1000);
+      KUZ.ekr = k; KUZ.ekrT = Date.now();
+      if (v) { KUZ.ekrN++; bos('ekran', v === 'mahsulot' ? S.pid : '', oldin ? son : '', oldin); }
+    }
+    if (v === 'katalog' || v === 'mahsulot') korKuzat();
+  } catch (e) {}
+}
+/** Mahsulot kartasi kamida 0,7 soniya ekranda (yarmidan ko'pi) tursa — «ko'rindi». Har mahsulot bir tashrifda bir marta. */
+function korKuzat() {
+  if (DEMO || !window.IntersectionObserver) return;
+  if (!KUZ.io) KUZ.io = new IntersectionObserver(function (l) {
+    l.forEach(function (x) {
+      var el = x.target, pid = el.getAttribute('data-kp');
+      if (!x.isIntersecting || !pid || KUZ.kor[pid]) return;
+      setTimeout(function () {
+        if (KUZ.kor[pid] || !document.body.contains(el) || document.visibilityState === 'hidden') return;
+        var r = el.getBoundingClientRect(), h = window.innerHeight;
+        if (r.height && r.top < h - r.height * 0.4 && r.bottom > r.height * 0.4) {
+          KUZ.kor[pid] = 1; KUZ.korQ.push(pid);
+          if (!KUZ.korT) KUZ.korT = setTimeout(korYubor, 4000);
+        }
+      }, 700);
+    });
+  }, { threshold: 0.6 });
+  KUZ.io.disconnect();
+  Array.prototype.forEach.call(document.querySelectorAll('#view .card .pbtn[data-pid]'), function (b) {
+    var c = b.closest('.card');
+    if (!c || KUZ.kor[b.dataset.pid]) return;
+    c.setAttribute('data-kp', b.dataset.pid); KUZ.io.observe(c);
+  });
+}
+function korYubor() {
+  clearTimeout(KUZ.korT); KUZ.korT = null;
+  while (KUZ.korQ.length) { var l = KUZ.korQ.splice(0, 14); bos('korindi', '', l.join(','), String(l.length)); }
+}
+function xatoKuz(qayer, matn) {
+  if (KUZ.xato >= 5 || !matn) return;
+  KUZ.xato++; bos('xato', '', String(matn).slice(0, 80), qayer);
+}
+/** Do'kon yopildi yoki yig'ildi: tashrif davomiyligi (soniya) va ko'rilgan ekranlar soni. */
+function chiqishKuz() {
+  if (KUZ.yashT && Date.now() - KUZ.yashT < 1500) return;      // visibilitychange va pagehide ketma-ket keladi
+  KUZ.yashT = Date.now();
+  korYubor();
+  if (kuzEkran()) bos('chiqish', '', Math.round((Date.now() - KUZ.t0) / 1000), String(KUZ.ekrN));
+}
+/** Do'kon 30 daqiqadan ko'p yig'ilib turib qayta ochildi: yangi tashrif — ma'lumot yangilanadi va tashrif hisoblanadi. */
+function sesQayta() {
+  sesYangi(); S.qayta = 0;
+  api('init', { tez: 1 }).then(function (d) { initKeshYoz(d); initYangi(d); ochishYubor(d, true); kuzRender(); }).catch(function () {});
+}
+// Har bir bosish: tugmaning data-belgisi (yoki id / klassi) bo'yicha nomlanadi. Yozilgan matn (ism, telefon, manzil) hech qachon olinmaydi.
+document.addEventListener('click', function (e) {
+  try {
+    if (!kuzEkran() || !e.target || !e.target.closest) return;
+    var b = e.target.closest('button, a, [data-go], [role="button"], summary, select, input[type="checkbox"], input[type="radio"]');
+    if (!b) return;
+    var nom = '', qiy = '', at = b.attributes, i;
+    for (i = 0; i < at.length; i++) if (at[i].name.indexOf('data-') === 0 && at[i].name !== 'data-kp') { nom = at[i].name.slice(5); qiy = at[i].value; break; }
+    if (!nom) nom = b.id ? '#' + b.id : (typeof b.className === 'string' && b.className.trim() ? '.' + b.className.trim().split(/\s+/)[0] : b.tagName.toLowerCase());
+    var pid = /^(pid|inc|dec|fav|kut|share|copy)$/.test(nom) && /^\d{1,9}$/.test(qiy) ? qiy : '';
+    bos('bosish', pid || (kuzEkran() === 'mahsulot' ? S.pid : ''), pid ? '' : qiy, nom);
+  } catch (x) {}
+}, true);
+window.addEventListener('error', function (e) { xatoKuz('js', (e && e.message) || ''); });
+window.addEventListener('unhandledrejection', function (e) { var r = e && e.reason; xatoKuz('js', (r && r.message) || String(r || '')); });
+function evYubor(chiqish, bosh) {
   clearTimeout(EVT); EVT = null;
-  if (DEMO || !EVQ.length) return;
-  var body = JSON.stringify({ a: 'ev', p: { l: EVQ.splice(0, 60) }, tg: tg.initData });
-  if (chiqish && navigator.sendBeacon) { try { if (navigator.sendBeacon(API, new Blob([body], { type: 'text/plain;charset=utf-8' }))) return; } catch (e) {} }
-  try { fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body, keepalive: true }).catch(function () {}); } catch (e) {}
+  if (!INTG) { EVQ.length = 0; return; }           // Telegram'dan tashqarida (kompyuter paneli) hodisa yuborilmaydi
+  if (DEMO || (!EVQ.length && !bosh)) return;
+  var p = { l: EVQ.splice(0, 60), s: KUZ.ses };
+  if (bosh) { p.v = bosh.v; p.uv = bosh.uv; p.q = bosh.q; }     // sessiya boshi: server tashrifni hisoblaydi va ma'lumot eskirganini tekshiradi
+  var body = JSON.stringify({ a: 'ev', p: p, tg: tg.initData });
+  if (!bosh && chiqish && navigator.sendBeacon) { try { if (navigator.sendBeacon(API, new Blob([body], { type: 'text/plain;charset=utf-8' }))) return; } catch (e) {} }
+  try {
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body, keepalive: true })
+      .then(function (r) { return bosh ? r.json() : null; })
+      .then(function (j) { if (j && j.r && j.r.yangi) initQayta(); })
+      .catch(function () {});
+  } catch (e) {}
 }
-document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') evYubor(true); });
-window.addEventListener('pagehide', function () { evYubor(true); });
+document.addEventListener('visibilitychange', function () {
+  if (document.visibilityState === 'hidden') { chiqishKuz(); evYubor(true); return; }
+  var yash = KUZ.yashT; KUZ.yashT = 0;
+  if (!DEMO && S.d && yash && Date.now() - yash > 30 * 60000) sesQayta();
+});
+window.addEventListener('pagehide', function () { chiqishKuz(); evYubor(true); });
+// Telegram do'konni yig'ganda yoki yopganda sahifa hodisalari kelmasligi mumkin — Telegram'ning o'z xabarlari ham tinglanadi
+try {
+  if (INTG && tg.onEvent) {
+    tg.onEvent('deactivated', function () { chiqishKuz(); evYubor(true); });
+    tg.onEvent('activated', function () { var yash = KUZ.yashT; KUZ.yashT = 0; if (!DEMO && S.d && yash && Date.now() - yash > 30 * 60000) sesQayta(); });
+  }
+} catch (e) {}
 
 /* ---------- promo kodlar ---------- */
 var KIMGA_NOM = { hamma: 'Hammaga', yangi: 'Yangi mijozlar (birinchi buyurtma)', chakana: 'Chakana xaridorlar', dokon: 'Do\'konlar (ulgurji)' };
@@ -2646,8 +2762,8 @@ function eskiNusxa(matn) {
 function api(a, p) {
   if (DEMO) return demoApi(a, p);
   return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: a, p: p || {}, tg: tg.initData }) })
-    .then(function (r) { return r.json(); })
-    .then(function (j) { if (!j.ok) throw new Error(j.e || 'Xatolik'); return j.r; });
+    .then(function (r) { return r.json(); }, function (e) { if (a !== 'ev') xatoKuz('tarmoq:' + a, (e && e.message) || 'aloqa'); throw e; })
+    .then(function (j) { if (!j.ok) { xatoKuz('api:' + a, j.e || 'Xatolik'); throw new Error(j.e || 'Xatolik'); } return j.r; });
 }
 
 /* ---------- narx va savat ---------- */
@@ -2668,7 +2784,7 @@ function savat() {
 }
 function setQty(id, n) {
   var c = cart(); id = String(id);
-  if (n <= 0) delete c[id]; else c[id] = Math.min(n, 999);
+  if (n <= 0) { if (c[id]) ev('savat-', id, '', S.view); delete c[id]; } else c[id] = Math.min(n, 999);
   save(); badge();
 }
 function badge() { var b = $('#badge'), n = soni(); b.hidden = !n; b.textContent = n > 99 ? '99+' : n; }
@@ -2839,6 +2955,7 @@ function render() {
     suhbat: suhbatView, asuhbat: aSuhbatView, axabar: aXabarEdit, akatalog: aKatalogView,
     abanner: aBannerEdit, aelon: aElonEdit, amenyu: aMenyuEdit, amatn: aMatnEdit, atarjima: aTarjimaView }[S.view] || katalog;
   f();
+  kuzRender();
 }
 
 function kartaHtml(p) {
@@ -3582,6 +3699,8 @@ function submit() {
     S.last = r; S.cart[S.rejim] = {}; save(); badge(); S.orders = null;
     if (p.promo) { ev('promo', '', p.promo, 'buyurtma'); promoTozala(); }
     S.d.user.ism = f.ism; S.d.user.tel = f.tel; if (f.manzil) S.d.user.manzil = f.manzil; if (p.lok) S.d.user.lok = p.lok; S.d.user.reg = true;
+    ev('buyurtma', '', r.no, p.tolov); evReja(1500);
+    initKeshTuzat(function (d) { d.user.ism = f.ism; d.user.tel = f.tel; if (f.manzil) d.user.manzil = f.manzil; if (p.lok) d.user.lok = p.lok; d.user.reg = true; });
     S.form.lokEski = !!p.lok;
     haptic('ok'); S.stack = []; go('done', false);
     if (r.link) setTimeout(function () { tolash(r.link); }, 350);
@@ -3919,7 +4038,7 @@ function adminTab(tab) {
   if (window.scrollY > yuq) window.scrollTo(0, yuq);
 }
 function refreshInit(cb) {
-  api('init').then(function (d) { ['mahsulotlar', 'yetkazish', 'tolov', 'ulgurji', 'aloqa', 'rejimlar', 'bot', 'kutish', 'promolar', 'kons'].forEach(function (k) { if (d[k] !== undefined) S.d[k] = d[k]; }); tilMalumot(d); funkQoll(); if (cb) cb(); }).catch(function () {});
+  api('init', { yangi: 1 }).then(function (d) { initKeshYoz(d); S.d.v = d.v; S.d.uv = d.uv; ['mahsulotlar', 'yetkazish', 'tolov', 'ulgurji', 'aloqa', 'rejimlar', 'bot', 'kutish', 'promolar', 'kons'].forEach(function (k) { if (d[k] !== undefined) S.d[k] = d[k]; }); tilMalumot(d); funkQoll(); if (cb) cb(); }).catch(function () {});
 }
 function kpi(t, val, sub) { return '<div class="kpi"><span>' + t + '</span><b>' + val + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>'; }
 
@@ -5113,7 +5232,7 @@ function start() {
     tg.ready(); tg.expand();
     try { tg.setHeaderColor('#0B3D14'); } catch (e) {}
     tg.onEvent('themeChanged', function () { if (MAVZU === 'avto') mavzuQoll(); });
-    tg.MainButton.onClick(function () { if (ctaFn) ctaFn(); });
+    tg.MainButton.onClick(function () { bos('bosish', '', '', 'asosiy-tugma'); if (ctaFn) ctaFn(); });
     tg.BackButton.onClick(back);
   } else {
     try { new MutationObserver(mavzuQoll).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); } catch (e) {}
@@ -5122,25 +5241,98 @@ function start() {
   mavzuBulut();
   $('#demo').hidden = !DEMO;
   tilSahifa();
-  api('init').then(function (d) {
-    S.d = d;
-    tilBoshla(d);
-    if (!S.hot) { try { var c = JSON.parse(localStorage.getItem('chimdim_cart_' + uid()) || 'null'); if (c && c.chakana) S.cart = c; } catch (e) {} }
-    if (d.rejimlar.indexOf('ulgurji') >= 0 && q.get('rejim') === 'ulgurji') S.rejim = 'ulgurji';
-    if (d.rol) { $('#admtab').hidden = false; $('.tabs').classList.add('four'); adminMeta(); }
-    favYukla();
-    var pq = q.get('promo') || ((/^pr_([A-Za-z0-9_-]{3,30})$/.exec(SP) || [])[1] || '');
-    if (pq && funk('promo')) { promoKutSaqla(pq); setTimeout(function () { toast('🎁 Promo kod ' + S.promoKut + ' savatda o\'zi qo\'llanadi'); }, 700); }
-    else { try { S.promoKut = localStorage.getItem('chimdim_promo_' + uid()) || ''; } catch (e) {} }
-    ev('ochish', '', (INTG && tg.platform) || '', SP || (q.get('p') ? 'bot:mahsulot' : pq ? 'bot:promo' : ''));
-    funkQoll();
-    boshlangich();
-    badge(); chatBadge(); render();
+  // Oxirgi tashrifdagi ma'lumot telefonda saqlangan bo'lsa, do'kon darhol chiziladi; server javobi kelgach yangilanadi
+  var kesh = DEMO ? null : initKeshOl(), t0 = Date.now();
+  if (kesh) { try { initQoll(kesh); TEZ.kesh = Date.now() - T_BOSH; } catch (e) { kesh = null; initKeshOchir(); } }
+  api('init', { tez: 1 }).then(function (d) {
+    TEZ.init = Date.now() - t0;
+    if (!DEMO) initKeshYoz(d);
+    if (kesh) initYangi(d); else { initQoll(d); TEZ.chizildi = Date.now() - T_BOSH; }
+    ochishYubor(d);
     setTimeout(knKeshTozala, 5000);
   }).catch(function (e) {
+    if (kesh) return;                              // aloqa yo'q: oxirgi ko'rinish qoladi, buyurtma paytida xato ko'rsatiladi
     $('#view').innerHTML = '<div class="empty"><p>' + esc(e.message || 'Yuklab bo\'lmadi') + '</p><button type="button" class="btn" onclick="location.reload()">Qayta urinish</button></div>';
   });
 }
+/** Init ma'lumotini qo'llaydi va birinchi ekranni chizadi (telefondagi nusxadan yoki serverdan). */
+function initQoll(d) {
+  S.d = d;
+  tilBoshla(d);
+  if (!S.hot) { try { var c = JSON.parse(localStorage.getItem('chimdim_cart_' + uid()) || 'null'); if (c && c.chakana) S.cart = c; } catch (e) {} }
+  if (d.rejimlar.indexOf('ulgurji') >= 0 && q.get('rejim') === 'ulgurji') S.rejim = 'ulgurji';
+  if (d.rol) { $('#admtab').hidden = false; $('.tabs').classList.add('four'); adminMeta(); }
+  favYukla();
+  var pq = q.get('promo') || ((/^pr_([A-Za-z0-9_-]{3,30})$/.exec(SP) || [])[1] || '');
+  if (pq && funk('promo')) { promoKutSaqla(pq); setTimeout(function () { toast('🎁 Promo kod ' + S.promoKut + ' savatda o\'zi qo\'llanadi'); }, 700); }
+  else { try { S.promoKut = localStorage.getItem('chimdim_promo_' + uid()) || ''; } catch (e) {} }
+  S.manba = SP || (q.get('p') ? 'bot:mahsulot' : pq ? 'bot:promo' : '');
+  funkQoll();
+  boshlangich();
+  // Havola (mahsulot, baho, katalog quruvchi) telefondagi nusxa bilan ochilmadi — yangi ma'lumot kelgach yana uriniladi
+  S.havolaKut = S.view === 'katalog' && !!(q.get('p') || q.get('baho') || q.get('v') || /^(p\d|b\d|katalog$)/.test(SP));
+  badge(); chatBadge(); render();
+}
+/** Telefondagi nusxadan chizilgandan keyin serverdan yangi ma'lumot keldi: farq bo'lsa ekran yangilanadi. */
+function initYangi(d) {
+  var eski = S.d || {};
+  if (eski.v && eski.v === d.v && eski.uv === d.uv) return;
+  var rolFarq = (eski.rol || '') !== (d.rol || '');
+  var te = eski.til || {}, ty = d.til || {};
+  S.d = d;
+  if (!S.tilQolda && (te.til !== ty.til || !!te.tanlangan !== !!ty.tanlangan)) tilBoshla(d);   // til botda yoki boshqa qurilmada almashgan
+  else tilMalumot(d);                              // mijoz shu orada tilni o'zi almashtirgan bo'lsa — uning tanlovi qoladi
+  if (rolFarq) { $('#admtab').hidden = !d.rol; $('.tabs').classList.toggle('four', !!d.rol); if (d.rol) adminMeta(); }
+  funkQoll(); badge(); chatBadge();
+  if (S.havolaKut && S.view === 'katalog') { S.havolaKut = false; boshlangich(); }
+  // Forma to'ldirilayotgan yoki Boshqaruv ochiq bo'lsa ekranga tegilmaydi: yangi ma'lumot keyingi sahifada ko'rinadi
+  if (S.view === 'katalog' || S.view === 'savat' || S.view === 'mahsulot') render();
+}
+/** «Do'kon ochildi» hodisasi: darhol yuboriladi. Server shu so'rovda tashrifni hisoblaydi va ma'lumot eskirgan bo'lsa bildiradi. */
+function ochishYubor(d, qayta) {
+  ev('ochish', '', (INTG && tg.platform) || '', S.manba || '');
+  var nusxadan = !qayta && TEZ.kesh !== undefined;
+  evYubor(false, { v: d.v || '', uv: d.uv || '', q: { pl: (INTG && tg.platform) || 'brauzer', t: TIL, m: MAVZU === 'avto' ? (tizimQora() ? 'tun' : 'kun') : MAVZU,
+    e: window.innerWidth + 'x' + window.innerHeight, ver: APP_V, k: nusxadan ? 1 : 0, o: qayta ? '' : (nusxadan ? TEZ.kesh : TEZ.chizildi), i: qayta ? '' : TEZ.init } });
+}
+function initQayta() {
+  if (S.qayta) return;
+  S.qayta = 1;
+  api('init', { tez: 1 }).then(function (d) { initKeshYoz(d); initYangi(d); }).catch(function () {});
+}
+
+/* ---------- do'kon ma'lumotining telefondagi nusxasi ---------- */
+var IK_V = 1, TEZ = {}, T_BOSH = (window.performance && performance.timing && performance.timing.navigationStart) || Date.now();
+function tgUid() {
+  try { var u = JSON.parse(new URLSearchParams(tg.initData || '').get('user') || 'null'); return u && u.id ? String(u.id) : ''; } catch (e) { return ''; }
+}
+function initKeshOl() {
+  var id = tgUid();
+  if (!id) return null;
+  try {
+    var o = JSON.parse(localStorage.getItem('chimdim_init_' + id) || 'null');
+    if (o && o.f === IK_V && o.d && o.d.user && String(o.d.user.id) === id && Array.isArray(o.d.mahsulotlar) && Array.isArray(o.d.rejimlar) && o.d.til &&
+      Date.now() - o.t < 30 * 864e5) return o.d;
+  } catch (e) {}
+  return null;
+}
+function initKeshYoz(d) {
+  var id = tgUid();
+  if (!id || !d || !d.user) return;
+  try { localStorage.setItem('chimdim_init_' + id, JSON.stringify({ f: IK_V, t: Date.now(), d: d })); } catch (e) {}
+}
+/** Telefondagi nusxaning bir qismini tuzatadi (masalan buyurtmadan keyin ism va manzil). */
+function initKeshTuzat(fn) {
+  var id = tgUid();
+  if (!id) return;
+  try {
+    var o = JSON.parse(localStorage.getItem('chimdim_init_' + id) || 'null');
+    if (!o || !o.d || !o.d.user) return;
+    fn(o.d); o.d.uv = '';                           // shaxsiy qism o'zgardi: keyingi ochilishda serverdagi bilan solishtirilmaydi, yangisi olinadi
+    localStorage.setItem('chimdim_init_' + id, JSON.stringify(o));
+  } catch (e) {}
+}
+function initKeshOchir() { try { localStorage.removeItem('chimdim_init_' + tgUid()); } catch (e) {} }
 
 /** Havola bilan ochilganda: o'sha mahsulot sahifasi yoki buyurtmani baholash. */
 function boshlangich() {
