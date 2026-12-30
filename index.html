@@ -966,6 +966,15 @@ button.bn-s:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 .pa:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .pa-payme,.pa-click{display:block;flex:none;width:auto}
 .pa .pa-payme{height:25px}.pa .pa-click{height:25px}
+/* 2.9.3: ilova tugmasi bosilgach — nusxalangani va keyingi qadamlar */
+.ilv-m{margin:6px 0 0}
+#ilv{scroll-margin:16px 0 calc(96px + env(safe-area-inset-bottom))}
+.ilv{margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--gold-soft);color:var(--ink);font-size:14.5px;line-height:1.45}
+.ilv-t{display:block;margin-bottom:4px;font-size:15px}
+.ilv ol{margin:0;padding:0 0 0 20px}
+.ilv li{margin:3px 0;padding-left:2px}
+.ilv p{margin:3px 0 0}
+.ilv b{font-variant-numeric:tabular-nums}
 .ot-q{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
 .opt .ot .ot-q{color:var(--ink)}
 .ot-b{display:inline-flex;align-items:center;gap:7px}
@@ -1279,7 +1288,11 @@ var RU = {
   "Aloqa uzildi. Internetni tekshirib, qayta urinib ko'ring.": 'Связь прервалась. Проверьте интернет и попробуйте ещё раз.',
   "Hozir so'rovlar ko'p. Bir necha soniyadan keyin qayta bosing.": 'Сейчас много запросов. Нажмите ещё раз через несколько секунд.',
   'Karta raqami': 'Номер карты', "Payme'da to'lash": 'Оплатить в Payme', "Click'da to'lash": 'Оплатить в Click', 'Summa nusxalandi': 'Сумма скопирована', "Ilova orqali to'lash": 'Оплата через приложение',
-  "Tugma ilovani ochadi va summani nusxalaydi: ilovada summani qo'ying.": 'Кнопка откроет приложение и скопирует сумму: вставьте её в приложении.',
+  'Tugma bosilganda karta raqami nusxalanadi.': 'При нажатии номер карты копируется.', 'Karta raqami nusxalandi': 'Номер карты скопирован',
+  'Karta raqamini pastdan nusxalang': 'Скопируйте номер карты ниже', 'Summa:': 'Сумма:', 'Summani yozing:': 'Введите сумму:',
+  "Payme'da oluvchi ismi chiqsa, faqat summani yozing. Chiqmasa, karta raqamini qo'ying.": 'Если в Payme появится имя получателя, введите только сумму. Если нет — вставьте номер карты.',
+  "Click'da oluvchi ismi chiqsa, faqat summani yozing. Chiqmasa, karta raqamini qo'ying.": 'Если в Click появится имя получателя, введите только сумму. Если нет — вставьте номер карты.',
+  'Click ilovasini oching.': 'Откройте приложение Click.', "Kartaga o'tkazmani tanlab, karta raqamini qo'ying.": 'Выберите перевод на карту и вставьте номер карты.',
   "To'lagach": 'После оплаты', 'chek rasmini botga yuboring': 'отправьте фото чека боту',
   'Tekshirilgach xabar beramiz.': 'Сообщим после проверки.', "To'lash": 'Оплатить', "To'lov qabul qilindi": 'Оплата получена', "To'lov amalga oshmadi": 'Оплата не прошла',
   "To'lov oynasi ochilmasa, tugmani bosing.": 'Если окно оплаты не открылось, нажмите кнопку.', "Namuna rejim: to'lov oynasi Telegram ichida ochiladi": 'Демо-режим: окно оплаты открывается в Telegram',
@@ -2057,7 +2070,7 @@ function evReja(ms) {
 }
 
 /* ---------- kuzatuv 2.0: sessiya, ekranlar, bosishlar, ko'zga ko'ringan mahsulotlar ---------- */
-var APP_V = '2.9.2';
+var APP_V = '2.9.3';
 var KUZ = { ses: '', t0: 0, ekr: '', ekrT: 0, ekrN: 0, kor: {}, korQ: [], korT: null, xato: 0, yashT: 0, io: null, b: 0 };
 function sesYangi() {
   var a = 'abcdefghijklmnopqrstuvwxyz0123456789', x = '';
@@ -2382,9 +2395,9 @@ function nusxala(matn, xabar) {
   } catch (e) {}
   if (eskiNusxa(matn)) ok(); else toast(matn);
 }
-/** Summani bir zumda nusxalaydi (to'lov ilovasi ochilishidan oldin): avval sinxron usul, bo'lmasa brauzerniki. */
-function summaNusxa(n) {
-  var x = String(Math.round(Number(n) || 0));
+/** Matnni bir zumda nusxalaydi (to'lov ilovasi ochilishidan oldin): avval sinxron usul, bo'lmasa brauzerniki. */
+function birdanNusxa(x) {
+  x = String(x);
   if (eskiNusxa(x)) return true;
   try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(x).catch(function () {}); return true; } } catch (e) {}
   return false;
@@ -3633,18 +3646,30 @@ function tolovQadam(o) {
     '<div class="payrow"><div><span class="muted">Summa</span><div class="paysum">' + pul(o.jami) + ' ' + v() + '</div></div>' +
     '<button type="button" class="btn sec sm" id="copysum" aria-label="Summani nusxalash">Nusxalash</button></div>' +
     (o.yetAlohida ? '<p class="muted small tv-ya">Yetkazish haqi bu summaga kirmagan: uni operator aytadi.</p>' : '');
-  // To'lov ilovasi havolasi sozlangan bo'lsa — ilova oluvchi tayyor holda ochiladi
+  // To'lov ilovasi: karta raqami nusxalanadi va ilova ochiladi; ochilmaydigan qurilmada qadamlar ko'rsatiladi (ilovaIzoh)
   if (ph || ch) {
     h += '<div><span class="muted">Ilova orqali to\'lash</span><div class="payapps">' +
       (ph ? '<button type="button" class="pa" data-tolovilova="payme" aria-label="Payme\'da to\'lash">' + ilovaBelgi('payme') + '<span class="sk-o notr">Payme</span></button>' : '') +
-      (ch ? '<button type="button" class="pa" data-tolovilova="click" aria-label="Click\'da to\'lash">' + ilovaBelgi('click') + '<span class="notr">Click</span></button>' : '') + '</div>' +
-      '<p class="muted small" style="margin:6px 0 0">Tugma ilovani ochadi va summani nusxalaydi: ilovada summani qo\'ying.</p></div>';
+      (ch ? '<button type="button" class="pa" data-tolovilova="click" aria-label="Click\'da to\'lash">' + ilovaBelgi('click') + '<span class="notr">Click</span></button>' : '') + '</div><div id="ilv">' + ilovaIzoh(o) + '</div></div>';
   }
   if (o.karta) {
     h += '<div class="payrow"><div><span class="muted">Karta raqami</span><div class="cardno notr" id="cardno">' + esc(o.karta) + '</div>' + (o.egasi ? '<div class="muted notr">' + esc(o.egasi) + '</div>' : '') + '</div>' +
       '<button type="button" class="btn sec sm" id="copy" aria-label="Karta raqamini nusxalash">Nusxalash</button></div>';
   } else h += '<p class="muted" style="margin:0">Karta raqamini operatordan so\'rang.</p>';
   return h + '</div><div class="tv-q"><h3 class="tv-t"><span class="tv-n" aria-hidden="true">2</span>Chekni yuboring</h3><div id="tvchek">' + tolovChekHtml(o) + '</div></div>';
+}
+/* 2.9.3: ilova tugmasi. Ilova ichida oluvchini to'ldirish ilovaning o'z ishi: do'kon faqat havolani ochadi. Shuning uchun karta raqami
+ * har safar nusxalanadi — oluvchi chiqmasa ham mijoz raqamni qo'yib yubora oladi. */
+var ILV = { no: 0, kod: '', nus: false };
+/** Havola shu qurilmada ilovani ochadimi. Click'ning shaxsiy karta havolasini (clickp2p) iPhone ilovasi ushlamaydi, brauzerda esa sahifasi yo'q («404»). */
+function ilovaOchadi(kod) { return kod !== 'click' || /^android/.test(String((INTG && tg.platform) || '')); }
+/** Tugmalar ostidagi izoh: bosilmasdan oldin — nima bo'lishi, bosilgach — keyingi qadamlar. */
+function ilovaIzoh(o) {
+  if (ILV.no !== Number(o.no)) return '<p class="muted small ilv-m">Tugma bosilganda karta raqami nusxalanadi.</p>';
+  var p = ILV.kod === 'payme', sm = ' <b>' + pul(o.jami) + ' ' + v() + '</b>';
+  return '<div class="ilv" role="status"><b class="ilv-t">' + (ILV.nus ? 'Karta raqami nusxalandi' : 'Karta raqamini pastdan nusxalang') + '</b>' +
+    (ilovaOchadi(ILV.kod) ? '<p>' + (p ? 'Payme\'da oluvchi ismi chiqsa, faqat summani yozing. Chiqmasa, karta raqamini qo\'ying.' : 'Click\'da oluvchi ismi chiqsa, faqat summani yozing. Chiqmasa, karta raqamini qo\'ying.') + '</p><p><span>Summa:</span>' + sm + '</p>'
+      : '<ol><li>Click ilovasini oching.</li><li>Kartaga o\'tkazmani tanlab, karta raqamini qo\'ying.</li><li><span>Summani yozing:</span>' + sm + '</li></ol>') + '</div>';
 }
 /** Chek qismi: tanlash → ko'rib olish → yuborish. */
 function tolovChekHtml(o) {
@@ -3666,14 +3691,17 @@ function tolovUla(o) {
   var bir = function (e, hodisa, fn) { if (e && !e.__ul) { e.__ul = 1; e.addEventListener(hodisa, fn); } };
   bir($('#copy'), 'click', function () { nusxala(String(o.karta).replace(/\s/g, '')); });
   bir($('#copysum'), 'click', function () { nusxala(String(Math.round(Number(o.jami) || 0)), 'Summa nusxalandi'); });
-  // To'lov ilovasi: summa avval nusxalanadi (bir zumda), keyin ilova ochiladi
+  // To'lov ilovasi: karta raqami avval nusxalanadi (bir zumda), qadamlar chiqadi, keyin ilova ochiladi
   Array.prototype.forEach.call(document.querySelectorAll('#tvblok [data-tolovilova]'), function (b) {
     bir(b, 'click', function () {
       var u = b.dataset.tolovilova === 'payme' ? o.paymeH : o.clickH;
       if (!/^https:\/\//.test(u)) return;
-      if (summaNusxa(o.jami)) toast('Summa nusxalandi');
       haptic('light');
-      openLink(u);
+      ILV.no = Number(o.no); ILV.kod = b.dataset.tolovilova; ILV.nus = !!o.karta && birdanNusxa(String(o.karta).replace(/\s/g, ''));
+      var z = $('#ilv');
+      if (z) { z.innerHTML = ''; z.appendChild(el(ilovaIzoh(o))); if (z.scrollIntoView) z.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+      if (ILV.nus) toast('Karta raqami nusxalandi');
+      if (ilovaOchadi(ILV.kod)) openLink(u);
     });
   });
   bir($('#tvfile'), 'change', function (e) { var f = e.target.files && e.target.files[0]; if (f) chekTanlandi(f); });
@@ -4714,7 +4742,7 @@ function aSettingsView() {
     sw('olib_ketish_yoqilgan', "O'zi olib ketish") + t('olib_ketish_manzili', 'Olib ketish manzili') + sw('viloyat_yoqilgan', 'Viloyatlarga (pochta / BTS)') + t('viloyat_narxi', "Viloyat narxi, so'm", "Bo'sh: operator aytadi", 'numeric') + '</section>' +
     '<section class="box"><h3>To\'lov</h3>' + sw('naqd_yoqilgan', 'Naqd') + sw('karta_yoqilgan', "Kartaga o'tkazma") + '<div class="two">' + t('karta_raqam', 'Karta raqami', '8600 …', 'numeric') + t('karta_egasi', 'Karta egasi') + '</div>' +
     t('payme_havola', 'Payme havolasi', 'https://payme.uz/…', 'url') + t('click_havola', 'Click havolasi', 'https://my.click.uz/…', 'url') +
-    '<p class="muted small">Havola to\'ldirilsa, mijozning to\'lov ekranida «Ilova orqali to\'lash» ostida Payme yoki Click tugmasi chiqadi: ilova oluvchi tayyor holda ochiladi, karta raqami terilmaydi. Havola Payme\'da: «O\'tkazmalar» → «Pul so\'rash» → «QR kodni ulashish»; Click\'da: QR kodingizni ulashganda chiqqan xabar oxirida. Butun xabarni qo\'ysangiz ham bo\'ladi — havola o\'zi ajratib olinadi.</p>' +
+    '<p class="muted small">Havola to\'ldirilsa, mijozning to\'lov ekranida «Ilova orqali to\'lash» ostida Payme yoki Click tugmasi chiqadi: bosilganda karta raqami nusxalanadi va ilova ochiladi. iPhone va kompyuterda Click shaxsiy havolani ochmaydi, u yerda mijozga qadamlar ko\'rsatiladi. Havola Payme\'da: «O\'tkazmalar» → «Pul so\'rash» → «QR kodni ulashish»; Click\'da: QR kodingizni ulashganda chiqqan xabar oxirida. Butun xabarni qo\'ysangiz ham bo\'ladi — havola o\'zi ajratib olinadi.</p>' +
     sw('click_yoqilgan', 'Click', tok(AD.settings.click)) + sw('payme_yoqilgan', 'Payme', tok(AD.settings.payme)) + '</section>' +
     '<section class="box"><h3>Ulgurji</h3><div class="two">' + t('ulgurji_min_pochka', 'Eng kam pochka', "Bo'sh: cheklovsiz", 'numeric') + t('ulgurji_min_summa', "Eng kam summa, so'm", "Bo'sh: cheklovsiz", 'numeric') + '</div></section>' +
     '<section class="box"><h3>Qo\'shimcha adminlar</h3>' + t('adminlar', 'Telegram ID lar, vergul bilan', '123456789, 987654321') + '<p class="muted small">Buyurtmalar guruhining adminlari o\'zi admin, guruh a\'zolari operator bo\'ladi.</p></section>' +
