@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6M8t6rsf05zvatTZtVsD4E7hHT/jY3NUnuJKswYOaMk=' 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' https: data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-R0QhwC2KuHH5da2/woPltBpo18ZPhwEfl3hOIrXqfDw=' 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' https: data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chimdim — Boshqaruv</title>
 <meta name="robots" content="noindex,nofollow">
@@ -897,6 +897,17 @@ button.bn-s:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 .paysum{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
 .btn.sm{flex:none;min-height:44px;font-size:13.5px;padding:0 12px}
 .payapps{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:6px}
+/* To'lov ilovasi tugmasi: ikki mavzuda ham oq — ilova belgisi darrov tanilsin */
+.pa{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 8px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:#0B1220;font-weight:700;font-size:18px;letter-spacing:-.01em;box-shadow:0 1px 3px rgba(16,37,26,.1)}
+.pa:active{background:#EDF1F4}
+.dark .pa,:root[data-theme="dark"] .pa{border-color:transparent;box-shadow:none}
+.pa:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pa-payme,.pa-click{display:block;flex:none;width:auto}
+.pa .pa-payme{height:25px}.pa .pa-click{height:25px}
+.ot-q{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.opt .ot .ot-q{color:var(--ink)}
+.ot-b{display:inline-flex;align-items:center;gap:7px}
+.ot-b .pa-payme,.ot-b .pa-click{height:17px}
 .ck{margin:4px 0 10px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .ck .warn,.ck p{margin:0}
 .ck-r{border:1px solid var(--line);background:var(--chip);border-radius:12px;padding:0;overflow:hidden;max-width:100%;cursor:zoom-in;line-height:0}
@@ -2556,7 +2567,7 @@ function evReja(ms) {
 }
 
 /* ---------- kuzatuv 2.0: sessiya, ekranlar, bosishlar, ko'zga ko'ringan mahsulotlar ---------- */
-var APP_V = '2.9';
+var APP_V = '2.9.1';
 var KUZ = { ses: '', t0: 0, ekr: '', ekrT: 0, ekrN: 0, kor: {}, korQ: [], korT: null, xato: 0, yashT: 0, io: null, b: 0 };
 function sesYangi() {
   var a = 'abcdefghijklmnopqrstuvwxyz0123456789', x = '';
@@ -3618,7 +3629,8 @@ function checkout() {
   if (!d.tolov.length) h += '<p class="warn">To\'lov usullari hali sozlanmagan.</p>';
   d.tolov.forEach(function (t) {
     var sub = { naqd: 'Mahsulotni olganda to\'laysiz', karta: 'Buyurtmadan keyin karta chiqadi: to\'lab, chekni shu yerda yuborasiz', click: 'Hozir Telegram ichida to\'lanadi', payme: 'Hozir Telegram ichida to\'lanadi' }[t.kod] || '';
-    h += '<label class="opt' + (f.tolov === t.kod ? ' on' : '') + '"><input type="radio" name="tolov" value="' + t.kod + '"' + (f.tolov === t.kod ? ' checked' : '') + '><span class="ot"><b>' + esc(t.nom) + '</b><span>' + sub + '</span></span></label>';
+    var il = t.kod !== 'karta' ? '' : (/^https:\/\//.test(t.paymeH) ? ilovaBelgi('payme') : '') + (/^https:\/\//.test(t.clickH) ? ilovaBelgi('click') : '');
+    h += '<label class="opt' + (f.tolov === t.kod ? ' on' : '') + '"><input type="radio" name="tolov" value="' + t.kod + '"' + (f.tolov === t.kod ? ' checked' : '') + '><span class="ot">' + (il ? '<span class="ot-q"><b>' + esc(t.nom) + '</b><span class="ot-b" aria-hidden="true">' + il + '</span></span>' : '<b>' + esc(t.nom) + '</b>') + '<span>' + sub + '</span></span></label>';
   });
   h += '</div></fieldset><div class="fld"><label class="lb" for="izoh">Izoh (ixtiyoriy)</label><textarea id="izoh" name="izoh" placeholder="Masalan: qo\'ng\'iroq qilib keling">' + esc(f.izoh || '') + '</textarea></div></form>';
   // Savat o'zgargan bo'lsa promo kod qayta tekshiriladi; havoladan kelgan kod bir marta o'zi qo'llanadi
@@ -4024,6 +4036,9 @@ function tolovBlok(o) {
     (th === TH.TOP ? tolovBosh('bad', '!', 'To\'lov topilmadi', 'Operator bu to\'lovni topa olmadi. Summa va karta raqamini tekshirib, chekni qayta yuboring yoki operatorga yozing.') +
       '<button type="button" class="btn sec" data-askno="' + o.no + '">💬 Operatorga yozish</button>' : '') + tolovQadam(o) + '</div>';
 }
+/** To'lov ilovalarining o'z belgilari (ilovaning o'zidan olingan rasm): tugmada va to'lov usuli yonida ko'rinadi. */
+var ILOVA_BELGI = { payme: ['data:image/png;base64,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', 204, 69], click: ['data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFoAAABaCAMAAAAPdrEwAAABIFBMVEUAd/8AAAAAff8AVf8Ad/8Ad/8Adf8Adv8Ad/8Aqv8AAP8Adv8A//8AgP8Aaf8Ab/8Amf8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/2gI8AAAAYHRSTlP+AAYD0K4wT5IDAWsB/wopBQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB82P3hAAADdUlEQVR42sWZ3ZLbIAyFhQDza7fv/7QVDs0mMUhgO60u9mJn/A05AnEkQImhA/1B562hsN5h+R/K34EIjsRNFn7C2LTQ//AiGrNSi4cV3mIFS/CAV9D0sTPQjB1+Gk2CLha64QmuT6GLmA7YSJpTpYum9XBLrhnlVIGuyjK4qlL20Dg6akmLF1VUzuNojCrBcPh9J42htdJ2nAyr3Zo7pYEOCu0KM2GxxYZWAg1MBu0UlNFEhhPRYMM95BYbbiIDuM/DA3eRywbHPvoS+cCGt/18iVw00W30ZXLJpW6hUaG5ijao8xGdNVq4HF6FeECjmjzdPTZ+onGm1nG16mebwF+yg5vimUqo9+ACtwVWiwJ1390idC3f6gWNcWDRxifnkjXDJwfq7hDB6XfNShqRJFd0kHOYsCQkaKTqhn5gdz/QOkty7CasHoWIAwZlL7BQ5BD0o2sVX7xGJiWtdODpAxDlWP0O+zCDXl42qMxXpbKXsGGB/MovO0cIQin1u8c+sKV1O4WEtvNkEhz5H2tVAKKz5kXnjt+MPBtJ68SJtqmuf+aVXFMEVg+nkOtGPKsIIH8fRQaNrJYIbsa1fErC1RMHzI8yEaXWj8mkBzt0z51Q24AZd1oNdDqJdmxbKN2o/wud4tcE8UITLqWRO1FbzBw5svXYs0cmXTsybP3CzCw7SgedrTGs2rxNpPIU2aK69Pcf7/RXT0V14S8L7F0FeTO8qwTNX2C2M79CoY+3SoPQwZBVaLFRbVa8dkXDZ/WxSsl9D8YIYrO40twgfM7+pL4n7RZHadlmvSdTVAPMthsz+myZmV7pITupHyZYyy2S38rhC6GkVLthE6xiUGbA6tfj7YzcmD6t+1gL/Wg4vBnuwZ5t0n0dmH9tkwYyOdGnb9UXwbP0rre1pPjW7VImb+oc3WcjTX55s/Cd9l/leH0c8m5A7x21kGHHfzsgknz+VAoPw7iLbKe2/ghxuzJxYUeIl+ZEB8sM6ia2k8a1p6dQTh4yl1z++tJofB/o+zmybXau0H5TS3N1Y/QZYp8buCmZceI1qZiTsSJLw6MQJx+qxqa3KXZ9Mve8NnB3L1ToTzwKBrV50Z3gyadMWjijinFnnzLr2K0HN6QyN9IQn43149kYDs/GTiupFz7x2A22vOpK4AH0zxO9oQ1jjHel3mteiz3+AJKRG0apaRw4AAAAAElFTkSuQmCC', 90, 90] };
+function ilovaBelgi(n) { var b = ILOVA_BELGI[n]; return '<img class="pa-' + n + '" src="' + b[0] + '" width="' + b[1] + '" height="' + b[2] + '" alt="">'; }
 function tolovQadam(o) {
   var ph = /^https:\/\//.test(o.paymeH) ? o.paymeH : '', ch = /^https:\/\//.test(o.clickH) ? o.clickH : '';
   var h = '<div class="tv-q"><h3 class="tv-t"><span class="tv-n" aria-hidden="true">1</span>Pulni o\'tkazing</h3>' +
@@ -4033,8 +4048,8 @@ function tolovQadam(o) {
   // To'lov ilovasi havolasi sozlangan bo'lsa — ilova oluvchi tayyor holda ochiladi
   if (ph || ch) {
     h += '<div><span class="muted">Ilova orqali to\'lash</span><div class="payapps">' +
-      (ph ? '<button type="button" class="btn" data-tolovilova="payme" aria-label="Payme\'da to\'lash">Payme</button>' : '') +
-      (ch ? '<button type="button" class="btn" data-tolovilova="click" aria-label="Click\'da to\'lash">Click</button>' : '') + '</div>' +
+      (ph ? '<button type="button" class="pa" data-tolovilova="payme" aria-label="Payme\'da to\'lash">' + ilovaBelgi('payme') + '<span class="sk-o notr">Payme</span></button>' : '') +
+      (ch ? '<button type="button" class="pa" data-tolovilova="click" aria-label="Click\'da to\'lash">' + ilovaBelgi('click') + '<span class="notr">Click</span></button>' : '') + '</div>' +
       '<p class="muted small" style="margin:6px 0 0">Tugma ilovani ochadi va summani nusxalaydi: ilovada summani qo\'ying.</p></div>';
   }
   if (o.karta) {
@@ -5111,13 +5126,14 @@ function aSettingsView() {
     sw('olib_ketish_yoqilgan', "O'zi olib ketish") + t('olib_ketish_manzili', 'Olib ketish manzili') + sw('viloyat_yoqilgan', 'Viloyatlarga (pochta / BTS)') + t('viloyat_narxi', "Viloyat narxi, so'm", "Bo'sh: operator aytadi", 'numeric') + '</section>' +
     '<section class="box"><h3>To\'lov</h3>' + sw('naqd_yoqilgan', 'Naqd') + sw('karta_yoqilgan', "Kartaga o'tkazma") + '<div class="two">' + t('karta_raqam', 'Karta raqami', '8600 …', 'numeric') + t('karta_egasi', 'Karta egasi') + '</div>' +
     t('payme_havola', 'Payme havolasi', 'https://payme.uz/…', 'url') + t('click_havola', 'Click havolasi', 'https://my.click.uz/…', 'url') +
-    '<p class="muted small">Havola to\'ldirilsa, mijozning to\'lov ekranida «Ilova orqali to\'lash» ostida Payme yoki Click tugmasi chiqadi: ilova oluvchi tayyor holda ochiladi, karta raqami terilmaydi. Havola Payme ilovasida «Mening kartalarim»da kartani bosganda chiqadi; Click\'da — shaxsiy yoki biznes QR kodingiz havolasi.</p>' +
+    '<p class="muted small">Havola to\'ldirilsa, mijozning to\'lov ekranida «Ilova orqali to\'lash» ostida Payme yoki Click tugmasi chiqadi: ilova oluvchi tayyor holda ochiladi, karta raqami terilmaydi. Havola Payme\'da: «O\'tkazmalar» → «Pul so\'rash» → «QR kodni ulashish»; Click\'da: QR kodingizni ulashganda chiqqan xabar oxirida. Butun xabarni qo\'ysangiz ham bo\'ladi — havola o\'zi ajratib olinadi.</p>' +
     sw('click_yoqilgan', 'Click', tok(AD.settings.click)) + sw('payme_yoqilgan', 'Payme', tok(AD.settings.payme)) + '</section>' +
     '<section class="box"><h3>Ulgurji</h3><div class="two">' + t('ulgurji_min_pochka', 'Eng kam pochka', "Bo'sh: cheklovsiz", 'numeric') + t('ulgurji_min_summa', "Eng kam summa, so'm", "Bo'sh: cheklovsiz", 'numeric') + '</div></section>' +
     '<section class="box"><h3>Qo\'shimcha adminlar</h3>' + t('adminlar', 'Telegram ID lar, vergul bilan', '123456789, 987654321') + '<p class="muted small">Buyurtmalar guruhining adminlari o\'zi admin, guruh a\'zolari operator bo\'ladi.</p></section>' +
     '</form><p class="warn" id="err" hidden></p>' + kirishlarBolim();
   kirishlarYukla();
   var sf = $('#sfrm');
+  sf.addEventListener('input', function (e) { var i = e.target, k = i.dataset.sk, x; if (HAVOLA_KIM[k] && (x = havolaAjrat(k, i.value)) !== i.value.trim()) i.value = x; });
   sf.addEventListener('change', function (e) { if (e.target.type === 'checkbox') e.target.closest('.opt').classList.toggle('on', e.target.checked); });
   if (AD.sozDraft) {                              // saqlanmagan o'zgarishlar: qaytib kelganda joyida
     Object.keys(AD.sozDraft).forEach(function (k) {
@@ -5141,15 +5157,34 @@ function sozDraftOl() {
   });
   AD.sozDraft = bor ? d : null;
 }
+/** Ilovadan ulashilgan xabar butunligicha qo'yilsa, ichidan to'lov havolasini ajratadi. Toza havola yoki havolasiz matnga tegmaydi. */
+var HAVOLA_KIM = { payme_havola: /^https:\/\/([\w-]+\.)*(payme|paycom)\.uz([\/:?#]|$)/i, click_havola: /^https:\/\/([\w-]+\.)*click\.uz([\/:?#]|$)/i };
+function havolaAjrat(k, x) {
+  x = String(x || '').trim();
+  if (!HAVOLA_KIM[k] || (!/\s/.test(x) && x.indexOf('https://') <= 0)) return x;
+  var l = (x.match(/https:\/\/[^\s<>"'`\\]+/g) || []).map(function (u) { return u.replace(/[).,;!]+$/, ''); });
+  var o = l.filter(function (u) { return HAVOLA_KIM[k].test(u) && !/\/getapp\b/i.test(u); });
+  return o[0] || x;
+}
+/** Asosiy tugmada jarayon: bosilgani ko'rinadi, qayta bosib bo'lmaydi. */
+function ctaBand(on, matn) {
+  if (INTG && tg.MainButton) { if (on) tg.MainButton.showProgress(false); else tg.MainButton.hideProgress(); return; }
+  var b = $('#cta');
+  if (b && on) { b.disabled = true; b.textContent = matn; }
+}
 function saveSettings() {
   if (S.busy) return;
   var data = {};
-  Array.prototype.forEach.call(document.querySelectorAll('[data-sk]'), function (i) { data[i.dataset.sk] = i.type === 'checkbox' ? (i.checked ? 'Ha' : "Yo'q") : i.value.trim(); });
-  S.busy = true;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sk]'), function (i) {
+    if (i.type !== 'checkbox' && HAVOLA_KIM[i.dataset.sk]) i.value = havolaAjrat(i.dataset.sk, i.value);
+    data[i.dataset.sk] = i.type === 'checkbox' ? (i.checked ? 'Ha' : "Yo'q") : i.value.trim();
+  });
+  S.busy = true; ctaBand(true, 'Saqlanmoqda…');
+  var tugadi = function () { S.busy = false; ctaBand(false); };
   api('a_settings_save', { v: data }).then(function (r) {
-    S.busy = false; AD.settings = r; AD.sozDraft = null; haptic('ok'); toast('Saqlandi'); refreshInit();
+    tugadi(); AD.settings = r; AD.sozDraft = null; haptic('ok'); toast('Saqlandi'); refreshInit();
     if (S.view === 'admin' && AD.tab === 'settings') aSettingsView();
-  }).catch(function (e) { S.busy = false; xato(e.message); });
+  }).catch(function (e) { tugadi(); if (S.view === 'admin' && AD.tab === 'settings') cta('Saqlash', saveSettings); xato(e.message); });
 }
 
 /* ---------- Boshqaruv → Suhbatlar ---------- */
@@ -5570,7 +5605,7 @@ function demoTop(list) {
 }
 function demoAdminApi(a, p) {
   var A = demoAdmin(), o;
-  if (a === 'a_init') return { rol: 'admin', yangi: A.orders.filter(function (x) { return x.holat === 'Yangi'; }).length, arizalar: A.cust.filter(function (x) { return x.turi === "Do'kon (kutilmoqda)"; }).length,
+  if (a === 'a_init') return { rol: 'admin', chek: A.orders.filter(function (x) { return x.tholat === 'Chek yuborildi' && x.holat !== 'Bekor qilindi'; }).length, yangi: A.orders.filter(function (x) { return x.holat === 'Yangi'; }).length, arizalar: A.cust.filter(function (x) { return x.turi === "Do'kon (kutilmoqda)"; }).length,
     suhbat: demoSuhSanoq(), tarqat: demoXb().some(function (x) { return x.holat === 'Yuborilmoqda'; }) };
   var dx = demoSuhApi(a, p, A);
   if (dx) return dx;
