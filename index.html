@@ -5,6 +5,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Chimdim do'kon</title>
 <meta name="claude:search" content="Chimdim brendining Telegram Mini App do'koni: yong'oq, qurt, quritilgan marojniy va quruq mevalar katalogi, savat va buyurtma berish. Mijoz mahsulot tanlaydi, yetkazish va to'lov usulini belgilaydi, buyurtmalarini kuzatadi. Yashil va oltin rangli mobil do'kon ko'rinishi, chakana va ulgurji narxlar bilan.">
+<!--erta-->
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<script>
+/* 2.8.2 — sahifa hali yuklanayotganda bajariladi:
+   1) mavzu (kun / tun) darhol qo'llanadi — do'kon qolipi to'g'ri rangda chiqadi;
+   2) do'kon ma'lumoti so'raladi — javob sahifa yuklanishi bilan bir vaqtda keladi. Asosiy skript shu javobni oladi;
+      bu yerda biror narsa o'xshamasa, asosiy skript o'zi so'raydi. */
+(function () {
+  var W = window, E = W.__chErta = { t: Date.now() }, P = {}, q = null, mz = '', qora = false;
+  var dek = function (x) { try { return decodeURIComponent(String(x).replace(/\+/g, '%20')); } catch (e) { return x; } };
+  try {
+    var h = location.hash.replace(/^#/, ''), i = h.indexOf('?');
+    if (i >= 0) h = h.slice(i + 1);
+    h.split('&').forEach(function (b) { var kv = b.split('='); if (kv[0]) P[dek(kv[0])] = kv[1] == null ? null : dek(kv[1]); });
+    try {                                            // sahifa qayta yuklanganda Telegram ma'lumotni shu yerda saqlaydi
+      var st = JSON.parse(sessionStorage.getItem('__telegram__initParams') || 'null') || {};
+      for (var k in st) if (P[k] === undefined) P[k] = st[k];
+    } catch (e) {}
+    q = new URLSearchParams(location.search);
+  } catch (e) {}
+  try {
+    try { mz = localStorage.getItem('chimdim_mavzu') || ''; } catch (e) {}
+    if (mz === 'tun') qora = true;
+    else if (mz !== 'kun') {
+      var tp = null;
+      try { tp = P.tgWebAppThemeParams ? JSON.parse(P.tgWebAppThemeParams) : null; } catch (e) {}
+      var bg = tp && /^#[0-9a-f]{6}$/i.test(tp.bg_color || '') ? tp.bg_color : '';
+      if (bg) {
+        var r = parseInt(bg.slice(1, 3), 16), g = parseInt(bg.slice(3, 5), 16), b = parseInt(bg.slice(5, 7), 16);
+        qora = Math.sqrt(0.299 * r * r + 0.587 * g * g + 0.114 * b * b) < 120;
+      } else if (!P.tgWebAppData) {
+        qora = q && q.get('theme') ? q.get('theme') === 'dark' : !!(W.matchMedia && W.matchMedia('(prefers-color-scheme: dark)').matches);
+      }
+    }
+    if (qora) document.documentElement.className += ' dark';
+  } catch (e) {}
+  try {
+    var d = P.tgWebAppData || '', api = 'https://script.google.com/macros/s/AKfycbyKC9eDOQYn_t74IjEdhFX57-Rt8lveT6C-b0IuiiC1CLVk421115czjrt79dMHhHI/exec';
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) api = (q && q.get('api')) || '';      // faqat sinovda
+    if (!d || !api || typeof W.fetch !== 'function') return;
+    E.d = d; E.api = api;
+    E.p = W.fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: 'init', p: { tez: 2 }, tg: d }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { E.ms = Date.now() - E.t; return j; });
+    E.p.catch(function () {});
+  } catch (e) {}
+})();
+</script>
+<!--/erta-->
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5.3.1/latin-700.css" rel="stylesheet">
@@ -872,6 +922,27 @@ button.bn-s:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 .kr-t b i{font-style:normal;font-size:11.5px;color:var(--ok);font-weight:600;margin-left:4px}
 .kr-t span{font-size:12.5px;color:var(--muted)}
 .kr-b{flex:none;border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:38px;padding:0 12px;font-size:13px;font-weight:600;color:var(--danger)}
+/* 2.8.2: ma'lumot kelguncha do'kon qolipi (banner, sarlavha, qidiruv, to'rtta karta) */
+.sk{display:flex;flex-direction:column;gap:12px}
+.sk i{display:block;border-radius:10px;background:linear-gradient(110deg,var(--chip) 30%,var(--card) 50%,var(--chip) 70%);background-size:220% 100%;animation:bnph 1.3s linear infinite}
+.sk .sk-bn{aspect-ratio:2/1;border-radius:18px}
+.sk .sk-h{height:22px;width:46%;margin-top:4px}
+.sk .sk-s{height:46px;border-radius:14px}
+.sk-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sk-c{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;gap:9px;padding-bottom:12px}
+.sk-c i{height:13px;margin:0 12px}
+.sk-c i:first-child{height:auto;aspect-ratio:1/1;margin:0;border-radius:0}
+.sk-c i:nth-child(3){width:52%}
+.sk-c i:last-child{height:40px;border-radius:12px;margin-top:3px}
+.sk-o{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.sk i{animation:none}}
+/* 2.8.2: kartaga o'tkazma — summa va karta alohida qatorda, to'lov ilovalari tugmalari */
+.payrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.payrow>div{min-width:0}
+.payrow .cardno{font-size:clamp(14px,3.9vw,18px);letter-spacing:0;overflow-wrap:anywhere}
+.paysum{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.btn.sm{flex:none;min-height:44px;font-size:13.5px;padding:0 12px}
+.payapps{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -888,7 +959,7 @@ button.bn-s:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
   </div>
 </div>
 <div class="demo" id="demo" hidden>Namuna rejim: narxlar va ma'lumotlar haqiqiy emas. Do'kon Telegram'dagi bot orqali ochilganda ishlaydi.</div>
-<main id="view"><div class="loader"><div class="spin" aria-hidden="true"></div>Yuklanmoqda…</div></main>
+<main id="view"><div class="sk" id="sk" aria-busy="true"><span class="sk-o" role="status">Yuklanmoqda…</span><i class="sk-bn"></i><i class="sk-h"></i><i class="sk-s"></i><div class="sk-g"><div class="sk-c"><i></i><i></i><i></i><i></i></div><div class="sk-c"><i></i><i></i><i></i><i></i></div><div class="sk-c"><i></i><i></i><i></i><i></i></div><div class="sk-c"><i></i><i></i><i></i><i></i></div></div></div></main>
 <button class="cta" id="cta" type="button" hidden></button>
 <nav class="tabs" aria-label="Bo'limlar">
   <button type="button" data-tab="katalog" aria-current="page">
@@ -908,12 +979,11 @@ button.bn-s:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 var tg = window.Telegram && window.Telegram.WebApp;
 var INTG = !!(tg && tg.initData);
 var q = new URLSearchParams(location.search);
-// Bot serverining manzili: havoladan (?api=), avvalgi ochilishdan yoki standart — do'kon t.me/bot?startapp havolasidan
-// parametrsiz ochilganda ham ishlasin
+// Bot serverining manzili shu sahifaning o'zida yozilgan. Havoladagi ?api= faqat sinovda (localhost) ishlaydi: begona havola yoki
+// avval saqlangan manzil do'konni boshqa serverga yo'naltira olmaydi — mijozning Telegram imzosi faqat o'z serverimizga boradi (2.8.2)
 var API_STD = 'https://script.google.com/macros/s/AKfycbyKC9eDOQYn_t74IjEdhFX57-Rt8lveT6C-b0IuiiC1CLVk421115czjrt79dMHhHI/exec';
-var API = q.get('api') || '';
-try { if (API) localStorage.setItem('chimdim_api', API); else API = localStorage.getItem('chimdim_api') || ''; } catch (e) {}
-if (!API && INTG) API = API_STD;
+var API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? (q.get('api') || '') : (INTG ? API_STD : '');
+try { localStorage.removeItem('chimdim_api'); } catch (e) {}
 var DEMO = !INTG || !API;
 // Ulashilgan havola: t.me/bot?startapp=p7_kod (asosiy Mini App) yoki botdagi tugma (&p=7, &baho=1008)
 var SP = String((INTG && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || q.get('tgWebAppStartParam') || '');
@@ -1078,7 +1148,10 @@ var RU = {
   "Mahsulotni olganingizda to'laysiz. Operatorimiz tez orada bog'lanadi.": 'Оплатите при получении товара. Наш оператор скоро свяжется с вами.',
   "Ro'yxatdan o'tdingiz.": 'Вы зарегистрированы.', "Keyingi buyurtmada ism, telefon va manzilingiz o'zi to'ldiriladi.": 'В следующем заказе имя, телефон и адрес заполнятся автоматически.',
   'Botga qaytish': 'Вернуться в бот', "Do'konga qaytish": 'Вернуться в магазин', 'Yana xarid qilish': 'Купить ещё', "Kartaga o'tkazing": 'Переведите на карту',
-  'Karta raqamini nusxalash': 'Копировать номер карты', "To'lagach": 'После оплаты', 'chek rasmini botga yuboring': 'отправьте фото чека боту',
+  'Karta raqamini nusxalash': 'Копировать номер карты', 'Summani nusxalash': 'Копировать сумму', 'Nusxalash': 'Копировать', 'Summa': 'Сумма',
+  'Karta raqami': 'Номер карты', "Payme'da to'lash": 'Оплатить в Payme', "Click'da to'lash": 'Оплатить в Click', 'Summa nusxalandi': 'Сумма скопирована', "Ilova orqali to'lash": 'Оплата через приложение',
+  "Tugma ilovani ochadi va summani nusxalaydi: ilovada summani qo'ying.": 'Кнопка откроет приложение и скопирует сумму: вставьте её в приложении.',
+  "To'lagach": 'После оплаты', 'chek rasmini botga yuboring': 'отправьте фото чека боту',
   'Tekshirilgach xabar beramiz.': 'Сообщим после проверки.', "To'lash": 'Оплатить', "To'lov qabul qilindi": 'Оплата получена', "To'lov amalga oshmadi": 'Оплата не прошла',
   "To'lov oynasi ochilmasa, tugmani bosing.": 'Если окно оплаты не открылось, нажмите кнопку.', "Namuna rejim: to'lov oynasi Telegram ichida ochiladi": 'Демо-режим: окно оплаты открывается в Telegram',
   "Bot sizga xabar yubora olmaydi: buyurtma holatini «Buyurtmalarim» bo'limida kuzating.": 'Бот не может отправлять вам сообщения: следите за статусом заказа в разделе «Мои заказы».',
@@ -1854,12 +1927,13 @@ function evReja(ms) {
 }
 
 /* ---------- kuzatuv 2.0: sessiya, ekranlar, bosishlar, ko'zga ko'ringan mahsulotlar ---------- */
-var APP_V = '2.8.1';
-var KUZ = { ses: '', t0: 0, ekr: '', ekrT: 0, ekrN: 0, kor: {}, korQ: [], korT: null, xato: 0, yashT: 0, io: null };
+var APP_V = '2.8.2';
+var KUZ = { ses: '', t0: 0, ekr: '', ekrT: 0, ekrN: 0, kor: {}, korQ: [], korT: null, xato: 0, yashT: 0, io: null, b: 0 };
 function sesYangi() {
   var a = 'abcdefghijklmnopqrstuvwxyz0123456789', x = '';
   for (var i = 0; i < 10; i++) x += a.charAt(Math.floor(Math.random() * a.length));
   KUZ.ses = x; KUZ.t0 = Date.now(); KUZ.ekr = ''; KUZ.ekrT = Date.now(); KUZ.ekrN = 0; KUZ.kor = {}; KUZ.korQ = []; KUZ.xato = 0;
+  KUZ.b = 0;                                       // shu sessiyadagi to'plamlar sanog'i: server takror kelgan to'plamni tashlaydi
 }
 sesYangi();
 /** Kuzatiladigan ekran nomi. Boshqaruv sahifalari kuzatilmaydi (xodim ishi — marketing ma'lumoti emas). */
@@ -1918,10 +1992,15 @@ function xatoKuz(qayer, matn) {
 }
 /** Do'kon yopildi yoki yig'ildi: tashrif davomiyligi (soniya) va ko'rilgan ekranlar soni. */
 function chiqishKuz() {
-  if (KUZ.yashT && Date.now() - KUZ.yashT < 1500) return;      // visibilitychange va pagehide ketma-ket keladi
+  if (KUZ.yashT) return;                           // bir yashirinishga bitta «chiqish»: visibilitychange, pagehide va Telegram xabari ketma-ket keladi
   KUZ.yashT = Date.now();
   korYubor();
   if (kuzEkran()) bos('chiqish', '', Math.round((Date.now() - KUZ.t0) / 1000), String(KUZ.ekrN));
+}
+/** Do'kon yana ko'rindi. 30 daqiqadan ko'p yig'ilib turgan bo'lsa — yangi tashrif. */
+function qaytdi() {
+  var yash = KUZ.yashT; KUZ.yashT = 0;
+  if (!DEMO && S.d && yash && Date.now() - yash > 30 * 60000) sesQayta();
 }
 /** Do'kon 30 daqiqadan ko'p yig'ilib turib qayta ochildi: yangi tashrif — ma'lumot yangilanadi va tashrif hisoblanadi. */
 function sesQayta() {
@@ -1931,6 +2010,7 @@ function sesQayta() {
 // Har bir bosish: tugmaning data-belgisi (yoki id / klassi) bo'yicha nomlanadi. Yozilgan matn (ism, telefon, manzil) hech qachon olinmaydi.
 document.addEventListener('click', function (e) {
   try {
+    if (KUZ.yashT) qaytdi();
     if (!kuzEkran() || !e.target || !e.target.closest) return;
     var b = e.target.closest('button, a, [data-go], [role="button"], summary, select, input[type="checkbox"], input[type="radio"]');
     if (!b) return;
@@ -1947,7 +2027,7 @@ function evYubor(chiqish, bosh) {
   clearTimeout(EVT); EVT = null;
   if (!INTG) { EVQ.length = 0; return; }           // Telegram'dan tashqarida (kompyuter paneli) hodisa yuborilmaydi
   if (DEMO || (!EVQ.length && !bosh)) return;
-  var p = { l: EVQ.splice(0, 60), s: KUZ.ses };
+  var p = { l: EVQ.splice(0, 60), s: KUZ.ses, b: ++KUZ.b };
   if (bosh) { p.v = bosh.v; p.uv = bosh.uv; p.q = bosh.q; }     // sessiya boshi: server tashrifni hisoblaydi va ma'lumot eskirganini tekshiradi
   var body = JSON.stringify({ a: 'ev', p: p, tg: tg.initData });
   if (!bosh && chiqish && navigator.sendBeacon) { try { if (navigator.sendBeacon(API, new Blob([body], { type: 'text/plain;charset=utf-8' }))) return; } catch (e) {} }
@@ -1960,15 +2040,14 @@ function evYubor(chiqish, bosh) {
 }
 document.addEventListener('visibilitychange', function () {
   if (document.visibilityState === 'hidden') { chiqishKuz(); evYubor(true); return; }
-  var yash = KUZ.yashT; KUZ.yashT = 0;
-  if (!DEMO && S.d && yash && Date.now() - yash > 30 * 60000) sesQayta();
+  qaytdi();
 });
 window.addEventListener('pagehide', function () { chiqishKuz(); evYubor(true); });
 // Telegram do'konni yig'ganda yoki yopganda sahifa hodisalari kelmasligi mumkin — Telegram'ning o'z xabarlari ham tinglanadi
 try {
   if (INTG && tg.onEvent) {
     tg.onEvent('deactivated', function () { chiqishKuz(); evYubor(true); });
-    tg.onEvent('activated', function () { var yash = KUZ.yashT; KUZ.yashT = 0; if (!DEMO && S.d && yash && Date.now() - yash > 30 * 60000) sesQayta(); });
+    tg.onEvent('activated', qaytdi);
   }
 } catch (e) {}
 
@@ -2171,15 +2250,32 @@ function nusxala(matn, xabar) {
   } catch (e) {}
   if (eskiNusxa(matn)) ok(); else toast(matn);
 }
+/** Summani bir zumda nusxalaydi (to'lov ilovasi ochilishidan oldin): avval sinxron usul, bo'lmasa brauzerniki. */
+function summaNusxa(n) {
+  var x = String(Math.round(Number(n) || 0));
+  if (eskiNusxa(x)) return true;
+  try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(x).catch(function () {}); return true; } } catch (e) {}
+  return false;
+}
 function eskiNusxa(matn) {
   try { var t = document.createElement('textarea'); t.value = matn; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); var r = document.execCommand('copy'); document.body.removeChild(t); return r; } catch (e) { return false; }
 }
 
 /* ---------- API ---------- */
+function apiSorov(a, p) {
+  return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: a, p: p || {}, tg: tg.initData }) })
+    .then(function (r) { return r.json(); });
+}
 function api(a, p) {
   if (DEMO) return demoApi(a, p);
-  return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: a, p: p || {}, tg: tg.initData }) })
-    .then(function (r) { return r.json(); }, function (e) { if (a !== 'ev') xatoKuz('tarmoq:' + a, (e && e.message) || 'aloqa'); throw e; })
+  var er = window.__chErta, f = null;
+  // Birinchi 'init' sahifa boshida yuborilgan (2.8.2): javobi shu yerda olinadi. Manzil yoki imzo boshqacha bo'lsa yoki u o'xshamagan bo'lsa — odatdagidek so'raladi
+  if (a === 'init' && er && er.p && !er.olindi && er.api === API && er.d === tg.initData) {
+    er.olindi = 1; TEZ.erta = 1;
+    f = er.p.then(null, function () { TEZ.erta = 0; return apiSorov(a, p); });
+  }
+  return (f || apiSorov(a, p))
+    .then(null, function (e) { if (a !== 'ev') xatoKuz('tarmoq:' + a, (e && e.message) || 'aloqa'); throw e; })
     .then(function (j) {
       if (!j.ok) { xatoKuz('api:' + a, j.e || 'Xatolik'); throw new Error(j.e || 'Xatolik'); }
       if (a === 'init') { TEZ.sm = Number(j.ms) || 0; TEZ.yol = j.kesh ? (j.r && j.r.taxmin ? 'taxmin' : 'tez') : 'sekin'; }   // javob turi «Tashriflar»ga yoziladi
@@ -2364,6 +2460,7 @@ function pollBosh(fn, ms) {
 
 /* ---------- ekranlar ---------- */
 function render() {
+  if (!S.d) { tabsSync(); return; }                // ma'lumot hali kelmagan: qolip turadi, bosilgan bo'lim ma'lumot kelgach ochiladi
   pollTox();
   document.body.classList.toggle('chat-v', S.view === 'suhbat' || S.view === 'asuhbat');
   if (S.view !== 'suhbat' && S.view !== 'asuhbat') document.body.classList.remove('yoz');
@@ -3160,8 +3257,19 @@ function done() {
     '<h2>Buyurtma №' + r.no + ' qabul qilindi</h2><p class="muted">Jami: <b>' + pul(r.jami) + ' ' + v() + '</b>' + (r.ynarx === null ? ' + yetkazish' : '') + '</p>' +
     (r.chegirma ? '<p class="muted" style="color:var(--ok)">🎁 ' + esc(r.promo) + ' promo kodi bilan ' + pul(r.chegirma) + ' ' + v() + ' tejadingiz</p>' : '');
   if (r.tolov === 'karta') {
-    h += '<div class="pay"><b>Kartaga o\'tkazing</b><div class="cardno" id="cardno">' + esc(r.karta) + '</div>' + (r.egasi ? '<div class="muted">' + esc(r.egasi) + '</div>' : '') +
-      '<button type="button" class="btn sec" id="copy">Karta raqamini nusxalash</button><p class="muted" style="margin:0">To\'lagach, <b>chek rasmini botga yuboring</b>. Tekshirilgach xabar beramiz.</p></div>';
+    // Summa va karta alohida qatorda (har biri bir bosishda nusxalanadi). To'lov ilovasi havolasi sozlangan bo'lsa — ilova oluvchi tayyor holda ochiladi
+    var tk = ((S.d && S.d.tolov) || []).filter(function (x) { return x.kod === 'karta'; })[0] || {};
+    var ph = r.paymeH || tk.paymeH || '', ch = r.clickH || tk.clickH || '';
+    h += '<div class="pay"><b>Kartaga o\'tkazing</b>' +
+      '<div class="payrow"><div><span class="muted">Summa</span><div class="paysum">' + pul(r.jami) + ' ' + v() + '</div></div>' +
+      '<button type="button" class="btn sec sm" id="copysum" aria-label="Summani nusxalash">Nusxalash</button></div>' +
+      (ph || ch ? '<div><span class="muted">Ilova orqali to\'lash</span><div class="payapps">' +
+        (ph ? '<button type="button" class="btn" data-tolovilova="payme" aria-label="Payme\'da to\'lash">Payme</button>' : '') +
+        (ch ? '<button type="button" class="btn" data-tolovilova="click" aria-label="Click\'da to\'lash">Click</button>' : '') + '</div>' +
+        '<p class="muted small" style="margin:6px 0 0">Tugma ilovani ochadi va summani nusxalaydi: ilovada summani qo\'ying.</p></div>' : '') +
+      '<div class="payrow"><div><span class="muted">Karta raqami</span><div class="cardno" id="cardno">' + esc(r.karta) + '</div>' + (r.egasi ? '<div class="muted">' + esc(r.egasi) + '</div>' : '') + '</div>' +
+      '<button type="button" class="btn sec sm" id="copy" aria-label="Karta raqamini nusxalash">Nusxalash</button></div>' +
+      '<p class="muted" style="margin:0">To\'lagach, <b>chek rasmini botga yuboring</b>. Tekshirilgach xabar beramiz.</p></div>';
   } else if (r.tolov === 'click' || r.tolov === 'payme') {
     h += '<div class="pay">' + (r.paid ? '<b style="color:var(--ok)">To\'lov qabul qilindi</b><p class="muted" style="margin:0">Buyurtmangiz tez orada tasdiqlanadi.</p>'
       : '<b>' + (r.tolov === 'click' ? 'Click' : 'Payme') + ' orqali to\'lash</b><p class="muted" style="margin:0">To\'lov oynasi ochilmasa, tugmani bosing.</p><button type="button" class="btn" id="paybtn">' + pul(r.jami) + ' ' + v() + ' to\'lash</button>') + '</div>';
@@ -3173,9 +3281,18 @@ function done() {
     '<button type="button" class="share-cta" data-share="">' + SHARE_IC + '<span><b>Do\'stlarga Chimdim\'ni ulashing</b><span>Havolani ochgan do\'stingizga do\'kon ochiladi</span></span></button></div>';
   m.innerHTML = h;
   var c = $('#copy');
-  if (c) c.addEventListener('click', function () {
-    var t = String(r.karta).replace(/\s/g, '');
-    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast('Nusxalandi'); }, function () { toast(t); });
+  if (c) c.addEventListener('click', function () { nusxala(String(r.karta).replace(/\s/g, '')); });
+  var cs = $('#copysum');
+  if (cs) cs.addEventListener('click', function () { nusxala(String(Math.round(Number(r.jami) || 0)), 'Summa nusxalandi'); });
+  // To'lov ilovasi: summa avval nusxalanadi (bir zumda), keyin ilova ochiladi
+  Array.prototype.forEach.call(m.querySelectorAll('[data-tolovilova]'), function (b) {
+    b.addEventListener('click', function () {
+      var u = b.dataset.tolovilova === 'payme' ? ph : ch;
+      if (!/^https:\/\//.test(u)) return;
+      if (summaNusxa(r.jami)) toast('Summa nusxalandi');
+      haptic('light');
+      openLink(u);
+    });
   });
   var pb = $('#paybtn');
   if (pb) pb.addEventListener('click', function () { r.link ? tolash(r.link, r.no) : payFor(r.no); });
@@ -4015,6 +4132,8 @@ function aSettingsView() {
     '<section class="box"><h3>Yetkazish</h3>' + sw('kuryer_yoqilgan', 'Kuryer (Toshkent)') + '<div class="two">' + t('kuryer_narxi', "Kuryer narxi, so'm", "Bo'sh: operator aytadi", 'numeric') + t('bepul_yetkazish', "Shundan oshsa bepul", "Bo'sh: yo'q", 'numeric') + '</div>' +
     sw('olib_ketish_yoqilgan', "O'zi olib ketish") + t('olib_ketish_manzili', 'Olib ketish manzili') + sw('viloyat_yoqilgan', 'Viloyatlarga (pochta / BTS)') + t('viloyat_narxi', "Viloyat narxi, so'm", "Bo'sh: operator aytadi", 'numeric') + '</section>' +
     '<section class="box"><h3>To\'lov</h3>' + sw('naqd_yoqilgan', 'Naqd') + sw('karta_yoqilgan', "Kartaga o'tkazma") + '<div class="two">' + t('karta_raqam', 'Karta raqami', '8600 …', 'numeric') + t('karta_egasi', 'Karta egasi') + '</div>' +
+    t('payme_havola', 'Payme havolasi', 'https://payme.uz/…', 'url') + t('click_havola', 'Click havolasi', 'https://my.click.uz/…', 'url') +
+    '<p class="muted small">Havola to\'ldirilsa, mijozning to\'lov ekranida «Ilova orqali to\'lash» ostida Payme yoki Click tugmasi chiqadi: ilova oluvchi tayyor holda ochiladi, karta raqami terilmaydi. Havola Payme ilovasida «Mening kartalarim»da kartani bosganda chiqadi; Click\'da — shaxsiy yoki biznes QR kodingiz havolasi.</p>' +
     sw('click_yoqilgan', 'Click', tok(AD.settings.click)) + sw('payme_yoqilgan', 'Payme', tok(AD.settings.payme)) + '</section>' +
     '<section class="box"><h3>Ulgurji</h3><div class="two">' + t('ulgurji_min_pochka', 'Eng kam pochka', "Bo'sh: cheklovsiz", 'numeric') + t('ulgurji_min_summa', "Eng kam summa, so'm", "Bo'sh: cheklovsiz", 'numeric') + '</div></section>' +
     '<section class="box"><h3>Qo\'shimcha adminlar</h3>' + t('adminlar', 'Telegram ID lar, vergul bilan', '123456789, 987654321') + '<p class="muted small">Buyurtmalar guruhining adminlari o\'zi admin, guruh a\'zolari operator bo\'ladi.</p></section>' +
@@ -4454,7 +4573,7 @@ function demoAdmin() {
     ],
     settings: { qiymat: { telefon: '+998 90 123 45 67', ish_vaqti: 'Har kuni 09:00–21:00', kanal: 'https://t.me/chimdim_uz', instagram: 'https://instagram.com/chimdim.uz', kuryer_yoqilgan: 'Ha', kuryer_narxi: '20000',
       bepul_yetkazish: '200000', olib_ketish_yoqilgan: 'Ha', olib_ketish_manzili: 'Toshkent (namuna manzil)', viloyat_yoqilgan: 'Ha', viloyat_narxi: '', naqd_yoqilgan: 'Ha', karta_yoqilgan: 'Ha',
-      karta_raqam: '8600 0000 0000 0000', karta_egasi: 'Namuna', click_yoqilgan: 'Ha', payme_yoqilgan: 'Ha', ulgurji_min_pochka: '5', ulgurji_min_summa: '', adminlar: '' }, click: true, payme: true }
+      karta_raqam: '8600 0000 0000 0000', karta_egasi: 'Namuna', payme_havola: '', click_havola: '', click_yoqilgan: 'Ha', payme_yoqilgan: 'Ha', ulgurji_min_pochka: '5', ulgurji_min_summa: '', adminlar: '' }, click: true, payme: true }
   };
   demoA.orders.forEach(function (o) { var c = demoA.cust.filter(function (x) { return x.ism === o.ism; })[0]; if (c) o.tgid = c.id; });
   return demoA;
@@ -4666,7 +4785,9 @@ function start() {
   var kesh = DEMO ? null : initKeshOl(), t0 = Date.now();
   if (kesh) { try { initQoll(kesh); TEZ.kesh = Date.now() - T_BOSH; } catch (e) { kesh = null; initKeshOchir(); } }
   api('init', { tez: 2 }).then(function (d) {
-    TEZ.init = Date.now() - t0;
+    var er = window.__chErta, erta = TEZ.erta && er && er.ms !== undefined;
+    TEZ.init = erta ? er.ms : Date.now() - t0;        // so'rovning borib kelishi
+    TEZ.sb = Math.max(0, (erta ? er.t : t0) - T_BOSH);    // so'rov sahifa ochilgandan qancha keyin ketgan
     var x = initTanla(d, kesh ? S.d : null);          // taxminiy javob: telefondagi shaxsiy qism saqlanadi
     if (!kesh) { if (!DEMO) initKeshYoz(x); initQoll(x); TEZ.chizildi = Date.now() - T_BOSH; }
     else if (x !== S.d) { if (!DEMO) initKeshYoz(x); initYangi(x); }
@@ -4716,7 +4837,7 @@ function ochishYubor(d, qayta) {
   var nusxadan = !qayta && TEZ.kesh !== undefined;
   evYubor(false, { v: d.v || '', uv: d.uv || '', q: { pl: (INTG && tg.platform) || 'brauzer', t: TIL, m: MAVZU === 'avto' ? (tizimQora() ? 'tun' : 'kun') : MAVZU,
     e: window.innerWidth + 'x' + window.innerHeight, ver: APP_V, k: nusxadan ? 1 : 0, o: qayta ? '' : (nusxadan ? TEZ.kesh : TEZ.chizildi), i: qayta ? '' : TEZ.init,
-    y: TEZ.yol || '', sm: TEZ.sm === undefined ? '' : TEZ.sm } });
+    y: TEZ.yol || '', sm: TEZ.sm === undefined ? '' : TEZ.sm, sb: qayta || TEZ.sb === undefined ? '' : TEZ.sb } });
 }
 function initQayta() {
   if (S.qayta) return;
@@ -7103,7 +7224,7 @@ var DEMO_D = {
   rejimlar: ['chakana', 'ulgurji'],
   yetkazish: [{ kod: 'kuryer', nom: 'Kuryer (Toshkent)', narx: 20000, bepul: 200000 }, { kod: 'olib', nom: "O'zi olib ketadi", narx: 0, manzil: 'Toshkent (namuna manzil)' },
     { kod: 'viloyat', nom: 'Viloyatga (pochta / BTS)', narx: null, viloyatlar: ['Toshkent viloyati', 'Andijon', 'Buxoro', "Farg'ona", 'Jizzax', 'Xorazm', 'Namangan', 'Navoiy', 'Qashqadaryo', "Qoraqalpog'iston", 'Samarqand', 'Sirdaryo', 'Surxondaryo'] }],
-  tolov: [{ kod: 'naqd', nom: 'Naqd (yetkazganda)' }, { kod: 'karta', nom: "Kartaga o'tkazma", karta: '8600 0000 0000 0000', egasi: 'Namuna' }, { kod: 'click', nom: 'Click' }, { kod: 'payme', nom: 'Payme' }],
+  tolov: [{ kod: 'naqd', nom: 'Naqd (yetkazganda)' }, { kod: 'karta', nom: "Kartaga o'tkazma", karta: '8600 0000 0000 0000', egasi: 'Namuna', paymeH: 'https://payme.uz/', clickH: 'https://click.uz/' }, { kod: 'click', nom: 'Click' }, { kod: 'payme', nom: 'Payme' }],
   ulgurji: { min_pochka: 5, min_summa: null }, aloqa: {}, valyuta: "so'm", rol: 'admin', suhbat: { yangi: 0 },
   promolar: [{ kod: 'BAHOR10', matn: 'Bahor aksiyasi — 10% chegirma', kimga: 'hamma', tug: '31.03' }]
 };
