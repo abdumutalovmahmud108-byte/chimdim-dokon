@@ -1854,7 +1854,7 @@ function evReja(ms) {
 }
 
 /* ---------- kuzatuv 2.0: sessiya, ekranlar, bosishlar, ko'zga ko'ringan mahsulotlar ---------- */
-var APP_V = '2.8';
+var APP_V = '2.8.1';
 var KUZ = { ses: '', t0: 0, ekr: '', ekrT: 0, ekrN: 0, kor: {}, korQ: [], korT: null, xato: 0, yashT: 0, io: null };
 function sesYangi() {
   var a = 'abcdefghijklmnopqrstuvwxyz0123456789', x = '';
@@ -1926,7 +1926,7 @@ function chiqishKuz() {
 /** Do'kon 30 daqiqadan ko'p yig'ilib turib qayta ochildi: yangi tashrif — ma'lumot yangilanadi va tashrif hisoblanadi. */
 function sesQayta() {
   sesYangi(); S.qayta = 0;
-  api('init', { tez: 1 }).then(function (d) { initKeshYoz(d); initYangi(d); ochishYubor(d, true); kuzRender(); }).catch(function () {});
+  api('init', { tez: 2 }).then(function (d) { var x = initTanla(d, S.d); if (x !== S.d) { initKeshYoz(x); initYangi(x); } ochishYubor(x, true); kuzRender(); }).catch(function () {});
 }
 // Har bir bosish: tugmaning data-belgisi (yoki id / klassi) bo'yicha nomlanadi. Yozilgan matn (ism, telefon, manzil) hech qachon olinmaydi.
 document.addEventListener('click', function (e) {
@@ -2180,7 +2180,11 @@ function api(a, p) {
   if (DEMO) return demoApi(a, p);
   return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: a, p: p || {}, tg: tg.initData }) })
     .then(function (r) { return r.json(); }, function (e) { if (a !== 'ev') xatoKuz('tarmoq:' + a, (e && e.message) || 'aloqa'); throw e; })
-    .then(function (j) { if (!j.ok) { xatoKuz('api:' + a, j.e || 'Xatolik'); throw new Error(j.e || 'Xatolik'); } return j.r; });
+    .then(function (j) {
+      if (!j.ok) { xatoKuz('api:' + a, j.e || 'Xatolik'); throw new Error(j.e || 'Xatolik'); }
+      if (a === 'init') { TEZ.sm = Number(j.ms) || 0; TEZ.yol = j.kesh ? (j.r && j.r.taxmin ? 'taxmin' : 'tez') : 'sekin'; }   // javob turi «Tashriflar»ga yoziladi
+      return j.r;
+    });
 }
 
 /* ---------- narx va savat ---------- */
@@ -4661,11 +4665,12 @@ function start() {
   // Oxirgi tashrifdagi ma'lumot telefonda saqlangan bo'lsa, do'kon darhol chiziladi; server javobi kelgach yangilanadi
   var kesh = DEMO ? null : initKeshOl(), t0 = Date.now();
   if (kesh) { try { initQoll(kesh); TEZ.kesh = Date.now() - T_BOSH; } catch (e) { kesh = null; initKeshOchir(); } }
-  api('init', { tez: 1 }).then(function (d) {
+  api('init', { tez: 2 }).then(function (d) {
     TEZ.init = Date.now() - t0;
-    if (!DEMO) initKeshYoz(d);
-    if (kesh) initYangi(d); else { initQoll(d); TEZ.chizildi = Date.now() - T_BOSH; }
-    ochishYubor(d);
+    var x = initTanla(d, kesh ? S.d : null);          // taxminiy javob: telefondagi shaxsiy qism saqlanadi
+    if (!kesh) { if (!DEMO) initKeshYoz(x); initQoll(x); TEZ.chizildi = Date.now() - T_BOSH; }
+    else if (x !== S.d) { if (!DEMO) initKeshYoz(x); initYangi(x); }
+    ochishYubor(x);
     setTimeout(knKeshTozala, 5000);
   }).catch(function (e) {
     if (kesh) return;                              // aloqa yo'q: oxirgi ko'rinish qoladi, buyurtma paytida xato ko'rsatiladi
@@ -4710,12 +4715,27 @@ function ochishYubor(d, qayta) {
   ev('ochish', '', (INTG && tg.platform) || '', S.manba || '');
   var nusxadan = !qayta && TEZ.kesh !== undefined;
   evYubor(false, { v: d.v || '', uv: d.uv || '', q: { pl: (INTG && tg.platform) || 'brauzer', t: TIL, m: MAVZU === 'avto' ? (tizimQora() ? 'tun' : 'kun') : MAVZU,
-    e: window.innerWidth + 'x' + window.innerHeight, ver: APP_V, k: nusxadan ? 1 : 0, o: qayta ? '' : (nusxadan ? TEZ.kesh : TEZ.chizildi), i: qayta ? '' : TEZ.init } });
+    e: window.innerWidth + 'x' + window.innerHeight, ver: APP_V, k: nusxadan ? 1 : 0, o: qayta ? '' : (nusxadan ? TEZ.kesh : TEZ.chizildi), i: qayta ? '' : TEZ.init,
+    y: TEZ.yol || '', sm: TEZ.sm === undefined ? '' : TEZ.sm } });
 }
 function initQayta() {
   if (S.qayta) return;
   S.qayta = 1;
-  api('init', { tez: 1 }).then(function (d) { initKeshYoz(d); initYangi(d); }).catch(function () {});
+  api('init', { tez: 2 }).then(function (d) { if (d.taxmin) return; initKeshYoz(d); initYangi(d); }).catch(function () {});
+}
+/** Server javobini tanlaydi. taxmin: 1 — server mijozni hali jadvaldan o'qimagan, shaxsiy qism (ism, telefon, rol, til) taxminiy.
+ *  Telefonda nusxa bo'lsa shaxsiy qism o'shandan olinadi; do'kon (ulgurji) mijozida javob umuman qo'llanmaydi — to'g'risi kelguncha nusxa qoladi.
+ *  Haqiqiy shaxsiy qism sessiya boshidagi 'ev' dan keyin keladi (initQayta). */
+function initTanla(d, joriy) {
+  if (!d || !d.taxmin || !joriy || !joriy.user) return d;
+  if ((joriy.rejimlar || []).indexOf('ulgurji') >= 0) return joriy;
+  var m = {}, k, jt = joriy.til || {}, dt = d.til || {};
+  for (k in d) if (Object.prototype.hasOwnProperty.call(d, k)) m[k] = d[k];
+  m.user = joriy.user; m.kutish = joriy.kutish; m.suhbat = joriy.suhbat; m.rol = joriy.rol;
+  m.til = { til: jt.til || dt.til, tanlangan: !!jt.tanlangan, yoqilgan: dt.yoqilgan, tarjima: dt.tarjima };
+  m.uv = joriy.uv || '';
+  delete m.taxmin;
+  return m;
 }
 
 /* ---------- do'kon ma'lumotining telefondagi nusxasi ---------- */
