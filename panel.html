@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7HoNYYrrIRjrhIem8iftuNThq5WcqBKDEtClKJ46mWg=' 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' https: data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6M8t6rsf05zvatTZtVsD4E7hHT/jY3NUnuJKswYOaMk=' 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' https: data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chimdim — Boshqaruv</title>
 <meta name="robots" content="noindex,nofollow">
@@ -897,6 +897,70 @@ button.bn-s:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 .paysum{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
 .btn.sm{flex:none;min-height:44px;font-size:13.5px;padding:0 12px}
 .payapps{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:6px}
+.ck{margin:4px 0 10px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.ck .warn,.ck p{margin:0}
+.ck-r{border:1px solid var(--line);background:var(--chip);border-radius:12px;padding:0;overflow:hidden;max-width:100%;cursor:zoom-in;line-height:0}
+.ck-r img{display:block;max-width:100%;max-height:340px;object-fit:contain}
+.ck-y{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13.5px;min-height:46px}
+.ck-y .spin{width:18px;height:18px;border-width:2.5px}
+.ck-yoq{margin:-4px 0 10px}
+.ck-a{width:100%;margin-top:2px}
+.ck-a .btn{flex:1 1 0}
+/* 2.9: to'lov bloki — holat, ikki qadam (o'tkazish, chek), chekni tanlash va yuborish; bosh sahifadagi to'lov eslatmasi */
+.tv{gap:14px}
+.tv-h{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--chip)}
+.tv-h>div{min-width:0}
+.tv-h b{display:block;font-size:15px;line-height:1.3}
+.tv-h p{margin:4px 0 0;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.tv-i{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--card);color:var(--ink);font-weight:800;font-size:16px}
+.tv-i svg{width:18px;height:18px}
+.tv-h.ok{background:#DDF3E2}.tv-h.ok .tv-i{background:#1F7A35;color:#fff}.tv-h.ok b{color:#15602A}.tv-h.ok p{color:#2F5B3A}
+.tv-h.kut{background:var(--gold-soft)}.tv-h.kut .tv-i{background:var(--gold);color:#3A2600}
+.tv-h.bad{background:#FBE2E0}.tv-h.bad .tv-i{background:#B3261E;color:#fff}.tv-h.bad b{color:#8C1D18}.tv-h.bad p{color:#6B3A36}
+.dark .tv-h.ok{background:#16351F}.dark .tv-h.ok b{color:#8FE0A0}.dark .tv-h.ok p{color:#B7CDB9}
+.dark .tv-h.bad{background:#3A1B19}.dark .tv-h.bad b{color:#FFB4AB}.dark .tv-h.bad p{color:#D9BFBB}
+.dark .tv-h.kut .tv-i{background:#E2A93B;color:#2A1B00}
+.tv-q{display:flex;flex-direction:column;gap:10px}
+.tv-q+.tv-q{border-top:1px solid var(--line);padding-top:14px}
+.tv-t{display:flex;align-items:center;gap:8px;margin:0;font-family:inherit;font-weight:700;font-size:15px;letter-spacing:0;color:var(--ink)}
+.tv-n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.tv-f{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);pointer-events:none}
+.tv-tan{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:0}
+.tv-tan svg{width:20px;height:20px;flex:none}
+.tv-izoh{margin:8px 0 0;line-height:1.45}
+.tv-ya{margin:-4px 0 0;line-height:1.4}
+.tv .warn{margin:8px 0 0}
+.tv-p{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px}
+.tv-p img{width:60px;height:80px;object-fit:cover;object-position:top;border-radius:8px;background:var(--chip);flex:none}
+.tv-pdf{flex:none;width:60px;height:80px;border-radius:8px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:var(--muted);letter-spacing:.04em}
+.tv-pm{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tv-a{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.tv-a .btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px}
+.tv-a .btn[disabled]{opacity:.75}
+.tv-a .spin{width:18px;height:18px;border-width:2.5px;border-color:rgba(255,255,255,.4);border-top-color:#fff;flex:none}
+.tv-d{border-top:1px solid var(--line);padding-top:4px}
+.tv-d>summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;font-size:14px;color:var(--ink)}
+.tv-d>summary::-webkit-details-marker{display:none}
+.tv-d>summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 6px 4px 0;transition:transform .15s}
+.tv-d[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.tv-d[open]>summary{margin-bottom:6px}
+.tv-s{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.tv-sn{margin:-6px 0 0}
+.tv-pa{margin-top:14px}
+.tv-pa .btn{flex:1 1 0}
+#paystrip{display:flex;flex-direction:column;gap:8px}
+#paystrip:not(:empty){margin-bottom:14px}
+.pstrip{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--gold);background:var(--gold-soft);color:var(--ink);border-radius:16px;padding:10px 12px;min-height:60px;font:inherit}
+.pstrip.top{border-color:var(--danger)}
+.ps-i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#3A2600;display:flex;align-items:center;justify-content:center;font-weight:800}
+.ps-i svg{width:20px;height:20px}
+.pstrip.top .ps-i{background:#B3261E;color:#fff}
+.ps-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px;font-size:13px;color:var(--muted)}
+.ps-t b{font-size:14.5px;color:var(--ink);line-height:1.25}
+.ps-b{flex:none;background:var(--green);color:#fff;border-radius:12px;padding:9px 14px;font-weight:700;font-size:14px}
+.sub.th-ok{color:var(--ok);font-weight:600}.sub.th-bad{color:var(--danger);font-weight:600}.sub.th-kut{color:var(--gold-ink);font-weight:600}
+@media (max-width:350px){.payrow{gap:8px}.payrow .cardno{font-size:13px}.btn.sm{padding:0 9px;font-size:13px}.tv-a{gap:8px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.tv-a .btn{font-size:14px;padding:0 6px;white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){.tv-d>summary::after{transition:none}}
 
 /* =====================================================================
  *  2.7 KOMPYUTER PANELI (panel.html). Rang va belgilar do'konniki, zichlik va joylashuv — ish stoliga mos.
@@ -1525,7 +1589,8 @@ var SP = String((INTG && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || 
 var S = { d: null, rejim: 'chakana', cart: { chakana: {}, ulgurji: {} }, view: 'katalog', stack: [], form: {}, last: null, orders: null, busy: false,
   pid: null, pidStack: [], galI: 0, iz: {}, izForm: {}, filtr: '', qidir: '', bahoNo: null, bahoF: {}, bahoMa: null, bahoTayyor: null,
   promo: null, promoKut: '', promoMatn: '', promoOch: false, promoXato: '', promoBusy: false, promoUrindi: false,
-  chat: null, chatKut: null, chatKont: null, chatMatn: '', chatSig: '', chatBand: false, chatRuxsat: false };
+  chat: null, chatKut: null, chatKont: null, chatMatn: '', chatSig: '', chatBand: false, chatRuxsat: false,
+  tolovNo: null, tolovYoq: null, ordersP: null, ordersT: 0 };
 var FAV = [];
 /* ---------- 2.6 Tillar: lotin → kirill (o'zbek) ----------
  * Serverda ham, do'konda ham bir xil ishlaydi. O'girilmaydi: HTML teglar va &…; belgilari, <code>…</code>,
@@ -1683,6 +1748,36 @@ var RU = {
   "Ro'yxatdan o'tdingiz.": 'Вы зарегистрированы.', "Keyingi buyurtmada ism, telefon va manzilingiz o'zi to'ldiriladi.": 'В следующем заказе имя, телефон и адрес заполнятся автоматически.',
   'Botga qaytish': 'Вернуться в бот', "Do'konga qaytish": 'Вернуться в магазин', 'Yana xarid qilish': 'Купить ещё', "Kartaga o'tkazing": 'Переведите на карту',
   'Karta raqamini nusxalash': 'Копировать номер карты', 'Summani nusxalash': 'Копировать сумму', 'Nusxalash': 'Копировать', 'Summa': 'Сумма',
+  "Pulni o'tkazing": 'Переведите деньги', 'Chekni yuboring': 'Отправьте чек', 'Chek rasmini tanlash': 'Выбрать фото чека',
+  "Chek — to'lov ilovasidagi tasdiq rasmi (skrinshot) yoki PDF fayl.": 'Чек — это подтверждение из платёжного приложения (скриншот) или PDF-файл.',
+  "Uni bot chatiga yuborsangiz ham bo'ladi.": 'Его можно отправить и в чат с ботом.',
+  'Rasm tanlandi': 'Фото выбрано', 'PDF fayl tanlandi': 'PDF-файл выбран', 'Tanlangan chek': 'Выбранный чек', 'Chekni yuborish': 'Отправить чек', 'Boshqa rasm': 'Другое фото',
+  "To'lov qabul qilingan": 'Оплата уже получена',
+  'Chek yuborildi — tekshirilmoqda': 'Чек отправлен — проверяется',
+  'Operator pul tushganini tekshirgach, shu yerda va botda xabar beramiz.': 'Когда оператор проверит поступление денег, мы сообщим здесь и в боте.',
+  "Qayta to'lash shart emas.": 'Платить повторно не нужно.', "Karta ma'lumoti va boshqa chek yuborish": 'Данные карты и отправка другого чека',
+  "Buyurtma holati «Buyurtmalarim» bo'limida ko'rinadi.": 'Статус заказа виден в разделе «Мои заказы».',
+  'Buyurtma bekor qilingan': 'Заказ отменён', "To'lash shart emas.": 'Платить не нужно.',
+  "To'lov topilmadi": 'Оплата не найдена', "Operator bu to'lovni topa olmadi.": 'Оператор не нашёл этот платёж.',
+  'Summa va karta raqamini tekshirib, chekni qayta yuboring yoki operatorga yozing.': 'Проверьте сумму и номер карты, затем отправьте чек ещё раз или напишите оператору.',
+  '💬 Operatorga yozish': '💬 Написать оператору', "Karta raqamini operatordan so'rang.": 'Номер карты уточните у оператора.',
+  "To'lov kutilmoqda": 'Ожидает оплаты', 'Chekni qayta yuboring': 'Отправьте чек ещё раз', 'Ochish': 'Открыть',
+  "To'lov holati": 'Статус оплаты', 'Chekni qayta yuborish': 'Отправить чек ещё раз', 'Buyurtma topilmadi.': 'Заказ не найден.',
+  "Buyurtmadan keyin karta chiqadi: to'lab, chekni shu yerda yuborasiz": 'После заказа появится карта: оплатите и отправьте чек прямо здесь',
+  'PDF fayl juda katta (3 MB gacha).': 'PDF-файл слишком большой (до 3 МБ).', 'Chekning skrinshotini yuboring.': 'Отправьте скриншот чека.',
+  "Fayl o'qilmadi.": 'Не удалось прочитать файл.', 'Boshqa fayl tanlang.': 'Выберите другой файл.', 'Rasm juda katta.': 'Фото слишком большое.',
+  'Rasm ochilmadi.': 'Не удалось открыть фото.', 'Boshqa rasm tanlang.': 'Выберите другое фото.',
+  'Bu fayl rasm emas yoki ochilmadi.': 'Этот файл не является фото или не открылся.',
+  'Chekning skrinshotini (JPG, PNG) yoki PDF faylini tanlang.': 'Выберите скриншот чека (JPG, PNG) или PDF-файл.',
+  'Chek yuborilmadi: internet uzildi.': 'Чек не отправлен: пропал интернет.', "Qayta urinib ko'ring.": 'Попробуйте ещё раз.',
+  'Javob kechikyapti.': 'Ответ задерживается.', 'Internetni tekshirib, qayta yuboring — chek ikki marta ketmaydi.': 'Проверьте интернет и отправьте ещё раз — чек не уйдёт дважды.',
+  'Yetkazish haqi bu summaga kirmagan: uni operator aytadi.': 'Доставка в эту сумму не входит: её стоимость сообщит оператор.',
+  "Bu buyurtma kartaga o'tkazma bilan to'lanmaydi": 'Этот заказ оплачивается не переводом на карту', 'Chek rasmi tanlanmagan': 'Фото чека не выбрано',
+  'Fayl juda katta (3 MB gacha)': 'Файл слишком большой (до 3 МБ)', "Fayl o'qilmadi. Boshqa rasm tanlang": 'Не удалось прочитать файл. Выберите другое фото',
+  'Chek uchun rasm (JPG, PNG) yoki PDF fayl yuboring': 'Для чека отправьте фото (JPG, PNG) или PDF-файл',
+  "Juda ko'p chek yuborildi. Birozdan keyin urinib ko'ring yoki chekni bot chatiga yuboring": 'Отправлено слишком много чеков. Попробуйте чуть позже или отправьте чек в чат с ботом',
+  'Chek yuborilmoqda, biroz kuting': 'Чек отправляется, подождите немного',
+  "Chek yuborilmadi. Qayta urinib ko'ring yoki rasmni bot chatiga yuboring": 'Чек не отправлен. Попробуйте ещё раз или отправьте фото в чат с ботом',
   'Karta raqami': 'Номер карты', "Payme'da to'lash": 'Оплатить в Payme', "Click'da to'lash": 'Оплатить в Click', 'Summa nusxalandi': 'Сумма скопирована', "Ilova orqali to'lash": 'Оплата через приложение',
   "Tugma ilovani ochadi va summani nusxalaydi: ilovada summani qo'ying.": 'Кнопка откроет приложение и скопирует сумму: вставьте её в приложении.',
   "To'lagach": 'После оплаты', 'chek rasmini botga yuboring': 'отправьте фото чека боту',
@@ -2461,7 +2556,7 @@ function evReja(ms) {
 }
 
 /* ---------- kuzatuv 2.0: sessiya, ekranlar, bosishlar, ko'zga ko'ringan mahsulotlar ---------- */
-var APP_V = '2.8.2';
+var APP_V = '2.9';
 var KUZ = { ses: '', t0: 0, ekr: '', ekrT: 0, ekrN: 0, kor: {}, korQ: [], korT: null, xato: 0, yashT: 0, io: null, b: 0 };
 function sesYangi() {
   var a = 'abcdefghijklmnopqrstuvwxyz0123456789', x = '';
@@ -2951,7 +3046,7 @@ function ochMahsulot(id) {
   S.pid = p.id; S.galI = 0; go('mahsulot');
 }
 function tabsSync() {
-  var map = { katalog: 'katalog', mahsulot: 'katalog', savat: 'savat', checkout: 'savat', xarita: 'savat', done: 'savat', buyurtmalar: 'buyurtmalar', baho: 'buyurtmalar', dokon: 'katalog', admin: 'admin', aorder: 'admin', aproduct: 'admin', apromo: 'admin',
+  var map = { katalog: 'katalog', mahsulot: 'katalog', savat: 'savat', checkout: 'savat', xarita: 'savat', done: 'savat', buyurtmalar: 'buyurtmalar', tolov: 'buyurtmalar', baho: 'buyurtmalar', dokon: 'katalog', admin: 'admin', aorder: 'admin', aproduct: 'admin', apromo: 'admin',
     asuhbat: 'admin', axabar: 'admin', akatalog: 'admin', abanner: 'admin', aelon: 'admin', amenyu: 'admin', amatn: 'admin', atarjima: 'admin' };
   Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function (b) {
     if (b.dataset.tab === map[S.view]) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
@@ -3003,7 +3098,8 @@ function render() {
   seg.hidden = !(S.d && S.d.rejimlar && S.d.rejimlar.length > 1) || ['katalog', 'savat', 'mahsulot'].indexOf(S.view) < 0;
   Array.prototype.forEach.call(seg.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.rejim === S.rejim)); });
   if (S.view !== 'xarita') xaritaYop();
-  var f = { katalog: katalog, mahsulot: mahsulotView, savat: savatView, checkout: checkout, xarita: xaritaView, done: done, buyurtmalar: buyurtmalar, baho: bahoView, dokon: dokonForm, admin: adminView, aorder: aOrderView, aproduct: aProductView, apromo: aPromoEdit,
+  if (S.view !== 'tolov' && S.view !== 'done') tolovTox();
+  var f = { katalog: katalog, mahsulot: mahsulotView, savat: savatView, checkout: checkout, xarita: xaritaView, done: done, buyurtmalar: buyurtmalar, tolov: tolovView, baho: bahoView, dokon: dokonForm, admin: adminView, aorder: aOrderView, aproduct: aProductView, apromo: aPromoEdit,
     suhbat: suhbatView, asuhbat: aSuhbatView, axabar: aXabarEdit, akatalog: aKatalogView,
     abanner: aBannerEdit, aelon: aElonEdit, amenyu: aMenyuEdit, amatn: aMatnEdit, atarjima: aTarjimaView }[S.view] || katalog;
   f();
@@ -3050,7 +3146,7 @@ function katalog() {
   if (S.filtr && S.filtr !== 'fav' && S.filtr !== 'tez' && tl.indexOf(S.filtr) < 0) S.filtr = '';
   if (S.filtr === 'fav' && !FAV.length) S.filtr = '';
   if (S.filtr === 'tez' && !tezSoni) S.filtr = '';
-  var h = konsTepa() + '<div class="h2r"><h2>' + (S.rejim === 'ulgurji' ? 'Ulgurji narxlar' : 'Mahsulotlar') + '</h2>' + tilChip() + '</div>';
+  var h = tolovStrip() + konsTepa() + '<div class="h2r"><h2>' + (S.rejim === 'ulgurji' ? 'Ulgurji narxlar' : 'Mahsulotlar') + '</h2>' + tilChip() + '</div>';
   if (all.length > 4) h += '<label class="srch">' + SEARCH_IC + '<input id="qidir" type="search" placeholder="Mahsulot qidirish" autocomplete="off" enterkeyhint="search" value="' + esc(S.qidir) + '" aria-label="Mahsulot qidirish"></label>';
   h += aksiyaHtml();
   var favSoni = all.filter(function (p) { return favBor(p.id); }).length;
@@ -3190,8 +3286,8 @@ function galKorsat(i) {
 /* ---------- rasmni kattalashtirish: suring — keyingi rasm, ikki barmoq yoki ikki marta bosish — kattalashtirish,
  *            pastga suring — yopish. Telegram'ning pastga surib yopishi shu vaqtda o'chiriladi. ---------- */
 var ZM = { ochiq: false };
-function zmOch(i0) {
-  var p = mahsulotTop(S.pid), urls = p ? rasmlarOl(p) : [];
+function zmOch(i0, tashqi) {
+  var p = tashqi ? { nom: tashqi.nom } : mahsulotTop(S.pid), urls = tashqi ? tashqi.urls : (p ? rasmlarOl(p) : []);
   if (!urls.length) return;
   zmYop(true);
   var n = urls.length;
@@ -3521,7 +3617,7 @@ function checkout() {
   h += '<fieldset><legend>To\'lov</legend><div class="opts">';
   if (!d.tolov.length) h += '<p class="warn">To\'lov usullari hali sozlanmagan.</p>';
   d.tolov.forEach(function (t) {
-    var sub = { naqd: 'Mahsulotni olganda to\'laysiz', karta: 'Karta raqami buyurtmadan keyin chiqadi', click: 'Hozir Telegram ichida to\'lanadi', payme: 'Hozir Telegram ichida to\'lanadi' }[t.kod] || '';
+    var sub = { naqd: 'Mahsulotni olganda to\'laysiz', karta: 'Buyurtmadan keyin karta chiqadi: to\'lab, chekni shu yerda yuborasiz', click: 'Hozir Telegram ichida to\'lanadi', payme: 'Hozir Telegram ichida to\'lanadi' }[t.kod] || '';
     h += '<label class="opt' + (f.tolov === t.kod ? ' on' : '') + '"><input type="radio" name="tolov" value="' + t.kod + '"' + (f.tolov === t.kod ? ' checked' : '') + '><span class="ot"><b>' + esc(t.nom) + '</b><span>' + sub + '</span></span></label>';
   });
   h += '</div></fieldset><div class="fld"><label class="lb" for="izoh">Izoh (ixtiyoriy)</label><textarea id="izoh" name="izoh" placeholder="Masalan: qo\'ng\'iroq qilib keling">' + esc(f.izoh || '') + '</textarea></div></form>';
@@ -3749,6 +3845,7 @@ function submit() {
   yozishRuxsati().then(function (ruxsat) { S.yozish = ruxsat; return api('order', p); }).then(function (r) {
     S.busy = false; if (INTG && tg.MainButton) tg.MainButton.hideProgress();
     S.last = r; S.cart[S.rejim] = {}; save(); badge(); S.orders = null;
+    if (r.tolov === 'karta') { TV.no = Number(r.no); TV.fayl = null; TV.xato = ''; TV.band = false; TV.n = 0; tkYangila(r.no, TH.YOQ, 'Yangi', r.jami); }
     if (p.promo) { ev('promo', '', p.promo, 'buyurtma'); promoTozala(); }
     S.d.user.ism = f.ism; S.d.user.tel = f.tel; if (f.manzil) S.d.user.manzil = f.manzil; if (p.lok) S.d.user.lok = p.lok; S.d.user.reg = true;
     ev('buyurtma', '', r.no, p.tolov); evReja(1500);
@@ -3791,19 +3888,8 @@ function done() {
     '<h2>Buyurtma №' + r.no + ' qabul qilindi</h2><p class="muted">Jami: <b>' + pul(r.jami) + ' ' + v() + '</b>' + (r.ynarx === null ? ' + yetkazish' : '') + '</p>' +
     (r.chegirma ? '<p class="muted" style="color:var(--ok)">🎁 ' + esc(r.promo) + ' promo kodi bilan ' + pul(r.chegirma) + ' ' + v() + ' tejadingiz</p>' : '');
   if (r.tolov === 'karta') {
-    // Summa va karta alohida qatorda (har biri bir bosishda nusxalanadi). To'lov ilovasi havolasi sozlangan bo'lsa — ilova oluvchi tayyor holda ochiladi
-    var tk = ((S.d && S.d.tolov) || []).filter(function (x) { return x.kod === 'karta'; })[0] || {};
-    var ph = r.paymeH || tk.paymeH || '', ch = r.clickH || tk.clickH || '';
-    h += '<div class="pay"><b>Kartaga o\'tkazing</b>' +
-      '<div class="payrow"><div><span class="muted">Summa</span><div class="paysum">' + pul(r.jami) + ' ' + v() + '</div></div>' +
-      '<button type="button" class="btn sec sm" id="copysum" aria-label="Summani nusxalash">Nusxalash</button></div>' +
-      (ph || ch ? '<div><span class="muted">Ilova orqali to\'lash</span><div class="payapps">' +
-        (ph ? '<button type="button" class="btn" data-tolovilova="payme" aria-label="Payme\'da to\'lash">Payme</button>' : '') +
-        (ch ? '<button type="button" class="btn" data-tolovilova="click" aria-label="Click\'da to\'lash">Click</button>' : '') + '</div>' +
-        '<p class="muted small" style="margin:6px 0 0">Tugma ilovani ochadi va summani nusxalaydi: ilovada summani qo\'ying.</p></div>' : '') +
-      '<div class="payrow"><div><span class="muted">Karta raqami</span><div class="cardno" id="cardno">' + esc(r.karta) + '</div>' + (r.egasi ? '<div class="muted">' + esc(r.egasi) + '</div>' : '') + '</div>' +
-      '<button type="button" class="btn sec sm" id="copy" aria-label="Karta raqamini nusxalash">Nusxalash</button></div>' +
-      '<p class="muted" style="margin:0">To\'lagach, <b>chek rasmini botga yuboring</b>. Tekshirilgach xabar beramiz.</p></div>';
+    if (!r.tholat) { r.tholat = TH.YOQ; r.holat = 'Yangi'; }
+    h += tolovBlok(tolovBuy(r.no));
   } else if (r.tolov === 'click' || r.tolov === 'payme') {
     h += '<div class="pay">' + (r.paid ? '<b style="color:var(--ok)">To\'lov qabul qilindi</b><p class="muted" style="margin:0">Buyurtmangiz tez orada tasdiqlanadi.</p>'
       : '<b>' + (r.tolov === 'click' ? 'Click' : 'Payme') + ' orqali to\'lash</b><p class="muted" style="margin:0">To\'lov oynasi ochilmasa, tugmani bosing.</p><button type="button" class="btn" id="paybtn">' + pul(r.jami) + ' ' + v() + ' to\'lash</button>') + '</div>';
@@ -3814,23 +3900,331 @@ function done() {
   h += '<p class="muted">' + (S.yozish === false ? 'Bot sizga xabar yubora olmaydi: buyurtma holatini «Buyurtmalarim» bo\'limida kuzating.' : 'Buyurtma holati botda va «Buyurtmalarim» bo\'limida ko\'rinadi.') + '</p>' +
     '<button type="button" class="share-cta" data-share="">' + SHARE_IC + '<span><b>Do\'stlarga Chimdim\'ni ulashing</b><span>Havolani ochgan do\'stingizga do\'kon ochiladi</span></span></button></div>';
   m.innerHTML = h;
-  var c = $('#copy');
-  if (c) c.addEventListener('click', function () { nusxala(String(r.karta).replace(/\s/g, '')); });
-  var cs = $('#copysum');
-  if (cs) cs.addEventListener('click', function () { nusxala(String(Math.round(Number(r.jami) || 0)), 'Summa nusxalandi'); });
+  if (r.tolov === 'karta') { tolovUla(tolovBuy(r.no)); tolovKuzat(r.no); }
+  var pb = $('#paybtn');
+  if (pb) pb.addEventListener('click', function () { r.link ? tolash(r.link, r.no) : payFor(r.no); });
+  cta(INTG ? 'Botga qaytish' : 'Yana xarid qilish', function () { if (INTG) tg.close(); else { S.stack = []; go('katalog', false); } });
+}
+
+/* =========================================================================
+ *  2.9: kartaga o'tkazma — to'lov bloki. Mijoz do'kondan chiqmaydi: summa va kartani nusxalaydi (yoki Payme / Click'ni ochadi),
+ *  to'laydi, chek rasmini shu yerda yuboradi va holatni shu yerda ko'radi. Pul tushganini operator tasdiqlaydi.
+ * ========================================================================= */
+var TH = { YOQ: "To'lanmagan", CHEK: 'Chek yuborildi', BOR: "To'landi", TOP: 'Topilmadi' };
+var TV = { no: null, fayl: null, band: false, xato: '', t: null, n: 0, vaqt: 0, sorov: false, tek: false };
+var TV_KUT = [6, 10, 15, 20, 30, 30, 30, 30];         // chek yuborilgach holat shu oraliqlarda (soniya) so'raladi — jami 3 daqiqacha
+var TV_SABR = 35000;                                  // chek so'rovi shuncha (ms) javobsiz qolsa, kutish to'xtatiladi: mijoz qayta yubora oladi
+var TV_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg>';
+var TV_CHEK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/></svg>';
+var TV_KARTA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10.5h18"/></svg>';
+
+function kartaUsul() { return ((S.d && S.d.tolov) || []).filter(function (x) { return x.kod === 'karta'; })[0] || {}; }
+/** Kartaga o'tkazma bilan to'lanadigan buyurtma: hozirgina berilgan (S.last) yoki «Buyurtmalarim»dagi. Boshqa usul yoki topilmasa — null. */
+function tolovBuy(no) {
+  no = Number(no);
+  var l = S.last && Number(S.last.no) === no && S.last.tolov === 'karta' ? S.last : null;
+  var o = (S.orders || []).filter(function (x) { return Number(x.no) === no; })[0] || null;
+  if ((!l && !o) || (o && o.tusul !== 'karta')) return null;
+  var k = kartaUsul();
+  // Yetkazish narxi hali kelishilmagan (operator aytadi): to'lanadigan summa — faqat mahsulotlar uchun
+  var alohida = l ? l.ynarx === null : (o.yet !== 'olib' && o.ynarx === null);
+  return { no: no, jami: o ? o.jami : l.jami, tholat: (l && l.tholat) || (o && o.tholat) || TH.YOQ, holat: (l && l.holat) || (o && o.holat) || 'Yangi', sana: o ? o.sana : '', yetAlohida: alohida,
+    karta: (l && l.karta) || k.karta || '', egasi: (l && l.egasi) || k.egasi || '', paymeH: (l && l.paymeH) || k.paymeH || '', clickH: (l && l.clickH) || k.clickH || '' };
+}
+/** To'lov holati o'zgardi: hamma joydagi nusxasi yangilanadi. O'zgarish bo'lgan bo'lsa true. */
+function tolovHolatQoy(no, th, hol) {
+  no = Number(no);
+  var ozg = false, j;
+  if (S.last && Number(S.last.no) === no) { if (S.last.tholat !== th || (hol && S.last.holat !== hol)) ozg = true; S.last.tholat = th; if (hol) S.last.holat = hol; j = S.last.jami; }
+  (S.orders || []).forEach(function (x) {
+    if (Number(x.no) !== no) return;
+    if (x.tholat !== th || (hol && x.holat !== hol)) ozg = true;
+    x.tholat = th; if (hol) x.holat = hol; j = x.jami;
+  });
+  tkYangila(no, th, hol, j);
+  return ozg;
+}
+
+/* --- to'lanmagan karta buyurtmalari: telefonda saqlanadi (bosh sahifadagi eslatma uchun), serverdagi ro'yxat bilan tekshiriladi --- */
+function tkKalit() { return 'chimdim_tolov_' + uid(); }
+function tkOl() {
+  try {
+    var l = JSON.parse(localStorage.getItem(tkKalit()) || '[]'), dan = Date.now() - 7 * 864e5;
+    if (!Array.isArray(l)) return [];
+    return l.filter(function (x) { return x && Number(x.no) > 0 && Number(x.t) > dan && /^[ytc]$/.test(x.h); }).slice(0, 5);
+  } catch (e) { return []; }
+}
+function tkYoz(l) {
+  try { if (l.length) localStorage.setItem(tkKalit(), JSON.stringify(l.slice(0, 5))); else localStorage.removeItem(tkKalit()); } catch (e) {}
+}
+function tkKod(th, hol) { return hol === 'Bekor qilindi' ? '' : th === TH.YOQ ? 'y' : th === TH.TOP ? 't' : th === TH.CHEK ? 'c' : ''; }
+function tkYangila(no, th, hol, jami) {
+  no = Number(no);
+  var hamma = tkOl(), eski = hamma.filter(function (x) { return Number(x.no) === no; })[0], l = hamma.filter(function (x) { return Number(x.no) !== no; }), k = tkKod(th, hol);
+  if (k) l.unshift({ no: no, j: Number(jami) || (eski ? eski.j : 0), h: k, t: eski ? eski.t : Date.now() });
+  l.sort(function (a, b) { return b.no - a.no; });
+  tkYoz(l);
+}
+function sanaMs(s) {
+  var m = /^(\d\d)\.(\d\d)\.(\d{4}) (\d\d):(\d\d)/.exec(String(s || ''));
+  return m ? new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]), Number(m[4]), Number(m[5])).getTime() : 0;
+}
+/** Serverdan kelgan buyurtmalar ro'yxati — haqiqat: telefondagi ro'yxat shunga moslanadi. */
+function tkSinx(orders) {
+  var eski = {};
+  tkOl().forEach(function (x) { eski[x.no] = x; });
+  tkYoz((orders || []).map(function (o) {
+    var k = o.tusul === 'karta' ? tkKod(o.tholat, o.holat) : '';
+    return k ? { no: Number(o.no), j: Number(o.jami) || 0, h: k, t: sanaMs(o.sana) || (eski[o.no] ? eski[o.no].t : Date.now()) } : null;
+  }).filter(function (x) { return x && x.t > Date.now() - 7 * 864e5; }));
+}
+/** Bosh sahifadagi eslatma: to'lanmagan yoki to'lovi topilmagan karta buyurtmasi (ko'pi bilan ikkita). */
+function tolovStrip() {
+  var l = S.d && S.rejim !== undefined ? tkOl().filter(function (x) { return x.h === 'y' || x.h === 't'; }).slice(0, 2) : [];
+  return '<div id="paystrip">' + l.map(function (x) {
+    var top = x.h === 't';
+    return '<button type="button" class="pstrip' + (top ? ' top' : '') + '" data-tolov="' + x.no + '"><span class="ps-i" aria-hidden="true">' + (top ? '!' : TV_KARTA) + '</span>' +
+      '<span class="ps-t"><b><span>№' + x.no + '</span> · <span>' + (top ? 'To\'lov topilmadi' : 'To\'lov kutilmoqda') + '</span></b><span>' +
+      (top ? 'Chekni qayta yuboring' : x.j ? pul(x.j) + ' ' + v() : 'Kartaga o\'tkazma') + '</span></span><span class="ps-b">' + (top ? 'Ochish' : 'To\'lash') + '</span></button>';
+  }).join('') + '</div>';
+}
+function stripYangila() { var e = $('#paystrip'); if (e && S.view === 'katalog') e.outerHTML = tolovStrip(); }
+/** Do'kon ochilganda: telefonda to'lov kutayotgan buyurtma bo'lsa, holati orqada serverdan tekshiriladi (operator tasdiqlagan bo'lishi mumkin). */
+function tkTekshir() {
+  if (TV.tek || !tkOl().length) return;
+  TV.tek = true;
+  ordersOl(true).then(function () { stripYangila(); if (S.view === 'tolov') render(); }).catch(function () { TV.tek = false; });
+}
+/** «Buyurtmalarim» ro'yxati: bir marta so'raladi, bir vaqtda ikki so'rov ketmaydi. majbur — yangisini olish. */
+function ordersOl(majbur) {
+  if (S.orders && !majbur) return Promise.resolve(S.orders);
+  if (S.ordersP) return S.ordersP;
+  S.ordersP = api('orders').then(function (r) {
+    S.ordersP = null; S.orders = r || []; S.ordersT = Date.now();
+    if (S.last) { var o = S.orders.filter(function (x) { return Number(x.no) === Number(S.last.no); })[0]; if (o) { S.last.tholat = o.tholat; S.last.holat = o.holat; } }
+    tkSinx(S.orders);
+    return S.orders;
+  }, function (e) { S.ordersP = null; throw e; });
+  return S.ordersP;
+}
+
+/* --- to'lov bloki --- */
+function tolovBosh(kl, ic, t, m) {
+  return '<div class="tv-h ' + kl + '" role="status"><span class="tv-i" aria-hidden="true">' + ic + '</span><div><b>' + t + '</b>' + (m ? '<p>' + m + '</p>' : '') + '</div></div>';
+}
+function tolovBlok(o) {
+  var th = o.tholat;
+  if (th === TH.BOR) return '<div class="pay tv" id="tvblok" data-th="bor">' + tolovBosh('ok', TV_OK, 'To\'lov qabul qilindi', 'Rahmat! Buyurtma holati «Buyurtmalarim» bo\'limida ko\'rinadi.') + '</div>';
+  if (o.holat === 'Bekor qilindi') return '<div class="pay tv" id="tvblok" data-th="bek">' + tolovBosh('', '✕', 'Buyurtma bekor qilingan', 'To\'lash shart emas.') + '</div>';
+  if (th === TH.CHEK) {
+    return '<div class="pay tv" id="tvblok" data-th="chek">' + tolovBosh('kut', TV_CHEK, 'Chek yuborildi — tekshirilmoqda', 'Operator pul tushganini tekshirgach, shu yerda va botda xabar beramiz. Qayta to\'lash shart emas.') +
+      '<details class="tv-d"' + (TV.no === o.no && (TV.fayl || TV.xato || TV.band) ? ' open' : '') + '><summary>Karta ma\'lumoti va boshqa chek yuborish</summary>' + tolovQadam(o) + '</details></div>';
+  }
+  return '<div class="pay tv" id="tvblok" data-th="' + (th === TH.TOP ? 'top' : 'yoq') + '">' +
+    (th === TH.TOP ? tolovBosh('bad', '!', 'To\'lov topilmadi', 'Operator bu to\'lovni topa olmadi. Summa va karta raqamini tekshirib, chekni qayta yuboring yoki operatorga yozing.') +
+      '<button type="button" class="btn sec" data-askno="' + o.no + '">💬 Operatorga yozish</button>' : '') + tolovQadam(o) + '</div>';
+}
+function tolovQadam(o) {
+  var ph = /^https:\/\//.test(o.paymeH) ? o.paymeH : '', ch = /^https:\/\//.test(o.clickH) ? o.clickH : '';
+  var h = '<div class="tv-q"><h3 class="tv-t"><span class="tv-n" aria-hidden="true">1</span>Pulni o\'tkazing</h3>' +
+    '<div class="payrow"><div><span class="muted">Summa</span><div class="paysum">' + pul(o.jami) + ' ' + v() + '</div></div>' +
+    '<button type="button" class="btn sec sm" id="copysum" aria-label="Summani nusxalash">Nusxalash</button></div>' +
+    (o.yetAlohida ? '<p class="muted small tv-ya">Yetkazish haqi bu summaga kirmagan: uni operator aytadi.</p>' : '');
+  // To'lov ilovasi havolasi sozlangan bo'lsa — ilova oluvchi tayyor holda ochiladi
+  if (ph || ch) {
+    h += '<div><span class="muted">Ilova orqali to\'lash</span><div class="payapps">' +
+      (ph ? '<button type="button" class="btn" data-tolovilova="payme" aria-label="Payme\'da to\'lash">Payme</button>' : '') +
+      (ch ? '<button type="button" class="btn" data-tolovilova="click" aria-label="Click\'da to\'lash">Click</button>' : '') + '</div>' +
+      '<p class="muted small" style="margin:6px 0 0">Tugma ilovani ochadi va summani nusxalaydi: ilovada summani qo\'ying.</p></div>';
+  }
+  if (o.karta) {
+    h += '<div class="payrow"><div><span class="muted">Karta raqami</span><div class="cardno notr" id="cardno">' + esc(o.karta) + '</div>' + (o.egasi ? '<div class="muted notr">' + esc(o.egasi) + '</div>' : '') + '</div>' +
+      '<button type="button" class="btn sec sm" id="copy" aria-label="Karta raqamini nusxalash">Nusxalash</button></div>';
+  } else h += '<p class="muted" style="margin:0">Karta raqamini operatordan so\'rang.</p>';
+  return h + '</div><div class="tv-q"><h3 class="tv-t"><span class="tv-n" aria-hidden="true">2</span>Chekni yuboring</h3><div id="tvchek">' + tolovChekHtml(o) + '</div></div>';
+}
+/** Chek qismi: tanlash → ko'rib olish → yuborish. */
+function tolovChekHtml(o) {
+  var shu = TV.no === o.no, f = shu ? TV.fayl : null, band = shu && TV.band, xato = shu ? TV.xato : '';
+  var inp = '<input type="file" id="tvfile" class="tv-f" accept="image/*,application/pdf" tabindex="-1" aria-hidden="true">';
+  var xh = xato ? '<p class="warn" role="alert">' + esc(xato) + '</p>' : '';
+  if (!f) {
+    return inp + '<button type="button" class="btn wide tv-tan" data-chektanla="' + o.no + '">' + TV_CHEK + '<span>Chek rasmini tanlash</span></button>' + xh +
+      '<p class="muted small tv-izoh">Chek — to\'lov ilovasidagi tasdiq rasmi (skrinshot) yoki PDF fayl. Uni bot chatiga yuborsangiz ham bo\'ladi.</p>';
+  }
+  return inp + '<div class="tv-p">' + (f.url ? '<img src="' + esc(f.url) + '" alt="Tanlangan chek">' : '<span class="tv-pdf notr" aria-hidden="true">PDF</span>') +
+    '<div class="tv-pm"><b>' + (f.pdf ? 'PDF fayl tanlandi' : 'Rasm tanlandi') + '</b><span class="muted small notr">' + esc(f.hajm) + '</span></div></div>' + xh +
+    '<div class="tv-a"><button type="button" class="btn" data-chekyubor="' + o.no + '"' + (band ? ' disabled' : '') + '>' +
+    (band ? '<span class="spin" aria-hidden="true"></span><span>Yuborilmoqda…</span>' : '<span>Chekni yuborish</span>') + '</button>' +
+    '<button type="button" class="btn sec" data-chektanla="' + o.no + '"' + (band ? ' disabled' : '') + '>Boshqa rasm</button></div>';
+}
+/** Blok ichidagi tugmalar: nusxalash, to'lov ilovasi, fayl tanlash. Qayta chaqirilsa ikkinchi marta ulanmaydi. */
+function tolovUla(o) {
+  var bir = function (e, hodisa, fn) { if (e && !e.__ul) { e.__ul = 1; e.addEventListener(hodisa, fn); } };
+  bir($('#copy'), 'click', function () { nusxala(String(o.karta).replace(/\s/g, '')); });
+  bir($('#copysum'), 'click', function () { nusxala(String(Math.round(Number(o.jami) || 0)), 'Summa nusxalandi'); });
   // To'lov ilovasi: summa avval nusxalanadi (bir zumda), keyin ilova ochiladi
-  Array.prototype.forEach.call(m.querySelectorAll('[data-tolovilova]'), function (b) {
-    b.addEventListener('click', function () {
-      var u = b.dataset.tolovilova === 'payme' ? ph : ch;
+  Array.prototype.forEach.call(document.querySelectorAll('#tvblok [data-tolovilova]'), function (b) {
+    bir(b, 'click', function () {
+      var u = b.dataset.tolovilova === 'payme' ? o.paymeH : o.clickH;
       if (!/^https:\/\//.test(u)) return;
-      if (summaNusxa(r.jami)) toast('Summa nusxalandi');
+      if (summaNusxa(o.jami)) toast('Summa nusxalandi');
       haptic('light');
       openLink(u);
     });
   });
-  var pb = $('#paybtn');
-  if (pb) pb.addEventListener('click', function () { r.link ? tolash(r.link, r.no) : payFor(r.no); });
-  cta(INTG ? 'Botga qaytish' : 'Yana xarid qilish', function () { if (INTG) tg.close(); else { S.stack = []; go('katalog', false); } });
+  bir($('#tvfile'), 'change', function (e) { var f = e.target.files && e.target.files[0]; if (f) chekTanlandi(f); });
+}
+function tolovChiz(no) {
+  var e = $('#tvblok'), o = tolovBuy(no);
+  if (!e || !o || tolovJoriy() !== o.no) return;
+  e.parentNode.replaceChild(el(tolovBlok(o)), e);
+  tolovUla(o); tolovKuzat(o.no);
+}
+function tolovChekChiz() {
+  var o = tolovBuy(TV.no), z = $('#tvchek');
+  if (!o || !z || tolovJoriy() !== o.no) return;
+  z.innerHTML = tolovChekHtml(o);
+  tolovUla(o);
+}
+/** Hozir ekranda qaysi buyurtmaning to'lov bloki turibdi. */
+function tolovJoriy() {
+  if (S.view === 'tolov') return Number(S.tolovNo) || null;
+  return S.view === 'done' && S.last && S.last.tolov === 'karta' ? Number(S.last.no) : null;
+}
+function hajmMatn(n) { return n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1048576).toFixed(1).replace('.', ',') + ' MB'; }
+
+/* --- chek: tanlash, siqish, yuborish --- */
+function chekTanla(no) {
+  var i = $('#tvfile');
+  if (!i || TV.band) return;
+  if (TV.no !== Number(no)) { TV.no = Number(no); TV.fayl = null; TV.xato = ''; }
+  i.value = '';
+  i.click();                                        // fayl oynasi shu bosishning o'zida ochiladi (brauzer boshqa payt ruxsat bermaydi)
+}
+/** Rasm 2000 px gacha kichraytirilib JPG qilinadi (uzun skrinshotda eni saqlanadi) — tez ketadi, yozuvlari o'qiladi. */
+function chekSiq(img) {
+  var urin = [[2000, 0.86], [1600, 0.78], [1200, 0.68]], iw = img.naturalWidth, ih = img.naturalHeight;
+  if (!iw || !ih) return null;
+  for (var i = 0; i < urin.length; i++) {
+    try {
+      var s = Math.min(1, urin[i][0] / Math.max(iw, ih));
+      if (iw * s < 900 && ih > iw) s = Math.min(1, 900 / iw, 7000 / ih);
+      var c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(iw * s)); c.height = Math.max(1, Math.round(ih * s));
+      var x = c.getContext('2d');
+      x.fillStyle = '#ffffff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+      var d = c.toDataURL('image/jpeg', urin[i][1]);
+      if (d.indexOf('data:image/jpeg') !== 0) return null;
+      if (d.length <= 2600000 || i === urin.length - 1) return d.length > 4000000 ? null : { b64: d.slice(d.indexOf(',') + 1), url: d };
+    } catch (e) { return null; }
+  }
+  return null;
+}
+function chekTanlandi(f) {
+  var no = TV.no;
+  var tayyor = function (fayl, xato) { if (TV.no !== no) return; TV.fayl = fayl; TV.xato = xato || ''; tolovChekChiz(); };
+  if (/^application\/pdf$/i.test(f.type || '') || /\.pdf$/i.test(f.name || '')) {
+    if (f.size > 3e6) return tayyor(null, 'PDF fayl juda katta (3 MB gacha). Chekning skrinshotini yuboring.');
+    ktB64(f).then(function (b64) { tayyor({ pdf: true, b64: b64, url: '', hajm: hajmMatn(f.size) }); }, function () { tayyor(null, 'Fayl o\'qilmadi. Boshqa fayl tanlang.'); });
+    return;
+  }
+  if (f.size > 30e6) return tayyor(null, 'Rasm juda katta. Chekning skrinshotini yuboring.');
+  var url = URL.createObjectURL(f), img = new Image();
+  img.onload = function () {
+    var d = chekSiq(img);
+    try { URL.revokeObjectURL(url); } catch (e) {}
+    if (!d) return tayyor(null, 'Rasm ochilmadi. Boshqa rasm tanlang.');
+    tayyor({ pdf: false, b64: d.b64, url: d.url, hajm: hajmMatn(Math.round(d.b64.length * 0.75)) });
+  };
+  img.onerror = function () { try { URL.revokeObjectURL(url); } catch (e) {} tayyor(null, 'Bu fayl rasm emas yoki ochilmadi. Chekning skrinshotini (JPG, PNG) yoki PDF faylini tanlang.'); };
+  img.src = url;
+}
+function chekYubor(no) {
+  no = Number(no);
+  if (TV.band || !TV.fayl || TV.no !== no) return;
+  TV.band = true; TV.xato = '';
+  tolovChekChiz();
+  var urinish = TV.urin = (TV.urin || 0) + 1;
+  // Javob juda kechiksa (tarmoq osilib qoldi): tugma bo'shaydi. Shu faylni qayta yuborish xavfsiz — server uni ikkinchi marta guruhga yubormaydi
+  var sabr = setTimeout(function () {
+    if (TV.urin !== urinish || !TV.band) return;
+    TV.band = false; TV.xato = 'Javob kechikyapti. Internetni tekshirib, qayta yuboring — chek ikki marta ketmaydi.';
+    haptic('err'); tolovChekChiz();
+  }, TV_SABR);
+  api('chek', { no: no, b64: TV.fayl.b64 }).then(function (r) {
+    clearTimeout(sabr);
+    TV.band = false; TV.fayl = null; TV.xato = ''; TV.n = 0; TV.urin = (TV.urin || 0) + 1;   // qolgan (osilib turgan) urinishlarning javobi endi hisobga olinmaydi
+    tolovHolatQoy(no, r.tholat, r.holat);
+    haptic('ok'); toast(r.tholat === TH.BOR ? 'To\'lov qabul qilingan' : 'Chek yuborildi');
+    tolovChiz(no);
+  }).catch(function (e) {
+    clearTimeout(sabr);
+    if (TV.urin !== urinish) return;                // kechikkan so'rovning xatosi: mijoz allaqachon qayta urinmoqda
+    var m = (e && e.message) || '';
+    TV.band = false;
+    // Tarmoq xatosi brauzerning o'z (inglizcha) matni bilan keladi — o'rniga tushunarlisi
+    TV.xato = !m || e instanceof TypeError || e instanceof SyntaxError || /fetch|network|load failed|json/i.test(m) ? 'Chek yuborilmadi: internet uzildi. Qayta urinib ko\'ring.' : m;
+    haptic('err');
+    tolovChekChiz();
+  });
+}
+
+/* --- holatni kuzatish: chek yuborilgach operator tasdiqlasa, ekran o'zi yangilanadi --- */
+function tolovTox() { clearTimeout(TV.t); TV.t = null; }
+function tolovKuzat(no) {
+  tolovTox();
+  var o = tolovBuy(no);
+  if (!o || o.tholat !== TH.CHEK || TV.n >= TV_KUT.length) return;
+  TV.t = setTimeout(function () { tolovTekshir(no); }, TV_KUT[TV.n] * 1000);
+}
+function tolovTekshir(no, bir) {
+  tolovTox();
+  if (tolovJoriy() !== Number(no) || TV.sorov) return;
+  if (document.visibilityState === 'hidden') return;  // do'kon yig'ilgan: qaytganda tekshiriladi
+  if (!bir) TV.n++;
+  TV.sorov = true; TV.vaqt = Date.now();
+  api('tolov_holat', { no: Number(no) }).then(function (r) {
+    TV.sorov = false;
+    var eski = tolovBuy(no), ozg = tolovHolatQoy(no, r.tholat, r.holat);
+    if (!ozg) { tolovKuzat(no); return; }
+    if (r.tholat === TH.BOR) { haptic('ok'); toast('To\'lov qabul qilindi'); }
+    else if (r.tholat === TH.TOP && eski && eski.tholat !== TH.TOP) { haptic('err'); toast('To\'lov topilmadi'); }
+    tolovChiz(no);
+  }).catch(function () { TV.sorov = false; tolovKuzat(no); });
+}
+document.addEventListener('visibilitychange', function () {
+  var no = tolovJoriy(), o = no ? tolovBuy(no) : null;
+  if (document.visibilityState !== 'visible' || !o || o.tholat !== TH.CHEK || Date.now() - TV.vaqt < 4000) return;
+  tolovTekshir(no, true);
+});
+
+/* --- to'lov ekrani: «Buyurtmalarim», bosh sahifadagi eslatma yoki botdagi tugmadan ochiladi --- */
+function tolovOch(no) {
+  no = Number(no);
+  if (!(no > 0)) return;
+  if (TV.no !== no) { TV.no = no; TV.fayl = null; TV.xato = ''; TV.band = false; TV.n = 0; }
+  S.tolovNo = no; S.tolovYoq = null;
+  go('tolov');
+}
+function tolovView() {
+  var m = $('#view'), no = Number(S.tolovNo), o = tolovBuy(no);
+  cta('');
+  if (!o) {
+    if (S.tolovYoq === no) {
+      m.innerHTML = '<h2>To\'lov</h2><div class="empty">Buyurtma topilmadi.</div><button type="button" class="btn sec wide" data-go="buyurtmalar">Buyurtmalarim</button>';
+      return;
+    }
+    m.innerHTML = '<h2>To\'lov</h2><div class="loader"><div class="spin" aria-hidden="true"></div>Yuklanmoqda…</div>';
+    ordersOl(!!S.orders).then(function () { if (!tolovBuy(no)) S.tolovYoq = no; if (S.view === 'tolov' && Number(S.tolovNo) === no) tolovView(); })
+      .catch(function (e) { if (S.view === 'tolov' && Number(S.tolovNo) === no) m.innerHTML = '<h2>To\'lov</h2><p class="warn">' + esc((e && e.message) || 'Xatolik') + '</p>'; });
+    return;
+  }
+  m.innerHTML = '<h2 class="tv-s"><span>№' + o.no + '</span><span>To\'lov</span></h2>' + (o.sana ? '<p class="muted small tv-sn notr">' + esc(o.sana) + '</p>' : '') + tolovBlok(o) +
+    '<div class="acts tv-pa"><button type="button" class="btn sec" data-go="buyurtmalar">Buyurtmalarim</button><button type="button" class="btn sec" data-askno="' + o.no + '">💬 Savol</button></div>';
+  tolovUla(o); tolovKuzat(o.no);
+  // Ro'yxat eskirgan bo'lishi mumkin (operator shu orada tasdiqlagan): ochilganda holat bir marta so'raladi
+  if (o.tholat !== TH.BOR && Date.now() - (S.ordersT || 0) > 15000 && Date.now() - TV.vaqt > 15000) tolovTekshir(no, true);
 }
 
 function payFor(no) {
@@ -3842,7 +4236,7 @@ function buyurtmalar() {
   cta('');
   if (!S.orders) {
     m.innerHTML = '<h2>Buyurtmalarim</h2><div class="loader"><div class="spin" aria-hidden="true"></div>Yuklanmoqda…</div>';
-    api('orders').then(function (r) { S.orders = r; if (S.view === 'buyurtmalar') buyurtmalar(); }).catch(function (e) { m.innerHTML = '<h2>Buyurtmalarim</h2><p class="warn">' + esc(e.message) + '</p>'; });
+    ordersOl().then(function () { if (S.view === 'buyurtmalar') buyurtmalar(); }).catch(function (e) { if (S.view === 'buyurtmalar') m.innerHTML = '<h2>Buyurtmalarim</h2><p class="warn">' + esc(e.message) + '</p>'; });
     return;
   }
   if (!S.orders.length) { m.innerHTML = '<h2>Buyurtmalarim</h2><div class="empty">Hali buyurtma yo\'q.</div>'; return; }
@@ -3852,14 +4246,18 @@ function buyurtmalar() {
     var online = (o.tusul === 'click' || o.tusul === 'payme') && o.tholat !== "To'landi" && o.holat !== 'Bekor qilindi';
     var q = o.qatorlar || [];
     var mah = q.length ? q.map(function (x) { return esc(Lt(x.nom)) + ' × ' + x.miqdor + ' ' + esc(Lt(x.birlik)); }).join(', ') : esc(o.mah);
+    var kochiq = o.tusul === 'karta' && o.holat !== 'Bekor qilindi' && o.tholat !== "To'landi";
+    var thk = o.holat === 'Bekor qilindi' ? '' : o.tholat === "To'landi" ? ' th-ok' : o.tholat === 'Topilmadi' ? ' th-bad' : o.tholat === 'Chek yuborildi' ? ' th-kut' : '';
     var acts = (online ? '<button type="button" class="btn" data-pay="' + o.no + '">To\'lash</button>' : '') +
+      (kochiq ? '<button type="button" class="btn' + (o.tholat === 'Chek yuborildi' ? ' sec' : '') + '" data-tolov="' + o.no + '">' +
+        (o.tholat === 'Chek yuborildi' ? 'To\'lov holati' : o.tholat === 'Topilmadi' ? 'Chekni qayta yuborish' : 'To\'lash') + '</button>' : '') +
       (o.jonli ? '<button type="button" class="btn" data-chat="1">Kuryerni xaritada ko\'rish</button>' : '') +
       (o.holat === 'Yetkazildi' && q.length ? '<button type="button" class="btn sec" data-baho="' + o.no + '">⭐ Baholash</button>' : '') +
       (q.length ? '<button type="button" class="btn sec" data-qayta="' + o.no + '">🔁 Qayta buyurtma</button>' : '') +
       '<button type="button" class="btn sec" data-askno="' + o.no + '">💬 Savol</button>';
     h += '<div class="order"><div class="top"><b>№' + o.no + '</b><span class="chip ' + (cls[o.holat] || '') + '">' + esc(o.holat) + '</span></div>' +
       '<div class="sub">' + esc(o.sana) + ' · ' + esc(Lt(o.turi)) + '</div><div style="font-size:14px">' + mah + '</div>' +
-      '<div class="line2" style="display:flex;justify-content:space-between;align-items:center"><b>' + pul(o.jami) + ' ' + v() + '</b><span class="sub">' + esc(o.tholat) + '</span></div>' +
+      '<div class="line2" style="display:flex;justify-content:space-between;align-items:center"><b>' + pul(o.jami) + ' ' + v() + '</b><span class="sub' + thk + '">' + esc(o.tholat) + '</span></div>' +
       (o.promo ? '<div class="sub" style="color:var(--ok)">🎁 Promo ' + esc(o.promo) + ': −' + pul(o.chegirma) + ' ' + v() + '</div>' : '') +
       (o.kuryer && o.holat === "Yo'lda" ? '<div class="kur">🛵 Kuryer: <b>' + esc(o.kuryer) + '</b>' + (o.jonli ? ' · <span class="live">jonli joylashuv</span><br>Kuryer qayerdaligi bot chatidagi xaritada ko\'rinib turadi.' : '') + '</div>' : '') +
       (acts ? '<div class="oacts">' + acts + '</div>' : '') + '</div>';
@@ -4089,6 +4487,8 @@ function adminSanoq() {
     var b = row.querySelector('[data-atab="' + x[0] + '"]');
     if (b) b.innerHTML = x[1] + (x[2] ? ' <span class="cnt">' + x[2] + '</span>' : '');
   });
+  var hc = $('#aholatlar');
+  if (hc && S.view === 'admin' && AD.tab === 'orders') hc.innerHTML = aHolatChips();
 }
 function adminPane(tab) {
   return ({ stat: aStatView, tahlil: aTahlilView, orders: aOrdersView, suhbat: aSuhbatlarView, products: aProductsView, customers: aCustomersView, xabar: aXabarlarView,
@@ -4420,12 +4820,18 @@ function aStatView() {
 function aOrdersView() {
   var p = $('#apane');
   if (!p) return;
-  p.innerHTML = '<div class="chips small">' + [''].concat(HOLATLAR).map(function (x) { return '<button type="button" class="chipbtn" data-aholat="' + esc(x) + '" aria-pressed="' + (AD.holat === x) + '">' + (x || 'Hammasi') + '</button>'; }).join('') + '</div>' +
+  p.innerHTML = '<div class="chips small" id="aholatlar">' + aHolatChips() + '</div>' +
     '<div class="fld"><input id="aq" type="search" placeholder="№, ism yoki telefon" value="' + esc(AD.q) + '" aria-label="Buyurtma qidirish"></div><div id="alist"></div>';
   var inp = $('#aq');
   inp.addEventListener('input', debounce(function () { AD.q = inp.value.trim(); AD.orders = null; loadOrders(0); }, 450));
   if (AD.orders) drawOrders(); else loadOrders(0);
   pollBosh(ordersYangila, 25000);
+}
+/** Holat filtrlari. Chek tekshiruvini kutayotgan buyurtma bo'lsa — «Chek tekshirish» ham (soni bilan). */
+function aHolatChips() {
+  var n = (AD.meta && AD.meta.chek) || 0;
+  var chip = function (k, t) { return '<button type="button" class="chipbtn" data-aholat="' + esc(k) + '" aria-pressed="' + (AD.holat === k) + '">' + t + '</button>'; };
+  return chip('', 'Hammasi') + (n || AD.holat === 'chek' ? chip('chek', '🧾 Chek tekshirish' + (n ? ' · ' + n : '')) : '') + HOLATLAR.map(function (x) { return chip(x, x); }).join('');
 }
 /** Ochiq turgan buyurtmalar ro'yxatini har 25 soniyada jimgina yangilaydi; yangi buyurtma kelsa — xabar. */
 function ordersYangila() {
@@ -4484,15 +4890,52 @@ function aOrderView() {
     '<div class="l"><span>Yetkazish</span><span>' + yetM + '</span></div><div class="l big"><span>Jami</span><span>' + pul(o.jami) + ' ' + v() + (o.ynarx === null && o.yet !== 'olib' ? ' + yetkazish' : '') + '</span></div></div></section>';
   h += '<section class="box"><h3>Yetkazish va to\'lov</h3><p>' + esc(YET_NOM[o.yet] || o.yet) + (o.vil ? ' · ' + esc(o.vil) : '') + '</p>' + (o.manzil ? '<p>' + esc(o.manzil) + '</p>' : '') +
     (o.lok ? '<div class="acts"><button type="button" class="btn sec" data-map="' + esc(o.lok) + '">Xaritada ochish</button></div>' : '') +
-    '<p>' + esc(TOLOV_NOM[o.tusul] || o.tusul) + ': <b>' + esc(o.tholat) + '</b></p>' + (o.izoh ? '<p class="note2">' + esc(o.izoh) + '</p>' : '') + '</section>';
+    '<p>' + esc(TOLOV_NOM[o.tusul] || o.tusul) + ': <b>' + esc(o.tholat) + '</b></p>' + chekQism(o, true) + (o.izoh ? '<p class="note2">' + esc(o.izoh) + '</p>' : '') + '</section>';
   var a = [];
   if (o.holat === 'Yangi') a.push(['tas', 'Tasdiqlash', ''], ['bek', 'Bekor qilish', 'danger']);
   else if (o.holat === 'Tasdiqlandi') a.push(o.yet === 'olib' ? ['yet', 'Olib ketildi', ''] : ['yol', "Yo'lga chiqdi", ''], ['yet', 'Yetkazildi', 'sec'], ['bek', 'Bekor qilish', 'danger']);
   else if (o.holat === "Yo'lda") a.push(['yet', 'Yetkazildi', ''], ['bek', 'Bekor qilish', 'danger']);
-  if (o.holat !== 'Bekor qilindi' && o.tholat !== "To'landi" && (o.tusul === 'naqd' || o.tusul === 'karta')) a.push(['tol', "To'lov olindi", 'sec']);
-  if (o.tusul === 'karta' && o.tholat === 'Chek yuborildi') a.push(['ntol', "To'lov topilmadi", 'danger']);
+  var chekda = chekTugmali(o);                        // chek tekshiruvini kutyapti: to'lov tugmalari chekning ostida turadi
+  if (!chekda && o.holat !== 'Bekor qilindi' && o.tholat !== "To'landi" && (o.tusul === 'naqd' || o.tusul === 'karta')) a.push(['tol', "To'lov olindi", 'sec']);
+  if (!chekda && o.tusul === 'karta' && o.tholat === 'Chek yuborildi') a.push(['ntol', "To'lov topilmadi", 'danger']);
   if (a.length) h += '<div class="acts col">' + a.map(function (x) { return '<button type="button" class="btn ' + x[2] + '" data-amal="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
   m.innerHTML = h;
+  chekAvto(o);
+}
+/* --- Boshqaruv: buyurtmaga yuborilgan chek (rasm shu yerda ko'rinadi, bosilsa kattalashadi; fayl — xodimning bot chatiga) --- */
+var CK = { no: null, url: '', band: false, xato: '' };
+function chekUrl(r) { return r && r.tur === 'rasm' && /^[A-Za-z0-9+\/=]+$/.test(r.b64 || '') ? 'data:' + (r.mime === 'image/png' ? 'image/png' : 'image/jpeg') + ';base64,' + r.b64 : ''; }
+function chekTugmali(o) { return !!o.chek && o.tholat === 'Chek yuborildi' && o.holat !== 'Bekor qilindi'; }
+/** tugma — to'lov tugmalari («To'lov olindi», «To'lov topilmadi») chekning ostida chiqsin (telefon; kompyuter panelida ular pastki qatorda doim ko'rinadi). */
+function chekQism(o, tugma) {
+  if (!o.chek) return o.tusul === 'karta' && o.tholat !== "To'landi" && o.holat !== 'Bekor qilindi' ? '<p class="muted small ck-yoq">Mijoz hali chek yubormagan.</p>' : '';
+  var shu = CK.no === o.no, h = '<div class="ck" id="ckq"' + (tugma ? ' data-tugma="1"' : '') + '>';
+  if (o.chek.takror) h += '<p class="warn ck-t">⚠️ Shu chek №' + esc(o.chek.takror) + ' buyurtmaga ham yuborilgan. Pul har ikkisi uchun tushganini tekshiring.</p>';
+  if (shu && CK.url) h += '<button type="button" class="ck-r" data-chekzoom="' + o.no + '" aria-label="Chekni kattalashtirish"><img src="' + esc(CK.url) + '" alt="№' + o.no + ' to\'lov cheki"></button>';
+  else if (shu && CK.band) h += '<div class="ck-y"><span class="spin" aria-hidden="true"></span>Chek yuklanmoqda…</div>';
+  else h += '<button type="button" class="btn sec" data-achek="' + o.no + '">🧾 ' + (o.chek.tur === 'fayl' ? 'Chek faylini botga yuborish' : 'Chekni ko\'rish') + '</button>';
+  if (shu && CK.xato) h += '<p class="warn">' + esc(CK.xato) + '</p>';
+  if (o.tholat === 'Chek yuborildi') h += '<p class="muted small">Avval pul kartaga tushganini bank ilovasida tekshiring, keyin «To\'lov olindi»ni bosing.</p>';
+  if (tugma && chekTugmali(o)) h += '<div class="acts ck-a"><button type="button" class="btn" data-amal="tol">To\'lov olindi</button><button type="button" class="btn danger" data-amal="ntol">To\'lov topilmadi</button></div>';
+  return h + '</div>';
+}
+function chekQismChiz() { var e = $('#ckq'), o = AD.order; if (e && o && !o.loading && o.no === CK.no) e.outerHTML = chekQism(o, e.dataset.tugma === '1'); }
+/** avto — buyurtma ochilganda o'zi yuklanadi: faqat sahifada ko'rsatish mumkin bo'lsa (botga hech narsa yuborilmaydi). */
+function chekKor(no, avto) {
+  no = Number(no);
+  if (CK.band) return;
+  CK = { no: no, url: '', band: true, xato: '' };
+  chekQismChiz();
+  api('a_chek', avto ? { no: no, avto: 1 } : { no: no }).then(function (r) {
+    var u = chekUrl(r);
+    CK = { no: no, url: u, band: false, xato: '' };
+    if (!u && r.yuborildi) toast('Chek botdagi chatingizga yuborildi');
+    chekQismChiz();
+  }).catch(function (e) { CK = { no: no, url: '', band: false, xato: avto ? '' : (e && e.message) || 'Chek ochilmadi' }; chekQismChiz(); });
+}
+/** Tekshiruvni kutayotgan chek buyurtma ochilganda o'zi ko'rinadi (operator bir bosishni tejaydi). */
+function chekAvto(o) {
+  if (o && o.chek && o.chek.tur === 'rasm' && o.tholat === 'Chek yuborildi' && CK.no !== o.no && !CK.band) chekKor(o.no, true);
 }
 function doAmal(amal) {
   var o = AD.order;
@@ -4516,7 +4959,8 @@ function buyurtmaRoyxatda(b) {
   var i = -1;
   o.list.forEach(function (x, j) { if (x.no === b.no) i = j; });
   if (i < 0) { AD.orders = null; return; }
-  if (AD.holat && b.holat !== AD.holat) { o.list.splice(i, 1); o.jami = Math.max(0, o.jami - 1); return; }
+  var qoladi = AD.holat === 'chek' ? b.tholat === 'Chek yuborildi' && b.holat !== 'Bekor qilindi' : !AD.holat || b.holat === AD.holat;
+  if (!qoladi) { o.list.splice(i, 1); o.jami = Math.max(0, o.jami - 1); return; }
   o.list[i].holat = b.holat; o.list[i].tholat = b.tholat;
   if (b.jami !== undefined) o.list[i].jami = b.jami;
 }
@@ -5152,6 +5596,11 @@ function demoAdminApi(a, p) {
     return { jami: l.length, list: l.slice(p.off || 0, (p.off || 0) + 30) };
   }
   if (a === 'a_order') { o = A.orders.filter(function (x) { return x.no === Number(p.no); })[0]; if (!o) throw new Error('Buyurtma topilmadi'); return o; }
+  if (a === 'a_chek') {
+    o = A.orders.filter(function (x) { return x.no === Number(p.no); })[0];
+    if (!o || !o.chek) throw new Error('Bu buyurtmaga chek yuborilmagan');
+    return o.chek.tur === 'rasm' && o.chekB64 ? { tur: 'rasm', mime: /^iVBOR/.test(o.chekB64) ? 'image/png' : 'image/jpeg', b64: o.chekB64 } : { tur: 'fayl', yuborildi: !p.avto };
+  }
   if (a === 'a_status') {
     o = A.orders.filter(function (x) { return x.no === Number(p.no); })[0];
     var yangi = { tas: 'Tasdiqlandi', yol: "Yo'lda", yet: 'Yetkazildi', bek: 'Bekor qilindi' }[p.amal];
@@ -5259,6 +5708,11 @@ document.addEventListener('click', function (e) {
   if (t.dataset.xstop) { xabarToxtat(Number(t.dataset.xstop)); return; }
   if (t.dataset.go) { go(t.dataset.go); return; }
   if (t.dataset.pay) { payFor(Number(t.dataset.pay)); return; }
+  if (t.dataset.tolov) { tolovOch(t.dataset.tolov); return; }
+  if (t.dataset.chektanla) { chekTanla(t.dataset.chektanla); return; }
+  if (t.dataset.chekyubor) { chekYubor(t.dataset.chekyubor); return; }
+  if (t.dataset.achek) { chekKor(t.dataset.achek); return; }
+  if (t.dataset.chekzoom) { if (CK.url) zmOch(0, { nom: '№' + CK.no + ' to\'lov cheki', urls: [CK.url] }); return; }
   if (t.dataset.tab) { S.stack = []; S.pidStack = []; if (t.dataset.tab === 'buyurtmalar') S.orders = null; if (t.dataset.tab === 'admin') { AD.orders = null; AD.stat = null; AD.customers = null; AD.promolar = null; AD.tahlil = null; AD.kons = null; adminMeta(); } go(t.dataset.tab, false); return; }
   if (t.dataset.atab) { if (t.dataset.atab !== AD.tab || S.view !== 'admin') adminTab(t.dataset.atab); return; }
   if (t.dataset.davr) { AD.davr = t.dataset.davr; aStatView(); return; }
@@ -5349,6 +5803,7 @@ function initQoll(d) {
   // Havola (mahsulot, baho, katalog quruvchi) telefondagi nusxa bilan ochilmadi — yangi ma'lumot kelgach yana uriniladi
   S.havolaKut = S.view === 'katalog' && !!(q.get('p') || q.get('baho') || q.get('v') || /^(p\d|b\d|katalog$)/.test(SP));
   badge(); chatBadge(); render();
+  setTimeout(tkTekshir, 1500);                    // to'lov kutayotgan buyurtma bo'lsa, holati orqada tekshiriladi (ochilishni kechiktirmaydi)
 }
 /** Telefondagi nusxadan chizilgandan keyin serverdan yangi ma'lumot keldi: farq bo'lsa ekran yangilanadi. */
 function initYangi(d) {
@@ -5431,6 +5886,8 @@ function boshlangich() {
   if ((q.get('v') === 'katalog' || SP === 'katalog') && isAdmin()) { AD.tab = 'katalog'; S.stack = ['katalog', 'admin']; S.view = 'akatalog'; return; }
   var mp = /^p(\d{1,6})/.exec(SP), pid = q.get('p') || (mp ? mp[1] : '');
   if (pid && mahsulotTop(pid)) { S.pid = mahsulotTop(pid).id; S.galI = 0; S.view = 'mahsulot'; ev('korish', S.pid, '', 'havola'); return; }
+  var tn = q.get('tolov') || '';
+  if (/^\d{3,9}$/.test(tn)) { S.tolovNo = Number(tn); S.tolovYoq = null; S.view = 'tolov'; return; }
   var mb = /^b(\d{3,9})$/.exec(SP), bn = q.get('baho') || (mb ? mb[1] : '');
   if (bn && /^\d{3,9}$/.test(bn) && funk('izohlar')) { S.bahoNo = Number(bn); S.view = 'baho'; }
 }
@@ -7935,6 +8392,16 @@ function demoApi(a, p) {
         return ok({ kutish: p.on !== false, sotuvda: false, matn: '🔔 Sotuvga chiqqanda botda xabar beramiz.', kutishlar: kl.slice() });
       }
       if (a === 'pay') return ok({ link: 'demo' });
+      if (a === 'chek' || a === 'tolov_holat') {
+        var dch = demoOrders.filter(function (x) { return x.no === Number(p.no); })[0];
+        if (!dch) return no(new Error('Buyurtma topilmadi'));
+        if (a === 'chek' && dch.tholat !== "To'landi") {
+          dch.tholat = 'Chek yuborildi';
+          var dao = demoAdmin().orders.filter(function (x) { return x.no === dch.no; })[0];
+          if (dao) { dao.tholat = 'Chek yuborildi'; dao.chek = { tur: /^JVBER/.test(p.b64 || '') ? 'fayl' : 'rasm', takror: 0, manba: 'dokon' }; dao.chekB64 = p.b64 || ''; }
+        }
+        return ok({ no: dch.no, tholat: dch.tholat, holat: dch.holat, jami: dch.jami, tusul: dch.tusul });
+      }
       if (a === 'shop') return ok({ turi: "Do'kon (kutilmoqda)" });
       no(new Error("Noma'lum so'rov"));
     }, 250);
@@ -8725,8 +9192,9 @@ function aOrderView() {
     '<div class="j"><dt>Jami</dt><dd>' + pul(o.jami) + ' ' + esc(v()) + (!q && o.ynarx === null && o.yet !== 'olib' ? '<small>+ yetkazish</small>' : '') + '</dd></div></dl></section>';
   h += '<section class="ds"><dl class="dl"><div><dt>To\'lov</dt><dd>' + esc(TOLOV_NOM[o.tusul] || o.tusul) + ' ' + tolovB(o.tholat) + '</dd></div><div><dt>Yetkazish</dt><dd>' + esc(YET_NOM[o.yet] || o.yet) + (o.vil ? ', ' + esc(o.vil) : '') + '</dd></div>' +
     (o.manzil ? '<div><dt>Manzil</dt><dd>' + esc(o.manzil) + nusxaT(o.manzil, 'Manzilni') + (o.lok ? '<button type="button" class="link" data-map="' + esc(o.lok) + '">' + ik('xarita') + 'Xaritada</button>' : '') + '</dd></div>' : '') +
-    (o.kuryer ? '<div><dt>Kuryer</dt><dd>' + esc(o.kuryer) + '</dd></div>' : '') + '</dl>' + (o.tusul === 'karta' && o.tholat === 'Chek yuborildi' ? '<p class="note2">' + ik('izoh') + '<span>Chek rasmi buyurtmalar guruhida. Pul tushganini tekshirib, «To\'lov olindi»ni bosing.</span></p>' : '') + '</section>';
+    (o.kuryer ? '<div><dt>Kuryer</dt><dd>' + esc(o.kuryer) + '</dd></div>' : '') + '</dl>' + (q ? '' : chekQism(o)) + '</section>';
   w.innerHTML = h;
+  if (!q) chekAvto(o);                                 // tekshiruvni kutayotgan chek shu yerning o'zida ochiladi
   var a = [];
   if (o.holat === 'Yangi') a.push(['tas', 'Tasdiqlash', '']);
   else if (o.holat === 'Tasdiqlandi') a.push(o.yet === 'olib' ? ['yet', 'Olib ketildi', ''] : ['yol', "Yo'lga chiqdi", '']);
@@ -9205,6 +9673,7 @@ document.addEventListener('focusin', function (e) { if (e.target.classList && e.
 document.addEventListener('keydown', function (e) {
   var t = e.target, yoz = /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName), ked = t.classList && t.classList.contains('ked');
   if (!S.d || $('#pdlg').open || e.isComposing) return;
+  if (ZM.ochiq) return;                                // kattalashtirilgan rasm (chek) ochiq: tugmalarni o'sha oyna boshqaradi (Esc faqat uni yopadi)
   if (ked) {
     if (e.key === 'Enter' || e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); kedYur(t, e.key === 'ArrowUp' || (e.key === 'Enter' && e.shiftKey) ? -1 : 1); return; }
     if (e.key === 'Escape') { var x = mahBor(t.dataset.kid); if (x) t.value = sonMatn(x[t.dataset.ked]); t.blur(); e.stopPropagation(); return; }
