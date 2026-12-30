@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XxPQtY7SYp6bkrYL9gbWPth9FxKuMQA8ZAM2QlPcEy4=' 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' https: data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/jUiw9FEUIduvfT7cA/uZtrlsvKYp0EzweR4ovdNlA0=' 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' https: data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chimdim — Boshqaruv</title>
 <meta name="robots" content="noindex,nofollow">
@@ -931,6 +931,7 @@ button.bn-s:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 .ilv b{font-variant-numeric:tabular-nums}
 .ilv-q{width:min(208px,100%);margin:2px auto 12px;padding:4px;border-radius:12px;background:#fff}
 .ilv-q svg{display:block;width:100%;height:auto}
+.ilv .ilv-y{margin:10px 0 0;width:100%;min-height:46px;height:auto;padding:8px 12px;font-size:14.5px;line-height:1.3;white-space:normal}
 .ilv p.ilv-i{margin-top:8px;font-size:13px;color:var(--muted)}
 .ot-q{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
 .opt .ot .ot-q{color:var(--ink)}
@@ -1834,6 +1835,7 @@ var RU = {
   'Karta raqamini pastdan nusxalang': 'Скопируйте номер карты ниже', 'Summa:': 'Сумма:', 'Summani yozing:': 'Введите сумму:',
   "Payme'da oluvchi ismi chiqsa, faqat summani yozing. Chiqmasa, karta raqamini qo'ying.": 'Если в Payme появится имя получателя, введите только сумму. Если нет — вставьте номер карты.',
   "Click'da oluvchi ismi chiqsa, faqat summani yozing.": 'Если в Click появится имя получателя, введите только сумму.',
+  "404 chiqdimi? Click'ni boshqa yo'l bilan ochish": 'Открылась «404»? Открыть Click другим способом',
   "«404» sahifa ochilsa, Click ilovasini o'zingiz oching va kartaga o'tkazmada karta raqamini qo'ying.": 'Если открылась страница «404», откройте приложение Click сами и вставьте номер карты в переводе на карту.',
   "To'lagach": 'После оплаты', 'chek rasmini botga yuboring': 'отправьте фото чека боту',
   'Tekshirilgach xabar beramiz.': 'Сообщим после проверки.', "To'lash": 'Оплатить', "To'lov qabul qilindi": 'Оплата получена', "To'lov amalga oshmadi": 'Оплата не прошла',
@@ -2612,7 +2614,7 @@ function evReja(ms) {
 }
 
 /* ---------- kuzatuv 2.0: sessiya, ekranlar, bosishlar, ko'zga ko'ringan mahsulotlar ---------- */
-var APP_V = '2.9.5';
+var APP_V = '2.9.6';
 var KUZ = { ses: '', t0: 0, ekr: '', ekrT: 0, ekrN: 0, kor: {}, korQ: [], korT: null, xato: 0, yashT: 0, io: null, b: 0 };
 function sesYangi() {
   var a = 'abcdefghijklmnopqrstuvwxyz0123456789', x = '';
@@ -4206,6 +4208,14 @@ var ILV = { no: 0, kod: '', nus: false };
 /** Kompyuterda tugma QR kod chiqaradi (mijoz telefonidagi ilovada skanerlaydi), telefonda esa havola ilovani ochadi. Shaxsiy havolalar faqat ilovaning
  *  o'zi uchun: brauzerda Payme bosh sahifasi, Click «404» chiqadi. iPhone havolani Safari'ga eslab qolgan bo'lsa ham shunday bo'ladi — izohda yo'li bor. */
 function ilovaKomp() { return kompTg() && !sensorli(); }
+/** iPhone ilova havolasini bir marta Safari'da ochsa, keyin ham Safari'da ochadi: u yerda Click «404» beradi. Shunda click.html yordam beradi —
+ *  tepasida Apple'ning ilovani ochish tugmasi chiqadi. Sahifaga til, summa va Click havolasi beriladi, karta raqami berilmaydi (u nusxalangan). */
+function ilovaIphone() { return INTG && String(tg.platform || '') === 'ios'; }
+function clickYana(o) {
+  if (o.karta && birdanNusxa(String(o.karta).replace(/\s/g, ''))) toast('Karta raqami nusxalandi');
+  haptic('light');
+  openLink(new URL('click.html', location.href.split(/[?#]/)[0]).href + '#t=' + encodeURIComponent(TIL) + '&s=' + Math.round(Number(o.jami) || 0) + '&h=' + encodeURIComponent(o.clickH || ''));
+}
 /** Tugmalar ostidagi izoh: bosilmasdan oldin — nima bo'lishi, bosilgach — keyingi qadamlar. */
 function ilovaIzoh(o) {
   if (ILV.no !== Number(o.no)) return '<p class="muted small ilv-m">' + (ilovaKomp() ? 'Tugma bosilganda QR kod chiqadi: uni telefoningizdagi ilovada skanerlang.' : 'Tugma bosilganda karta raqami nusxalanadi.') + '</p>';
@@ -4219,7 +4229,8 @@ function ilovaIzoh(o) {
   }
   return '<div class="ilv" role="status"><b class="ilv-t">' + (ILV.nus ? 'Karta raqami nusxalandi' : 'Karta raqamini pastdan nusxalang') + '</b>' +
     '<p>' + (p ? 'Payme\'da oluvchi ismi chiqsa, faqat summani yozing. Chiqmasa, karta raqamini qo\'ying.' : 'Click\'da oluvchi ismi chiqsa, faqat summani yozing.') + '</p>' +
-    (p ? '' : '<p>«404» sahifa ochilsa, Click ilovasini o\'zingiz oching va kartaga o\'tkazmada karta raqamini qo\'ying.</p>') + '<p><span>Summa:</span>' + sm + '</p></div>';
+    (p || ilovaIphone() ? '' : '<p>«404» sahifa ochilsa, Click ilovasini o\'zingiz oching va kartaga o\'tkazmada karta raqamini qo\'ying.</p>') + '<p><span>Summa:</span>' + sm + '</p>' +
+    (!p && ilovaIphone() ? '<button type="button" class="btn sec ilv-y" data-clickyana="1">404 chiqdimi? Click\'ni boshqa yo\'l bilan ochish</button>' : '') + '</div>';
 }
 /* ---------- QR kod (2.9.4): kompyuterda to'lov havolasini telefondagi ilova skanerlaydi ----------
  * Bayt rejimi, M darajali tuzatish, 1–10-versiya (213 baytgacha). Tashqi xizmatga so'rov yuborilmaydi. Matn sig'masa — null. */
@@ -4334,6 +4345,8 @@ function tolovUla(o) {
   var bir = function (e, hodisa, fn) { if (e && !e.__ul) { e.__ul = 1; e.addEventListener(hodisa, fn); } };
   bir($('#copy'), 'click', function () { nusxala(String(o.karta).replace(/\s/g, '')); });
   bir($('#copysum'), 'click', function () { nusxala(String(Math.round(Number(o.jami) || 0)), 'Summa nusxalandi'); });
+  var yana = function () { bir($('[data-clickyana]'), 'click', function () { clickYana(o); }); };
+  yana();
   // To'lov ilovasi: telefonda karta raqami avval nusxalanadi (bir zumda), qadamlar chiqadi, keyin ilova ochiladi; kompyuterda QR kod chiqadi
   Array.prototype.forEach.call(document.querySelectorAll('#tvblok [data-tolovilova]'), function (b) {
     bir(b, 'click', function () {
@@ -4343,7 +4356,7 @@ function tolovUla(o) {
       ILV.no = Number(o.no); ILV.kod = b.dataset.tolovilova;
       var z = $('#ilv'), komp = ilovaKomp();
       ILV.nus = !komp && !!o.karta && birdanNusxa(String(o.karta).replace(/\s/g, ''));      // kompyuterda raqam telefonga o'tmaydi — nusxalanmaydi
-      if (z) { z.innerHTML = ''; z.appendChild(el(ilovaIzoh(o))); if (z.scrollIntoView) z.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+      if (z) { z.innerHTML = ''; z.appendChild(el(ilovaIzoh(o))); yana(); if (z.scrollIntoView) z.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
       if (ILV.nus) toast('Karta raqami nusxalandi');
       if (!komp) openLink(u);
     });
