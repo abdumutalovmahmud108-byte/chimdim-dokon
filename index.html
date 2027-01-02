@@ -1300,6 +1300,68 @@ button.bn-s:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 @media (min-width:900px){.mqw{display:grid;grid-template-columns:repeat(2,minmax(0,460px));gap:16px;align-items:start}.mqw .box{margin-top:0}}
 @media (min-width:640px){.sv-t .str{grid-auto-columns:140px}.brg-i{flex-basis:120px}}
 @media (prefers-reduced-motion:reduce){.mq-y i,.mq-y b,.mq-b svg{transition:none}.mq-l.endi svg{animation:none}}
+/* 3.2: kalit (yoqish-o'chirish) — hamma joyda bitta ko'rinish: o'chiq holati ham aniq ko'rinadi, faqat rangga suyanmaydi */
+:root{--tg0:#7C7A68;--tg0f:#F1EDE0}
+.dark{--tg0:#8FA394;--tg0f:#0F2216}
+.tg{flex:none;position:relative;display:inline-block;width:46px;height:28px}
+.tg::before{content:"";position:absolute;inset:-9px -8px}
+.tg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;z-index:1}
+.tg i,.mn-r .tg i,.vt-r .tg i{position:absolute;inset:0;border-radius:14px;background:var(--tg0f);box-shadow:inset 0 0 0 2px var(--tg0);transition:background .2s,box-shadow .2s}
+.tg i::after,.mn-r .tg i::after,.vt-r .tg i::after{content:"";position:absolute;top:7px;left:7px;width:14px;height:14px;border-radius:50%;background:var(--tg0);box-shadow:none;transition:transform .2s,background .2s}
+.tg input:checked+i,.mn-r .tg input:checked+i,.vt-r .tg input:checked+i{background:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
+.tg input:checked+i::after,.mn-r .tg input:checked+i::after,.vt-r .tg input:checked+i::after{background:#fff;transform:translateX(18px) scale(1.43)}
+.tg input:focus-visible+i{outline:2px solid var(--gold);outline-offset:2px}
+.tg input:disabled{cursor:default}
+.tg input:disabled+i{opacity:.55}
+/* Boshqaruv → Yoqish-o'chirish */
+.kl-b{margin:0 0 12px}
+.kl-b .srch{margin:0 0 10px}
+.kl-b .chips{margin-bottom:0}
+.kl{padding:0;overflow:hidden}
+.kl>summary{display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 14px;cursor:pointer;list-style:none}
+.kl>summary::-webkit-details-marker{display:none}
+.kl>summary b{flex:1;min-width:0;font-size:15.5px}
+.kl>summary svg{flex:none;width:18px;height:18px;color:var(--muted);transition:transform .2s}
+.kl[open]>summary svg{transform:rotate(180deg)}
+.kl>summary:focus-visible{outline:2px solid var(--gold);outline-offset:-3px;border-radius:var(--r)}
+.kl-n{flex:none;font-size:12.5px;color:var(--muted)}
+.kl-n.bor{color:var(--danger);font-weight:650}
+.kl-r{display:flex;align-items:center;gap:16px;padding:12px 14px;border-top:1px solid var(--line)}
+.kl-t{flex:1;min-width:0}
+.kl-t>b{display:block;font-size:14.5px;line-height:1.35}
+.kl-t>b em{display:inline-block;margin-left:7px;vertical-align:1px;font-style:normal;font-size:11.5px;font-weight:650;line-height:1;color:var(--gold-ink);background:var(--gold-soft);border-radius:999px;padding:4px 8px}
+.kl-t>span{display:block;font-size:13px;line-height:1.4;color:var(--muted);margin-top:2px}
+.kl-i{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;font-size:13px;line-height:1.4;margin-top:4px;color:var(--ink)}
+.kl-i:empty{display:none}
+.kl-i.diq>span{color:var(--gold-ink);font-weight:600}
+.kl-i button,.kl-i a{border:0;background:none;padding:5px 0;margin:-3px 0;min-height:28px;font:inherit;font-weight:650;color:var(--green);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer}
+.dark .kl-i button,.dark .kl-i a{color:var(--ok)}
+.kl-r.och .kl-t>b,.kl-r.och .kl-i{color:var(--muted)}
+.kl-bos{text-align:center;color:var(--muted);font-size:14px;padding:28px 14px}
+/* Jadval sarlavhalari: jarayon */
+.dz-p{height:8px;border-radius:4px;background:var(--chip);overflow:hidden;margin-top:8px}
+.dz-p i{display:block;height:100%;width:0;background:var(--green);border-radius:4px;transition:width .4s}
+.dz-t{font-size:13px;line-height:1.4;margin-top:6px;color:var(--ink)}
+.dz-t.diq{color:var(--danger);font-weight:600}
+/* Ro'yxatlardagi kalit: banner, e'lon, promo kod, mahsulot */
+.kn-c{flex:1;min-width:0;display:flex;flex-direction:column}
+.kn-c+.kn-ord{margin-left:-8px}
+.kn-c .kn-rb{flex:1;padding-right:10px}
+.kn-fo{display:flex;align-items:center;gap:6px 10px;border-top:1px solid var(--line);padding:8px 12px 8px 10px;min-height:46px}
+.kn-fo .chip{flex:none;font-size:11.5px;padding:2px 8px}
+.kn-fo .kn-s{flex:1;min-width:0;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kn-th.ic svg{width:24px;height:24px;color:var(--gold-ink)}
+.kn-og{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;font-size:13px;line-height:1.4;color:var(--gold-ink);background:var(--gold-soft);border-radius:12px;padding:8px 12px;margin:0 0 10px}
+.kn-og button{border:0;background:none;padding:4px 0;font:inherit;font-weight:650;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ktg{position:relative}
+.ktg>.tg{position:absolute;right:14px}
+.ktg.pr>.tg{top:13px}
+.ktg.pr .oline{justify-content:flex-start;gap:8px;padding-right:62px;min-height:28px}
+.ktg.mh>.tg{top:50%;margin-top:-14px}
+.ktg.mh>.row{width:100%;padding-right:74px}
+/* O'chirilgan imkoniyatlar */
+.f-sev0 [data-fav],.f-sev0 [data-filtr="fav"]{display:none!important}
+.f-mav0 #thm{display:none}
 </style>
 </head>
 <body>
@@ -1579,7 +1641,10 @@ var RU = {
   "To'lanmagan": 'Не оплачен', 'Chek yuborildi': 'Чек отправлен', "To'landi": 'Оплачен', 'Topilmadi': 'Оплата не найдена',
   '⭐ Baholash': '⭐ Оценить', 'Qayta buyurtma': 'Повторить заказ', 'Savol': 'Вопрос', "Kuryerni xaritada ko'rish": 'Курьер на карте', 'Kuryer': 'Курьер', 'jonli joylashuv': 'живая геолокация',
   "Kuryer qayerdaligi bot chatidagi xaritada ko'rinib turadi.": 'Где сейчас курьер — видно на карте в чате с ботом.',
-  "Kuryer joylashuvi bot chatida ko'rinadi": 'Местоположение курьера видно в чате с ботом',
+  'Bot chati Telegram ichida ochiladi': 'Чат с ботом открывается внутри Telegram', 'Bot chatini ochish': 'Открыть чат с ботом',
+  "To'lov ilovasidagi tasdiq rasmini (skrinshot) bot chatiga yuboring. Operator tekshirgach, sizga xabar keladi.": 'Отправьте скриншот подтверждения из приложения в чат с ботом. Когда оператор проверит, вам придёт сообщение.',
+  "Buyurtmadan keyin karta chiqadi: to'lab, chekni bot chatiga yuborasiz": 'После заказа появится карта: оплатите и отправьте чек в чат с ботом', "Karta ma'lumoti": 'Данные карты',
+  "Chekni do'kon ichidan yuborish hozircha o'chirilgan. Chek rasmini bot chatiga yuboring": 'Отправка чека из магазина сейчас отключена. Отправьте фото чека в чат с ботом',
   // ulgurji ro'yxatdan o'tish
   "Do'konlar uchun": 'Для магазинов', "Ro'yxatdan o'ting — tasdiqlangach, pochkalab ulgurji narxlar ochiladi.": 'Зарегистрируйтесь — после подтверждения откроются оптовые цены за упаковку.',
   "Do'kon nomi": 'Название магазина', 'Arizani yuborish': 'Отправить заявку', 'Ariza yuborildi': 'Заявка отправлена',
@@ -2327,7 +2392,7 @@ function tizimQora() {
   return !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
 }
 function mavzuQoll() {
-  var qora = MAVZU === 'tun' || (MAVZU !== 'kun' && tizimQora());
+  var M = mavzuErkin() ? MAVZU : 'avto', qora = M === 'tun' || (M !== 'kun' && tizimQora());
   document.documentElement.classList.toggle('dark', qora);
   if (INTG) {
     try { tg.setBackgroundColor(qora ? '#0B1A0F' : '#FBF8EF'); } catch (e) {}
@@ -2367,7 +2432,7 @@ function evReja(ms) {
 }
 
 /* ---------- kuzatuv 2.0: sessiya, ekranlar, bosishlar, ko'zga ko'ringan mahsulotlar ---------- */
-var APP_V = '3.1';
+var APP_V = '3.2';
 var KUZ = { ses: '', t0: 0, ekr: '', ekrT: 0, ekrN: 0, kor: {}, korQ: [], korT: null, xato: 0, yashT: 0, io: null, b: 0 };
 function sesYangi() {
   var a = 'abcdefghijklmnopqrstuvwxyz0123456789', x = '';
@@ -2612,6 +2677,7 @@ function qoldiqYoq(p) { return p.qoldiq !== null && p.qoldiq !== undefined && p.
 function sotilmaydi(p) { return !!p.tez || qoldiqYoq(p); }
 function kutyapti(id) { return ((S.d && S.d.kutish) || []).indexOf(String(id)) >= 0; }
 function kutTugma(p) {
+  if (!funk('kutish')) return '';
   var on = kutyapti(p.id);
   return '<button type="button" class="add kut' + (on ? ' on' : '') + '" data-kut="' + esc(p.id) + '" aria-pressed="' + on + '">' + (on ? '✓ Xabar beramiz' : '🔔 Xabar bering') + '</button>';
 }
@@ -2619,7 +2685,7 @@ function kutBlok(p) {
   var on = kutyapti(p.id);
   return '<div class="kutb' + (on ? ' on' : '') + '" id="kutb">' + (on
     ? '<span>🔔 ' + (p.tez ? 'Sotuvga chiqqanda' : 'Kelganda') + ' botda xabar beramiz.</span><button type="button" class="link" data-kut="' + esc(p.id) + '">Bekor qilish</button>'
-    : '<span>' + (p.tez ? 'Bu mahsulot hali sotuvda emas.' : 'Hozircha qolmagan.') + ' Sotuvga chiqqanda xabar olish uchun pastdagi tugmani bosing.</span>') + '</div>';
+    : '<span>' + (p.tez ? 'Bu mahsulot hali sotuvda emas.' : 'Hozircha qolmagan.') + (funk('kutish') ? ' Sotuvga chiqqanda xabar olish uchun pastdagi tugmani bosing.' : '') + '</span>') + '</div>';
 }
 function rasmlarOl(p) { return p.rasmlar && p.rasmlar.length ? p.rasmlar : (p.rasm ? [p.rasm] : []); }
 function stepHtml(p, n) {
@@ -2711,7 +2777,7 @@ function eskiNusxa(matn) {
 
 /* ---------- API ---------- */
 /** Faqat o'qiydigan so'rovlar: Google vaqtincha boshqa sahifa qaytarsa yoki aloqa uzilsa, bir marta jimgina qayta so'raladi (yozadigan so'rovlar — hech qachon). */
-var API_OQISH = /^(init|orders|tolov_holat|izohlar|baholarim|chat|rasm|a_(init|stat|orders|order|products|customers|mijoz|suhbatlar|suhbat|xabarlar|xabar_holat|xabar_aud|promolar|tahlil|settings|kataloglar|kons|matn|tillar|chek))$/;
+var API_OQISH = /^(init|orders|tolov_holat|izohlar|baholarim|chat|rasm|a_(init|stat|orders|order|products|customers|mijoz|suhbatlar|suhbat|xabarlar|xabar_holat|xabar_aud|promolar|tahlil|settings|kataloglar|kons|kalitlar|matn|tillar|chek))$/;
 function apiSorov(a, p, qayta) {
   return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: a, p: p || {}, tg: tg.initData }) })
     .then(function (r) { return r.json(); })
@@ -2969,6 +3035,7 @@ function kqHtml(p, tur) {
   if (tur === 'k') return sotilmaydi(p) ? kutTugma(p) : n ? stepHtml(p, n) : '<button type="button" class="add" data-inc="' + id + '"' + (narxi(p) ? '' : ' disabled') + '>Savatga</button>';
   if (sotilmaydi(p)) {
     var on = kutyapti(p.id);
+    if (!funk('kutish')) return '';
     return '<button type="button" class="qb kut' + (on ? ' on' : '') + '" data-kut="' + id + '" aria-pressed="' + on + '" aria-label="Xabar bering: ' + esc(p.nom) + '">' + (on ? QB_OK : QB_QNG) + '</button>';
   }
   if (!narxi(p)) return '';
@@ -3109,7 +3176,7 @@ function qidiruvHtml() {
     : '<div class="h2r"><h2>' + sar + '</h2>' + tilChip() + '</div>') + '<div id="kchip">' + chiplarHtml() + '</div>';
 }
 function chiplarHtml() {
-  var all = S.d.mahsulotlar || [], tl = toifalar(), tezSoni = all.filter(function (p) { return p.tez; }).length, favSoni = all.filter(function (p) { return favBor(p.id); }).length;
+  var all = S.d.mahsulotlar || [], tl = toifalar(), tezSoni = all.filter(function (p) { return p.tez; }).length, favSoni = funk('sevimli') ? all.filter(function (p) { return favBor(p.id); }).length : 0;
   if (tl.length < 2 && !favSoni && !tezSoni) return '';
   var chip = function (k, t) { return '<button type="button" class="chipbtn" data-filtr="' + esc(k) + '" aria-pressed="' + (S.filtr === k) + '">' + t + '</button>'; };
   return '<div class="chips" role="group" aria-label="Bo\'limlar">' + chip('', 'Hammasi') + (tl.length > 1 ? tl.map(function (t) { return chip(t, esc(t)); }).join('') : '') +
@@ -3119,7 +3186,7 @@ function chiplarHtml() {
 function filtrTekshir() {
   var f = S.filtr;
   if (!f) return;
-  if (f === 'fav' ? !FAV.length : f === 'tez' ? !(S.d.mahsulotlar || []).some(function (p) { return p.tez; }) : toifalar().indexOf(f) < 0) S.filtr = '';
+  if (f === 'fav' ? !FAV.length || !funk('sevimli') : f === 'tez' ? !(S.d.mahsulotlar || []).some(function (p) { return p.tez; }) : toifalar().indexOf(f) < 0) S.filtr = '';
 }
 /** Qidiruv qatoridan pastdagi qism. Bo'lim tanlansa yoki qidirilsa bloklar yashirinadi — faqat topilgan mahsulotlar. */
 function katalogPast() {
@@ -3282,7 +3349,7 @@ function maqsadlar(s) {
   if (q.k) l.push({ k: 'mq', n: n, t: q.k[0], p: n / q.k[0], m: q.b ? 'Sizda ' + foizM(q.b[1]) + ' chegirma. Yana ' + (q.k[0] - n) + ' ta olsangiz, ' + foizM(q.k[1]) + ' bo\'ladi'
     : 'Yana ' + (q.k[0] - n) + ' ta olsangiz, hammasi ' + foizM(q.k[1]) + ' arzon bo\'ladi' });
   else if (q.b) l.push({ k: 'mq', ok: 1, m: 'Sizda ' + foizM(q.b[1]) + ' chegirma' });
-  if (y && y.bepul && y.narx !== 0 && (!S.form.yet || S.form.yet === 'kuryer'))
+  if (funk('chiziq') && y && y.bepul && y.narx !== 0 && (!S.form.yet || S.form.yet === 'kuryer'))
     l.push(kam ? { k: 'yet', p: s.sum / y.bepul, m: 'Toshkentda bepul yetkazishgacha yana ' + narxB(kam) } : { k: 'yet', ok: 1, m: 'Toshkentda yetkazish bepul' });
   return l;
 }
@@ -3315,7 +3382,7 @@ function maqsadYangila(s) {
 function maqsadAyt(eski, yangi) {
   var a = mqQator(eski.pochka).b, b = mqQator(yangi.pochka).b, m = '';
   if (b && (!a || b[1] > a[1])) m = 'Hammasiga ' + foizM(b[1]) + ' chegirma qo\'llandi';
-  else if (yetKam(eski.sum) && !yetKam(yangi.sum) && !minXato(yangi) && (!S.form.yet || S.form.yet === 'kuryer')) m = 'Toshkentda yetkazish bepul bo\'ldi';
+  else if (funk('chiziq') && yetKam(eski.sum) && !yetKam(yangi.sum) && !minXato(yangi) && (!S.form.yet || S.form.yet === 'kuryer')) m = 'Toshkentda yetkazish bepul bo\'ldi';
   if (m) { haptic('ok'); toast('🎁 ' + m); }
   return !!m;
 }
@@ -3392,7 +3459,7 @@ function toastYop() { $('#toast').classList.remove('on', 'tq'); TQ = null; }
 /* ---- mahsulot sahifasi ---- */
 function pgYetHtml() {
   var y = kuryerOl();
-  if (!y) return '';
+  if (!y || !funk('yetqator')) return '';
   if (y.narx === 0 || (y.bepul && !yetKam(savat().sum))) return '<span>Toshkentda yetkazish bepul</span>';
   return '<span>Toshkentda yetkazish ' + (y.narx === null || y.narx === undefined ? 'narxini operator aytadi' : narxB(y.narx)) + '</span>' + (y.bepul ? '<span>' + narxB(y.bepul) + 'dan oshsa bepul</span>' : '');
 }
@@ -3414,7 +3481,7 @@ function brgOl(p) {
 }
 function brgYangi(p) { var c = cart(); return [p].concat(brgOl(p)).filter(function (x) { return !c[String(x.id)] && !S.brg.off[String(x.id)]; }); }
 function brgHtml(p) {
-  if (!funk('taklif') || !sotiladi(p)) return '';
+  if (!funk('birga') || !sotiladi(p)) return '';
   var l = brgOl(p), c = cart();
   if (!l.length) return '';
   var y = brgYangi(p), sum = y.reduce(function (t, x) { return t + narxi(x); }, 0), q = mqQator(soni() + y.length).b, ch = q ? sum - Math.round(sum * q[1] / 100) : sum;
@@ -3466,7 +3533,7 @@ function promolarQoy(r) { if (Array.isArray(r)) AD.promolar = r; else { AD.promo
 function mqKarta() {
   var m = AD.mq;
   if (!m) return '';
-  return '<section class="box kn mqk"><div class="kn-h"><h3>🎁 Ko\'proq olsa arzonroq</h3><span class="chip' + (m.on ? ' ok' : '') + '">' + (m.on ? 'Yoqilgan' : 'O\'chiq') + '</span></div><p class="kn-d">' +
+  return '<section class="box kn mqk"><div class="kn-h"><h3>🎁 Ko\'proq olsa arzonroq</h3>' + (isAdmin() ? klTg('data-mqf="1"', m.on, 'Ko\'proq olsa arzonroq') : '<span class="chip' + (m.on ? ' ok' : '') + '">' + (m.on ? 'Yoqilgan' : 'O\'chiq') + '</span>') + '</div><p class="kn-d">' +
     (m.on ? m.t.map(mqNom).join(' · ') + '. Savatdagi hamma banka birga sanaladi.' : 'Savatda banka ko\'paysa, hammasiga chegirma beriladi. Mijozni bitta o\'rniga uch-to\'rtta olishga undaydi.') + '</p>' +
     (isAdmin() ? '<button type="button" class="btn wide sec" data-go="ahajm">' + (m.t.length ? 'O\'zgartirish' : 'Sozlash') + '</button>' : '') + '</section>';
 }
@@ -3576,7 +3643,7 @@ function mahsulotView() {
   var ox = all.filter(function (x) { return x.id !== p.id && p.toifa && x.toifa === p.toifa; });
   var shu = ox.length > 0;
   if (ox.length < 3) ox = ox.concat(all.filter(function (x) { return x.id !== p.id && ox.indexOf(x) < 0; }));
-  ox = ox.slice(0, 8);
+  ox = funk('oxshash') ? ox.slice(0, 8) : [];
   if (ox.length) h += '<section class="pg-sec flat" data-b="oxshash"><h3>' + (shu ? 'Sizga yoqishi mumkin' : 'Boshqa mahsulotlar') + '</h3><div class="rel str" data-str="oxshash">' + ox.map(function (x) { return kartaHtml(x, 'm'); }).join('') + '</div></section>';
   h += '</div></div>';
   m.innerHTML = h;
@@ -3589,7 +3656,7 @@ function mahsulotCta(p) {
   p = p || mahsulotTop(S.pid);
   if (!p || S.view !== 'mahsulot' || ZM.ochiq) return;
   if (sotilmaydi(p)) {
-    if (kutyapti(p.id)) cta('');
+    if (kutyapti(p.id) || !funk('kutish')) cta('');
     else cta(p.tez ? '🔔 Sotuvga chiqqanda xabar bering' : '🔔 Kelganda xabar bering', function () { kutAlmash(p.id); });
     return;
   }
@@ -3959,7 +4026,7 @@ function checkout() {
   h += '<fieldset><legend>To\'lov</legend><div class="opts">';
   if (!d.tolov.length) h += '<p class="warn">To\'lov usullari hali sozlanmagan.</p>';
   d.tolov.forEach(function (t) {
-    var sub = { naqd: 'Mahsulotni olganda to\'laysiz', karta: 'Buyurtmadan keyin karta chiqadi: to\'lab, chekni shu yerda yuborasiz', click: 'Hozir Telegram ichida to\'lanadi', payme: 'Hozir Telegram ichida to\'lanadi' }[t.kod] || '';
+    var sub = { naqd: 'Mahsulotni olganda to\'laysiz', karta: funk('chek') ? 'Buyurtmadan keyin karta chiqadi: to\'lab, chekni shu yerda yuborasiz' : 'Buyurtmadan keyin karta chiqadi: to\'lab, chekni bot chatiga yuborasiz', click: 'Hozir Telegram ichida to\'lanadi', payme: 'Hozir Telegram ichida to\'lanadi' }[t.kod] || '';
     var il = t.kod !== 'karta' ? '' : (/^https:\/\//.test(t.paymeH) ? ilovaBelgi('payme') : '') + (/^https:\/\//.test(t.clickH) ? ilovaBelgi('click') : '');
     h += '<label class="opt' + (f.tolov === t.kod ? ' on' : '') + '"><input type="radio" name="tolov" value="' + t.kod + '"' + (f.tolov === t.kod ? ' checked' : '') + '><span class="ot">' + (il ? '<span class="ot-q"><b>' + esc(t.nom) + '</b><span class="ot-b" aria-hidden="true">' + il + '</span></span>' : '<b>' + esc(t.nom) + '</b>') + '<span>' + sub + '</span></span></label>';
   });
@@ -4465,7 +4532,7 @@ function tolovBlok(o) {
   if (o.holat === 'Bekor qilindi') return '<div class="pay tv" id="tvblok" data-th="bek">' + tolovBosh('', '✕', 'Buyurtma bekor qilingan', 'To\'lash shart emas.') + '</div>';
   if (th === TH.CHEK) {
     return '<div class="pay tv" id="tvblok" data-th="chek">' + tolovBosh('kut', TV_CHEK, 'Chek yuborildi — tekshirilmoqda', 'Operator pul tushganini tekshirgach, shu yerda va botda xabar beramiz. Qayta to\'lash shart emas.') +
-      '<details class="tv-d"' + (TV.no === o.no && (TV.fayl || TV.xato || TV.band) ? ' open' : '') + '><summary>Karta ma\'lumoti va boshqa chek yuborish</summary>' + tolovQadam(o) + '</details></div>';
+      '<details class="tv-d"' + (TV.no === o.no && (TV.fayl || TV.xato || TV.band) ? ' open' : '') + '><summary>' + (funk('chek') ? 'Karta ma\'lumoti va boshqa chek yuborish' : 'Karta ma\'lumoti') + '</summary>' + tolovQadam(o) + '</details></div>';
   }
   return '<div class="pay tv" id="tvblok" data-th="' + (th === TH.TOP ? 'top' : 'yoq') + '">' +
     (th === TH.TOP ? tolovBosh('bad', '!', 'To\'lov topilmadi', 'Operator bu to\'lovni topa olmadi. Summa va karta raqamini tekshirib, chekni qayta yuboring yoki operatorga yozing.') +
@@ -4627,6 +4694,7 @@ function qrSvg(matn) {
 }
 /** Chek qismi: tanlash → ko'rib olish → yuborish. */
 function tolovChekHtml(o) {
+  if (!funk('chek')) return chekBotga();
   var shu = TV.no === o.no, f = shu ? TV.fayl : null, band = shu && TV.band, xato = shu ? TV.xato : '';
   var inp = '<input type="file" id="tvfile" class="tv-f" accept="image/*,application/pdf" tabindex="-1" aria-hidden="true">';
   var xh = xato ? '<p class="warn" role="alert">' + esc(xato) + '</p>' : '';
@@ -4871,7 +4939,7 @@ function qaytaBuyurtma(no) {
 }
 /** Kuryerning jonli xaritasi bot chatida: chatni ochib, do'konni yopamiz. */
 function chatgaQayt() {
-  if (!INTG) { toast('Kuryer joylashuvi bot chatida ko\'rinadi'); return; }
+  if (!INTG) { toast('Bot chati Telegram ichida ochiladi'); return; }
   var u = S.d.bot && S.d.bot.username;
   try { if (u && tg.openTelegramLink) tg.openTelegramLink('https://t.me/' + u); } catch (e) {}
   setTimeout(function () { try { tg.close(); } catch (e) {} }, 350);
@@ -5080,7 +5148,7 @@ function adminSanoq() {
 }
 function adminPane(tab) {
   return ({ stat: aStatView, tahlil: aTahlilView, orders: aOrdersView, suhbat: aSuhbatlarView, products: aProductsView, customers: aCustomersView, xabar: aXabarlarView,
-    katalog: aKatalogTab, promo: aPromoView, kons: aKonsView, settings: aSettingsView })[tab];
+    katalog: aKatalogTab, promo: aPromoView, kons: aKonsView, kalit: aKalitView, settings: aSettingsView })[tab];
 }
 /** Bo'limni almashtirish: qator joyida qoladi, tanlangan tugma ko'rinadi, yangi bo'lim boshidan ochiladi. */
 function adminTab(tab) {
@@ -5109,7 +5177,7 @@ function adminView() {
   var tabs = [['stat', 'Statistika'], ['tahlil', 'Tahlil'], ['orders', 'Buyurtmalar'], ['suhbat', 'Suhbatlar'], ['products', 'Mahsulotlar'], ['customers', 'Mijozlar']];
   if (isAdmin()) tabs.push(['xabar', 'Xabarlar'], ['katalog', 'Katalog']);
   tabs.push(['promo', 'Promo kodlar']);
-  if (isAdmin()) tabs.push(['kons', 'Konstruktor'], ['settings', 'Sozlamalar']);
+  if (isAdmin()) tabs.push(['kons', 'Konstruktor'], ['kalit', 'Yoqish-o\'chirish'], ['settings', 'Sozlamalar']);
   if (!tabs.some(function (t) { return t[0] === AD.tab; })) AD.tab = 'stat';
   var meta = AD.meta || {};
   m.innerHTML = '<div class="adh"><h2>Boshqaruv</h2><button type="button" class="adk" data-pkoch="1">' + KOMP_IC + 'Kompyuterda ochish</button></div><div class="chips atabs" role="tablist" aria-label="Boshqaruv bo\'limlari">' + tabs.map(function (t) {
@@ -5296,12 +5364,12 @@ function aPromoView() {
   if (!AD.promolar.length) h += '<div class="empty">Hali promo kod yo\'q.</div>';
   else h += '<div class="list">' + AD.promolar.map(function (x) {
     var hl = promoHolat(x);
-    return '<button type="button" class="order obtn prm" data-pedit="' + esc(x.kod) + '"' + (isAdmin() ? '' : ' disabled') + '>' +
+    return '<div class="ktg pr"><button type="button" class="order obtn prm" data-pedit="' + esc(x.kod) + '"' + (isAdmin() ? '' : ' disabled') + '>' +
       '<div class="oline"><b>' + esc(x.kod) + '</b><span class="chip ' + hl[1] + '">' + hl[0] + '</span></div>' +
       '<div class="sub">' + esc(x.tavsif || x.matn) + '</div>' +
       '<div class="sub">' + (x.ochiq ? '👁 Ochiq' : '🔒 Yashirin') + ' · ' + esc(KIMGA_NOM[x.kimga] || 'Hammaga') + (x.mijoz ? ' · faqat ID ' + esc(x.mijoz) : '') +
       (x.tug ? ' · ' + esc(sanaUz(x.tug)) + ' gacha' : '') + '</div>' +
-      '<div class="sub">Ishlatildi: <b>' + (x.ishl || 0) + (x.limit ? ' / ' + x.limit : '') + '</b> · chegirma ' + pul(x.jcheg || 0) + ' ' + v() + '</div></button>';
+      '<div class="sub">Ishlatildi: <b>' + (x.ishl || 0) + (x.limit ? ' / ' + x.limit : '') + '</b> · chegirma ' + pul(x.jcheg || 0) + ' ' + v() + '</div></button>' + (isAdmin() ? klTg('data-faol="promo:' + esc(x.kod) + '"', x.faol, x.kod) : '') + '</div>';
   }).join('') + '</div>';
   p.innerHTML = h;
 }
@@ -5563,10 +5631,10 @@ function aProductsView() {
   }
   p.innerHTML = (isAdmin() ? '<div class="acts kt-ma"><button type="button" class="btn" data-aedit="new">+ Yangi mahsulot</button><button type="button" class="btn sec" data-ktyangi="1">📕 Katalog (PDF / PNG)</button></div>' : '<p class="muted small">Narx va mahsulotlarni admin o\'zgartiradi.</p>') +
     '<div class="list">' + AD.products.map(function (x) {
-      return '<button type="button" class="row prow" data-aedit="' + esc(x.id) + '"' + (isAdmin() ? '' : ' disabled') + '><div class="mini">' + rasm(x, true) + '</div><div class="rt">' +
+      return '<div class="ktg mh"><button type="button" class="row prow" data-aedit="' + esc(x.id) + '"' + (isAdmin() ? '' : ' disabled') + '><div class="mini">' + rasm(x, true) + '</div><div class="rt">' +
         '<div class="name">' + esc(x.nom) + (holatOl(x) === 'tez' ? ' <span class="chip">tez kunda</span>' : holatOl(x) === 'yoq' ? ' <span class="chip bad">yashirin</span>' : '') + '</div>' +
         '<div class="sub">' + esc(x.hajm) + (x.qoldiq !== null && x.qoldiq !== undefined ? ' · qoldiq ' + x.qoldiq : '') + (x.belgi ? ' · ' + esc(x.belgi) : '') + (x.kut ? ' · 🔔 ' + x.kut + ' kishi kutmoqda' : '') + '</div>' +
-        '<div class="sub"><b>' + (x.narx ? pul(x.narx) + ' ' + v() : 'Narx kiritilmagan') + '</b> · ulgurji ' + (x.unarx ? pul(x.unarx) : 'kiritilmagan') + '</div></div></button>';
+        '<div class="sub"><b>' + (x.narx ? pul(x.narx) + ' ' + v() : 'Narx kiritilmagan') + '</b> · ulgurji ' + (x.unarx ? pul(x.unarx) : 'kiritilmagan') + '</div></div></button>' + (isAdmin() ? klTg('data-mfaol="' + esc(x.id) + '"', holatOl(x) !== 'yoq', x.nom + ': do\'konda ko\'rinadi') : '') + '</div>';
     }).join('') + '</div>';
 }
 function holatOl(x) { return x.holat || (x.faol === false ? 'yoq' : 'ha'); }
@@ -5750,7 +5818,8 @@ function saveSettings() {
   var data = {};
   Array.prototype.forEach.call(document.querySelectorAll('[data-sk]'), function (i) {
     if (i.type !== 'checkbox' && HAVOLA_KIM[i.dataset.sk]) i.value = havolaAjrat(i.dataset.sk, i.value);
-    data[i.dataset.sk] = i.type === 'checkbox' ? (i.checked ? 'Ha' : "Yo'q") : i.value.trim();
+    var k = i.dataset.sk, x = i.type === 'checkbox' ? (i.checked ? 'Ha' : "Yo'q") : i.value.trim(), a = AD.settings.qiymat[k];
+    if (x !== (i.type === 'checkbox' ? (/^(ha|yes|true|1)$/i.test(a) ? 'Ha' : "Yo'q") : String(a === null || a === undefined ? '' : a).trim())) data[k] = x;
   });
   S.busy = true; ctaBand(true, 'Saqlanmoqda…');
   var tugadi = function () { S.busy = false; ctaBand(false); };
@@ -6215,7 +6284,7 @@ function demoAdminApi(a, p) {
     if (yangi) o.holat = yangi; else if (p.amal === 'tol') o.tholat = "To'landi"; else if (p.amal === 'ntol') o.tholat = 'Topilmadi';
     return { javob: yangi || (p.amal === 'tol' ? "To'landi" : 'Topilmadi deb belgilandi'), buyurtma: o };
   }
-  if (a === 'a_products') return DEMO_D.mahsulotlar.map(function (x, i) { return Object.assign({ faol: true, holat: x.tez ? 'tez' : 'ha', kut: x.tez ? 3 : 0, tartib: i + 1, qoldiq: null, tavsif: '' }, x); });
+  if (a === 'a_products') return DEMO_D.mahsulotlar.map(function (x, i) { return Object.assign({ faol: !x.yash, holat: x.yash ? 'yoq' : x.tez ? 'tez' : 'ha', kut: x.tez ? 3 : 0, tartib: i + 1, qoldiq: null, tavsif: '' }, x); });
   if (a === 'a_product') {
     var vv = p.v, n = function (s) { return s === '' ? null : Number(String(s).replace(/\s/g, '')); };
     if (n(vv.narx) === 0 || n(vv.unarx) === 0) throw new Error("Narx 0 bo'lmaydi: noma'lum bo'lsa bo'sh qoldiring");
@@ -7906,6 +7975,9 @@ function funkQoll() {
   b.classList.toggle('f-promo0', !funk('promo'));
   b.classList.toggle('f-suhbat0', !funk('suhbat'));
   b.classList.toggle('f-ulg0', !funk('ulgurji'));
+  b.classList.toggle('f-sev0', !funk('sevimli'));
+  b.classList.toggle('f-mav0', !mavzuErkin());
+  mavzuQoll();
   if (!funk('promo')) { S.promoKut = ''; S.promo = null; }
   if (S.d && S.d.rejimlar && S.d.rejimlar.indexOf(S.rejim) < 0) S.rejim = 'chakana';
 }
@@ -8171,17 +8243,329 @@ function knBnTh(b) {
   }
   return '<span class="kn-th">' + bnShablon({ id: 'th' + b.id, sar: b.sar, fon: b.fon, h: b.htur && b.htur !== 'yoq' ? { tur: b.htur, qiy: b.hav } : null }) + '</span>';
 }
-var FUNK_UI = [
-  ['izohlar', 'Izohlar va baholar', 'Mahsulot sahifasidagi izohlar va yulduzlar, yetkazilgandan keyin baho so\'rash'],
-  ['ulashish', 'Ulashish', '«Do\'stlarga ulashing» tugmalari va havolani nusxalash'],
-  ['promo', 'Promo kodlar', 'Savatdagi promo kod, «🎁 Aksiya» va promo bannerlar'],
-  ['suhbat', 'Do\'kondagi suhbat', '«Operator bilan suhbat» va «Savol berish». O\'chirilsa ham botga yozilgan xabarlar guruhga keladi'],
-  ['ulgurji', 'Ulgurji savdo', 'Do\'konlar uchun narxlar, ro\'yxatdan o\'tish va botdagi «Ulgurji» tugmasi'],
-  ['taklif', 'Qo\'shimcha takliflar', 'Savatda «Savatga qo\'shib oling», mahsulot sahifasida «Birga oling»']
+/* =====================================================================
+ *  3.2 Boshqaruv → Yoqish-o'chirish: hamma imkoniyatlarning kaliti bitta joyda. Kalit o'zgarsa darrov saqlanadi.
+ *  Yangi imkoniyat qo'shilsa, kaliti shu ro'yxatga ham yoziladi. y: 1 — «Yangi» belgisi (keyingi versiyada eskisidan olinadi).
+ * ===================================================================== */
+/** [guruh, nomi, [[kalit, nomi, nima qilishi, { y: yangi, j: sozlash joyi }], ...]]. Tartib — do'konda yuqoridan pastga. */
+var KL = [
+  ['bosh', 'Bosh sahifa', [
+    ['v_elon', "E'lon yozuvi", "Do'kon tepasidagi qisqa yozuv", { j: 'kons' }],
+    ['oyna', "E'lon oynasi", "Do'kon ochilganda bir marta chiqadigan oyna", { y: 1, j: 'kons' }],
+    ['v_banner', 'Bannerlar', "Aylanib turadigan rasmlar", { j: 'kons' }],
+    ['v_takror', 'Oxirgi buyurtma', "Oldin xarid qilgan mijoz buyurtmasini bir bosishda takrorlaydi"],
+    ['v_aksiya', 'Aksiya', "Ochiq promo kodlar va «Ko'proq olsa arzonroq» qatori", { j: 'promo' }],
+    ['v_olgan', 'Siz olganlar', "Mijoz oldin olgan mahsulotlar"],
+    ['v_top', "Ko'p sotilgan", "Oxirgi 90 kunda eng ko'p olingan mahsulotlar"],
+    ['v_yangi', 'Yangi kelganlar', "«Yangi» belgisi bor mahsulotlar"],
+    ['sevimli', 'Sevimlilar', "Yurakcha tugmasi va saqlangan mahsulotlar ro'yxati", { y: 1 }],
+    ['mavzu', "Kun va tun ko'rinishi", "Tepadagi tugma. O'chirilsa, do'kon telefonning o'z ko'rinishiga moslashadi", { y: 1 }]
+  ]],
+  ['mah', 'Mahsulot sahifasi', [
+    ['sotildi', 'Nechta sotilgani', "«Oxirgi 30 kunda 12 ta sotildi» yozuvi", { y: 1 }],
+    ['yetqator', 'Yetkazish narxi', "Narx ostida: kuryer qancha turadi va qanchadan oshsa bepul", { y: 1, j: 'settings' }],
+    ['birga', 'Birga oling', "Shu mahsulotga qo'shib olinadigan yana ikkitasi", { y: 1 }],
+    ['izohlar', 'Izohlar va baholar', "Yulduzlar va mijozlar yozgan izohlar"],
+    ['ulashish', 'Ulashish', "«Do'stlarga ulashing» tugmalari va havolani nusxalash"],
+    ['oxshash', "O'xshash mahsulotlar", "Sahifa pastidagi «Sizga yoqishi mumkin» qatori", { y: 1 }],
+    ['kutish', '«Xabar bering» tugmasi', "Tez kunda chiqadigan yoki tugagan mahsulotda. Sotuvga chiqsa, bot mijozga o'zi yozadi", { y: 1 }]
+  ]],
+  ['savat', 'Savat va chegirma', [
+    ['chiziq', "Bepul yetkazish chizig'i", "Savatda bepul yetkazishgacha qancha qolganini ko'rsatadi", { y: 1, j: 'settings' }],
+    ['taklif', "Savatga qo'shib oling", "Savat ostida tavsiya qilinadigan mahsulotlar"],
+    ['miqdor', "Ko'proq olsa arzonroq", "Savatda banka ko'paysa, hammasiga chegirma", { j: 'promo' }],
+    ['promo', 'Promo kodlar', "Savatdagi promo kod va promo bannerlar", { j: 'promo' }],
+    ['ulgurji', 'Ulgurji savdo', "Do'konlar uchun narxlar, ro'yxatdan o'tish va botdagi «Ulgurji» tugmasi", { j: 'settings' }]
+  ]],
+  ['yet', 'Yetkazish', [
+    ['kuryer', 'Kuryer (Toshkent)', "Manzilga yetkazib berish", { j: 'settings' }],
+    ['olib', "O'zi olib ketish", "Mijoz o'zi kelib oladi", { j: 'settings' }],
+    ['viloyat', 'Viloyatlarga yuborish', "Pochta yoki BTS orqali", { j: 'settings' }],
+    ['jonli', 'Kuryer xaritada', "Mijoz kuryer qayerdaligini jonli ko'radi", { y: 1 }]
+  ]],
+  ['tolov', "To'lov", [
+    ['naqd', 'Naqd', "Mahsulotni olganda to'lash"],
+    ['karta', "Kartaga o'tkazma", "Karta raqami buyurtmadan keyin chiqadi", { j: 'settings' }],
+    ['payme_t', 'Payme tugmasi', "To'lov sahifasida Payme ilovasini ochadi", { y: 1, j: 'settings' }],
+    ['click_t', 'Click tugmasi', "To'lov sahifasida Click ilovasini ochadi", { y: 1, j: 'settings' }],
+    ['chek', "Chekni do'kondan yuborish", "O'chirilsa, mijoz chekni bot chatiga yuboradi", { y: 1 }],
+    ['click', 'Click (bot orqali)', "Telegram ichida to'lash"],
+    ['payme', 'Payme (bot orqali)', "Telegram ichida to'lash"]
+  ]],
+  ['bot', 'Bot va guruh', [
+    ['suhbat', "Do'kondagi suhbat", "«Operator bilan suhbat» va «Savol berish». Botga yozilgan xabarlar baribir guruhga keladi"],
+    ['avtojavob', 'Avtomatik javob', "«Buyurtmam qayerda?» degan savolga bot o'zi javob beradi", { y: 1 }],
+    ['baho', "Baho so'rash", "Buyurtma yetkazilgach, bot mijozdan baho so'raydi", { y: 1 }],
+    ['kollaj', 'Guruhda rasmlar', "Yangi buyurtma xabarida mahsulotlar rasmi", { y: 1 }]
+  ]],
+  ['til', 'Tillar', [
+    ['til_kir', 'Kirill yozuvi', "Do'kon va bot kirill alifbosida"],
+    ['til_ru', 'Rus tili', "Do'kon va bot ruscha", { j: '@atarjima' }],
+    ['til_avto', "Tilni o'zi aniqlash", "Yangi mijozga Telegram'idagi tilga qarab ko'rsatiladi"],
+    ['til_tarjima', 'Avto-tarjima', "Siz yozgan yangi matnlar ruschaga o'zi o'giriladi"]
+  ]],
+  ['hisob', 'Hisob va tezlik', [
+    ['kuz', 'Kirish va bosishlarni yozish', "Kim qachon kirgani va nimani bosgani jadvalga yoziladi"],
+    ['tez', "Do'konni tez ochish", "Do'kon tayyor nusxadan ochiladi"]
+  ]],
+  ['jadval', 'Google Sheets bazasi', [
+    ['dizayn', 'Jadval sarlavhalari', "Har varaq tepasida uning nomi va nimaligi, rangli ustunlar va «Mundarija» sahifasi. Ma'lumotlar o'zgarmaydi", { y: 1 }]
+  ]]
 ];
+/** O'chirishdan oldin nima bo'lishi aytiladi. */
+var KL_SAVOL = {
+  promo: "Promo kodlar o'chirilsa, savatdagi promo kod va aksiyalar ishlamaydi.",
+  ulgurji: "Ulgurji savdo o'chirilsa, tasdiqlangan do'konlar ham faqat chakana narxni ko'radi va yangi do'konlar ro'yxatdan o'ta olmaydi.",
+  kuryer: "Mijoz buyurtmada kuryerni tanlay olmay qoladi.", olib: "Mijoz buyurtmada «O'zi olib ketadi»ni tanlay olmay qoladi.", viloyat: "Viloyatdagi mijozlar buyurtma bera olmay qoladi.",
+  naqd: "Mijoz naqd to'lashni tanlay olmay qoladi.", karta: "Mijoz kartaga o'tkazishni tanlay olmay qoladi.",
+  jonli: "Hozir yo'lda bo'lgan kuryerlarning xaritasi ham mijozlarda to'xtaydi.",
+  til_kir: "Kirillni tanlagan mijozlar lotincha ko'radi.", til_ru: "Ruschani tanlagan mijozlar o'zbekcha ko'radi.",
+  kuz: "Kim kirgani va nimani bosgani yozilmay qoladi. O'tib ketgan kunlarni keyin tiklab bo'lmaydi.",
+  tez: "Do'kon har safar jadvaldan o'qiydi va sekinroq ochiladi."
+};
+/** f — saralash ('' | yangi | ochiq), q — qidiruv, o — ochiq guruhlar, n — saqlanayotgan kalitlar soni, p — ularning navbati, dz — jadval dizayni jarayoni. */
+var KLS = { f: '', q: '', o: { bosh: 1 }, n: 0, p: Promise.resolve(), t: 0, dz: null };
+var KL_OCH = SVG0 + '<path d="m6 9.5 6 6 6-6"/></svg>';
+function klBor(k) { var b = (AD.kl && AD.kl.b) || {}; return k === 'click' || k === 'payme' ? !!b[k] : true; }      // bot orqali to'lov — faqat tokeni bo'lsa
+function klOn(k) { return k === 'dizayn' ? !!AD.kl.d.on : !!AD.kl.f[k]; }
+function klHamma() { var l = []; KL.forEach(function (g) { g[2].forEach(function (x) { if (klBor(x[0])) l.push(x); }); }); return l; }
+function klTop(k) { return klHamma().filter(function (x) { return x[0] === k; })[0]; }
+/** Kalit (o'ng-chap suriladigan). atr — bosilganda nima bo'lishini bildiruvchi belgi. */
+function klTg(atr, on, nom) { return '<label class="tg"><input type="checkbox" role="switch" ' + atr + (on ? ' checked' : '') + ' aria-label="' + esc(nom) + '"><i></i></label>'; }
+var klInit = debounce(function () { refreshInit(); }, 1200);      // ketma-ket bosilsa, do'kon ma'lumoti oxirida bir marta yangilanadi
+
+function aKalitView() {
+  var p = $('#apane');
+  if (!p) return;
+  if (!AD.kl) { yukla(p); klOl(); return; }
+  p.innerHTML = '<div class="kl-b"><label class="srch">' + SEARCH_IC + '<input id="klq" type="search" placeholder="Qidirish: masalan, baho" autocomplete="off" enterkeyhint="search" value="' + esc(KLS.q) + '" aria-label="Imkoniyat qidirish"></label><div class="chips wrap" id="klf"></div></div><div id="klw" class="kl-w"></div>';
+  klChiz();
+  $('#klq').addEventListener('input', function (e) { KLS.q = e.target.value; klRoyxat(); });
+  p.querySelector('#klf').addEventListener('click', function (e) { var b = e.target.closest('[data-klf]'); if (b) { KLS.f = b.dataset.klf; haptic(); klChiz(); } });
+  var w = $('#klw');
+  w.addEventListener('change', function (e) { if (e.target.dataset.klk) klBos(e.target); });
+  w.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-klj],[data-dz]');
+    if (!b) return;
+    if (b.dataset.klj) { if (b.dataset.klj.charAt(0) === '@') go(b.dataset.klj.slice(1)); else adminTab(b.dataset.klj); }
+    else dzYur(b.dataset.dz === '1');
+  });
+  w.addEventListener('toggle', function (e) { var g = e.target.dataset && e.target.dataset.klg; if (g && !klSaralangan()) KLS.o[g] = e.target.open ? 1 : 0; }, true);
+  if (Date.now() - KLS.t > 1500) klOl();                            // boshqa bo'limda yoki boshqa qurilmada o'zgargan bo'lishi mumkin
+}
+function klOl() {
+  api('a_kalitlar', {}, !!AD.kl).then(function (r) {
+    if (KLS.n || KLS.dz) return;                                     // saqlash ketyapti: eski holat ustiga yozilmasin
+    var bor = !!AD.kl;
+    AD.kl = r; KLS.t = Date.now();
+    if (S.view !== 'admin' || AD.tab !== 'kalit') return;
+    if (bor) klJoyida(); else aKalitView();
+  }).catch(function (e) { if (!AD.kl && S.view === 'admin' && AD.tab === 'kalit') xatoKor($('#apane'), e); });
+}
+function klSaralangan() { return !!(KLS.f || KLS.q.trim()); }
+function klMos(g, x) { return klBor(x[0]) && (KLS.f !== 'yangi' || (x[3] || {}).y) && (KLS.f !== 'ochiq' || !klOn(x[0])) && ktMos([x[1], x[2], g[1]].join(' '), KLS.q); }
+function klChiz() {
+  var l = klHamma(), b = function (k, t, n) { return '<button type="button" class="chipbtn" data-klf="' + k + '" aria-pressed="' + (KLS.f === k) + '">' + t + ' · <span>' + n + '</span></button>'; };
+  $('#klf').innerHTML = b('', 'Hammasi', l.length) + b('yangi', 'Yangi', l.filter(function (x) { return (x[3] || {}).y; }).length) + b('ochiq', "O'chirilgan", l.filter(function (x) { return !klOn(x[0]); }).length);
+  klRoyxat();
+}
+function klRoyxat() {
+  var w = $('#klw'), sar = klSaralangan();
+  if (!w) return;
+  var h = KL.map(function (g) {
+    var l = g[2].filter(function (x) { return klMos(g, x); });
+    return l.length ? '<details class="box kl" data-klg="' + g[0] + '"' + (sar || KLS.o[g[0]] || klKeng() ? ' open' : '') + '><summary' + (klKeng() ? ' tabindex="-1"' : '') + '><b>' + g[1] + '</b><span class="kl-n" data-kln="' + g[0] + '"></span>' + KL_OCH + '</summary>' + l.map(klQator).join('') + '</details>' : '';
+  }).join('');
+  w.innerHTML = h || '<div class="box kl-bos">' + (KLS.q.trim() ? 'Bunday imkoniyat topilmadi.' : KLS.f === 'ochiq' ? "Hammasi yoqilgan, o'chirilgani yo'q." : '') + '</div>';
+  klSanoq();
+}
+/** Guruhlar doim ochiq turadimi (kompyuter panelida — ha). */
+function klKeng() { return false; }
+function klQator(x) {
+  var k = x[0], on = klOn(k), i = klIzoh(x);
+  return '<div class="kl-r' + (on ? '' : ' och') + '" data-klr="' + k + '"><div class="kl-t"><b>' + x[1] + ((x[3] || {}).y ? '<em>Yangi</em>' : '') + '</b><span>' + x[2] + '</span><div class="kl-i' + (KL_DIQ.test(i) ? ' diq' : '') + '">' + i + '</div></div>' + klTg('data-klk="' + k + '"', on, x[1]) + '</div>';
+}
+var KL_DIQ = /yozilmagan|to'xtagan/i;                       // yoqilgan, lekin nimadir yetishmayapti — sariq yozuv
+/** Kalit ostidagi qator: hozirgi holati (yetishmagan narsa bo'lsa, sariq) va sozlash joyiga o'tish. */
+function klIzoh(x) {
+  if (x[0] === 'dizayn') return dzIzoh();
+  var t = (AD.kl.i || {})[x[0]] || '', j = (x[3] || {}).j;
+  return (t ? '<span>' + esc(t) + '</span>' : '') + (j ? '<button type="button" data-klj="' + j + '">Sozlash</button>' : '');
+}
+function klSanoq() {
+  var sar = klSaralangan();                                 // saralanganda faqat ko'rinib turganlari sanaladi
+  KL.forEach(function (g) {
+    var e = document.querySelector('[data-kln="' + g[0] + '"]'), n = !e ? 0 : sar ? e.closest('.kl').querySelectorAll('.kl-r.och').length : g[2].filter(function (x) { return klBor(x[0]) && !klOn(x[0]); }).length;
+    if (e) { e.textContent = n ? n + " tasi o'chiq" : sar ? '' : 'Hammasi yoqilgan'; e.classList.toggle('bor', !!n); }
+  });
+  var o = document.querySelector('#klf [data-klf="ochiq"] span');
+  if (o) o.textContent = klHamma().filter(function (x) { return !klOn(x[0]); }).length;
+}
+/** Hamma qatorlar joyida yangilanadi: ochiq guruh, qidiruv va fokus saqlanadi. */
+function klJoyida() {
+  Array.prototype.forEach.call(document.querySelectorAll('#klw [data-klr]'), function (r) {
+    var x = klTop(r.dataset.klr), i = r.querySelector('input'), z = r.querySelector('.kl-i'), h;
+    if (!x) return;
+    r.classList.toggle('och', !klOn(x[0])); i.checked = klOn(x[0]); i.disabled = x[0] === 'dizayn' && !!KLS.dz && !KLS.dz.xato;
+    h = klIzoh(x);
+    if (z.__h !== h) { z.innerHTML = h; z.__h = h; }
+    z.classList.toggle('diq', KL_DIQ.test(h));
+  });
+  klSanoq();
+}
+function klBos(inp) {
+  var k = inp.dataset.klk, on = inp.checked;
+  if (k === 'dizayn') { dzSora(inp, on); return; }
+  if (on || !KL_SAVOL[k]) { klYubor(k, on); return; }
+  tasdiqHa(KL_SAVOL[k] + " O'chirasizmi?", function () { klYubor(k, false); }, function () { inp.checked = true; });
+}
+/** Kalit darrov o'zgarib ko'rinadi, saqlash navbat bilan ketadi. Saqlanmasa — avvalgi holatiga qaytadi. */
+function klYubor(k, on) {
+  var x = klTop(k);
+  AD.kl.f[k] = on; klJoyida(); haptic(); KLS.n++;
+  KLS.p = KLS.p.then(function () { return api('a_kalit', { k: k, on: on }); }).then(null, function (e) {
+    if (e.srv) throw e;                                              // javob yo'lda yo'qolgan bo'lsa, server bajargan bo'lishi mumkin: haqiqiy holat so'raladi
+    return api('a_kalitlar', {}, true).then(null, function () { return null; }).then(function (r) { if (r && !!r.f[k] === on) return r; throw new Error("Aloqa uzildi, saqlanmadi. Qayta urinib ko'ring"); });
+  }).then(function (r) {
+    KLS.n--;
+    if (!KLS.n) { AD.kl = r; KLS.t = Date.now(); klJoyida(); }
+    klBoshqa(k);
+    toast(x[1] + (on ? ' yoqildi' : " o'chirildi")); klInit();
+  }, function (e) {
+    KLS.n--; AD.kl.f[k] = !on; klJoyida(); haptic('err'); toast(e.message);
+    if (!KLS.n) { KLS.t = 0; klOl(); }
+  });
+}
+
+/** Kalit saqlandi: shu sozlamani ko'rsatadigan boshqa bo'limlar yangidan o'qiydi. Odam o'sha bo'limga o'tib ulgurgan bo'lsa — joyida yangilanadi,
+ *  saqlanmagan yozuvi qoladi. Ochiq muharrir ma'lumoti ostidan olib qo'yilmaydi (AD.konsEski — qaytganda yangilansin). */
+function klBoshqa(k) {
+  var v = S.view === 'admin' ? AD.tab : S.view;
+  AD.promolar = null;
+  if (S.view === 'admin') AD.kons = null; else AD.konsEski = 1;
+  if (/^til_/.test(k)) AD.til = null;
+  if (v === 'kons' || v === 'promo') adminPane(v)(); else if (v === 'atarjima' && !AD.til) aTarjimaView();
+  if (v !== 'settings') { AD.settings = null; return; }
+  api('a_settings', {}, true).then(function (r) {                    // forma ochiq: faqat haqiqatan o'zgargan bo'lsa qayta chiziladi
+    if (S.view !== 'admin' || AD.tab !== 'settings') { AD.settings = null; return; }
+    if (AD.settings && JSON.stringify(AD.settings.qiymat) === JSON.stringify(r.qiymat)) return;
+    sozDraftOl(); AD.settings = r; aSettingsView();
+  }).catch(function () {});
+}
+
+/* --- jadval sarlavhalari: server varaqlarni bo'lib-bo'lib tayyorlaydi, shu yerda nechanchisiga yetgani ko'rinadi --- */
+function dzIzoh() {
+  var d = AD.kl.d, z = KLS.dz;
+  if (z) {
+    var f = z.n ? Math.round(Math.min(z.q, z.n) * 100 / z.n) : 0;
+    return '<div style="flex:1 1 100%"><div class="dz-p" role="progressbar" aria-valuemin="0" aria-valuemax="' + z.n + '" aria-valuenow="' + z.q + '" aria-label="Jadval"><i style="width:' + Math.max(3, f) + '%"></i></div>' +
+      (z.xato ? '<div class="dz-t diq" role="alert">' + esc(z.xato) + '</div><button type="button" data-dz="' + (z.on ? 1 : 0) + '">Davom ettirish</button>'
+        : '<div class="dz-t">' + (!z.q && !z.nom ? 'Tayyorlanmoqda' : z.q >= z.n ? 'Yakunlanmoqda' : z.q + ' / ' + z.n + (z.nom ? '. Navbatda: ' + esc(z.nom) : '')) + '. Oynani yopmang.</div>') + '</div>';
+  }
+  var u = d.u ? '<a href="' + esc(d.u) + '" target="_blank" rel="noopener">Jadvalni ochish</a>' : '';
+  if (d.on ? d.n < d.j : d.n > 0) return '<span>Yarmida to\'xtagan: ' + (d.on ? d.n : d.j - d.n) + ' / ' + d.j + ' varaq tayyor</span><button type="button" data-dz="' + (d.on ? 1 : 0) + '">Davom ettirish</button>';
+  return (d.on ? '<span>' + d.n + ' varaqda joyida</span><button type="button" data-dz="1">Ko\'rinishni yangilash</button>' : '') + u;
+}
+function dzSora(inp, on) {
+  tasdiqHa(on ? "Har varaq tepasiga nomi va nimaligi yoziladi, «Mundarija» sahifasi qo'shiladi. Ma'lumotlar o'zgarmaydi. Boshida do'kon va bot 10–15 soniya kutib turadi, hammasi bir-ikki daqiqa. Oynani yopmang. Boshlaymizmi?"
+    : "Sarlavhalar olinadi, jadval avvalgi ko'rinishiga qaytadi. Ma'lumotlar o'zgarmaydi. Boshida do'kon va bot 10–15 soniya kutib turadi, hammasi bir-ikki daqiqa. Oynani yopmang. O'chirasizmi?",
+  function () { dzYur(on); }, function () { inp.checked = !on; });
+}
+function dzYur(on) {
+  if (KLS.dz && !KLS.dz.xato) return;
+  var davom = KLS.dz && KLS.dz.on === on ? KLS.dz.q : 0, xat = 0;
+  KLS.dz = { on: on, q: davom, n: AD.kl.d.j, nom: '', xato: '' }; AD.kl.d.on = on; klJoyida();
+  var qadam = function () {
+    api('a_dizayn', { on: on, q: KLS.dz.q }, true).then(function (r) {
+      xat = 0;
+      if (!r.tugadi) { KLS.dz.q = r.q; KLS.dz.n = r.n; KLS.dz.nom = r.nom; klJoyida(); qadam(); return; }
+      KLS.dz = null; KLS.t = 0; AD.kl.d.n = on ? r.n : 0; klJoyida(); haptic('ok'); toast(on ? 'Jadval tayyor: ' + r.n + ' varaq' : "Sarlavhalar olindi"); klOl();
+    }).catch(function (e) {
+      if (!e.srv && xat++ < 2) { setTimeout(qadam, 3000); return; }       // aloqa uzildi: qadam takrorlansa ham hech narsa ikkilanmaydi
+      KLS.dz.xato = e.srv ? e.message : 'Aloqa uzildi. Yarmidan davom etsa bo\'ladi.'; haptic('err'); klJoyida();
+    });
+  };
+  qadam();
+}
+
+/* --- ro'yxatlardagi kalit: banner, e'lon, promo kod va mahsulot ochilmasdan yoqiladi-o'chiriladi --- */
+var KN_OYNA = SVG0 + '<rect x="4" y="4.500" width="16" height="15" rx="2.500"/><path d="M4 9h16M16.800 6.800h.01"/><path d="M8 13h8M8 16h5"/></svg>';
+function knFaol(tur, x, nom) {
+  return '<div class="kn-fo">' + knHolatChip(x) + '<span class="kn-s">' + knStat(x) + '</span>' + klTg('data-faol="' + tur + ':' + x.id + '"', x.faol, nom) + '</div>';
+}
+/** Ro'yxat ustidagi eslatma: butun blok «Yoqish-o'chirish»da o'chirilgan bo'lsa, bittasini yoqish yetmaydi. */
+function knBlokOch(tur) {
+  var k = AD.kons || {}, b = ((k.vit && k.vit.b) || []).filter(function (x) { return x[0] === tur && !x[1]; }).length, f = k.funk || {}, t = '';
+  if (tur === 'banner' && b) t = 'Bannerlar';
+  if (tur === 'elon') t = b && f.oyna === false ? "E'lonlar" : b ? 'Tepadagi yozuvlar' : f.oyna === false ? 'Oynalar' : '';
+  return t ? '<div class="kn-og"><span>' + t + " hozir do'konda umuman ko'rinmaydi.</span><button type=\"button\" data-atab=\"kalit\">Yoqish-o'chirish</button></div>" : '';
+}
+/** Ro'yxatdagi kalit saqlanmadi. Aloqa uzilgan bo'lsa, server bajargan bo'lishi ham mumkin: ro'yxat yangidan o'qiladi va haqiqiy holat ko'rinadi. */
+function faolXato(e, inp) {
+  haptic('err');
+  if (e && e.srv) { inp.disabled = false; inp.checked = !inp.checked; toast(e.message); return; }
+  toast("Aloqa uzildi. Ro'yxat yangilandi, holatini tekshiring");
+  AD.kons = null; AD.promolar = null; AD.products = null;
+  if (S.view === 'admin') adminPane(AD.tab)();
+}
+function faolNom(tur, x) { return tur === 'promo' ? x.kod : tur === 'banner' ? 'Banner' : "E'lon"; }
+function faolBos(inp) {
+  var q = inp.dataset.faol.split(':'), tur = q[0], id = q.slice(1).join(':'), on = inp.checked, K = AD.kons || {};
+  var x = ((tur === 'promo' ? AD.promolar : tur === 'banner' ? K.bannerlar : K.elonlar) || []).filter(function (y) { return String(tur === 'promo' ? y.kod : y.id) === id; })[0];
+  if (!x) return;
+  inp.disabled = true; haptic();
+  api('a_faol', { t: tur, id: id, on: on }).then(function (r) {
+    inp.disabled = false; x.faol = r.faol; if (r.holat) x.holat = r.holat;
+    var w = inp.closest('.kn-fo,.ktg,tr'), c = w && w.querySelector('.chip'), h = tur === 'promo' ? promoHolat(x) : null;
+    if (c) { if (h) { c.className = 'chip ' + h[1]; c.textContent = h[0]; } else c.outerHTML = knHolatChip(x); }
+    var izoh = !on ? '' : h ? (h[1] === 'ok' ? '' : h[0]) : x.holat === 'tugagan' ? 'Muddati tugagan' : x.holat === 'kutmoqda' ? "Boshlanish kunida ko'rinadi" : '';
+    toast(faolNom(tur, x) + (on ? ' yoqildi' : " o'chirildi") + (izoh ? '. ' + izoh : '')); klInit();
+  }).catch(function (e) { faolXato(e, inp); });
+}
+/** Mahsulot: o'chirilsa — yashirin. Qayta yoqilsa — avvalgi holatiga qaytadi; noma'lum bo'lsa, narxi bori sotuvda, narxsizi «tez kunda». */
+var MF_ESKI = {};
+function mahFaol(inp) {
+  var x = (AD.products || []).filter(function (y) { return String(y.id) === inp.dataset.mfaol; })[0], on = inp.checked;
+  if (!x) return;
+  var eski = holatOl(x), y = on ? MF_ESKI[x.id] || (x.narx ? 'ha' : 'tez') : 'yoq', qil = function () {
+    inp.disabled = true; haptic();
+    api('a_product_tez', { id: x.id, k: 'holat', q: y, eski: eski }).then(function (r) {
+      if (!on) MF_ESKI[x.id] = eski;
+      AD.products = r; toast(x.nom + (y === 'yoq' ? " do'kondan yashirildi" : y === 'tez' ? " «Tez kunda» bo'lib ko'rinadi" : ' sotuvga chiqdi')); klInit();
+      if (S.view === 'admin' && AD.tab === 'products') { var t = window.scrollY; aProductsView(); window.scrollTo(0, t); }
+    }).catch(function (e) { faolXato(e, inp); });
+  };
+  if (y === 'ha' && x.kut) tasdiqHa(x.kut + ' kishi «' + x.nom + '» sotuvga chiqishini kutmoqda. Sotuvga chiqarsangiz, bot ularga hozir xabar yuboradi. Davom etasizmi?', qil, function () { inp.checked = false; });
+  else qil();
+}
+/** Promo kodlardagi «Ko'proq olsa arzonroq» kaliti. Foizi hali yozilmagan bo'lsa, sozlash sahifasi ochiladi (yoqilgan holda, namuna sonlar bilan). */
+function mqFaol(inp) {
+  var on = inp.checked;
+  if (on && !AD.mq.t.length) { inp.checked = false; AD.mqE = { on: true, t: [['3', '5'], ['6', '10']] }; AD.mqAsl = mqHolat(); go('ahajm'); return; }
+  inp.disabled = true; haptic();
+  api('a_kalit', { k: 'miqdor', on: on }).then(function (r) {
+    AD.kl = r; AD.mq.on = on ? 1 : 0; toast("Ko'proq olsa arzonroq" + (on ? ' yoqildi' : " o'chirildi")); klInit();
+    if (S.view === 'admin' && AD.tab === 'promo') { var t = window.scrollY; aPromoView(); window.scrollTo(0, t); }
+  }).catch(function (e) { faolXato(e, inp); });
+}
+document.addEventListener('change', function (e) {
+  var d = e.target.dataset;
+  if (!d) return;
+  if (d.faol) faolBos(e.target); else if (d.mfaol) mahFaol(e.target); else if (d.mqf) mqFaol(e.target);
+});
+
+/* --- do'kon tomonda --- */
+/** «Kun va tun» tugmasi ko'rsatiladimi (kompyuter panelida doim bor). */
+function mavzuErkin() { return funk('mavzu'); }
+/** Chekni do'kondan yuborish o'chirilgan: mijoz uni bot chatiga yuboradi. */
+function chekBotga() {
+  return '<p class="muted small tv-izoh" style="margin-top:0">To\'lov ilovasidagi tasdiq rasmini (skrinshot) bot chatiga yuboring. Operator tekshirgach, sizga xabar keladi.</p><button type="button" class="btn wide tv-tan" data-chat="1">' + CHAT_IC + '<span>Bot chatini ochish</span></button>';
+}
+
 function aKonsView() {
   var p = $('#apane');
   if (!p) return;
+  if (AD.konsEski) { AD.konsEski = 0; AD.kons = null; }
   if (!AD.kons) {
     yukla(p);
     api('a_kons').then(function (r) { AD.kons = r; if (S.view === 'admin' && AD.tab === 'kons') aKonsView(); }).catch(function (e) { xatoKor(p, e); });
@@ -8190,23 +8574,23 @@ function aKonsView() {
   var k = AD.kons, bl = k.bannerlar || [], el = k.elonlar || [];
   var faolB = bl.filter(function (x) { return x.holat === 'faol'; }).length;
   var h = vtBolim() + '<section class="box kn"><div class="kn-h"><h3>🖼 Bannerlar</h3>' + (bl.length ? '<span class="muted small">' + faolB + ' / ' + bl.length + ' ko\'rinmoqda</span>' : '') + '</div>' +
-    '<p class="kn-d">Do\'kon boshida aylanib turadi. Rasm yuklang (2:1, masalan 1200×600) yoki rangli shablonni tanlang.</p>';
+    '<p class="kn-d">Do\'kon boshida aylanib turadi. Rasm yuklang (2:1, masalan 1200×600) yoki rangli shablonni tanlang.</p>' + knBlokOch('banner');
   if (!bl.length) h += '<div class="kn-bos">Hali banner yo\'q</div>';
   else h += '<div class="kn-l">' + bl.map(function (b, i) {
-    return '<div class="kn-r"><button type="button" class="kn-rb" data-bnedit="' + b.id + '">' + knBnTh(b) +
-      '<span class="kn-rt"><b>' + esc(b.sar || (b.turi === 'rasm' ? 'Rasmli banner' : 'Banner')) + '</b><span class="sub">' + knHolatChip(b) + '<span>' + knStat(b) + '</span></span>' +
-      '<span class="sub">' + esc(knHavMatn(b.htur, b.hav)) + (b.kim !== 'hamma' ? ' · ' + esc((KN_KIM.filter(function (x) { return x[0] === b.kim; })[0] || [])[1] || '') : '') + '</span></span></button>' +
+    var nom = b.sar || (b.turi === 'rasm' ? 'Rasmli banner' : 'Banner');
+    return '<div class="kn-r"><div class="kn-c"><button type="button" class="kn-rb" data-bnedit="' + b.id + '">' + knBnTh(b) + '<span class="kn-rt"><b>' + esc(nom) + '</b>' +
+      '<span class="sub">' + esc(knHavMatn(b.htur, b.hav)) + (b.kim !== 'hamma' ? ' · ' + esc((KN_KIM.filter(function (x) { return x[0] === b.kim; })[0] || [])[1] || '') : '') + '</span></span></button>' + knFaol('banner', b, nom) + '</div>' +
       '<span class="kn-ord"><button type="button" data-bnup="' + b.id + '" aria-label="Yuqoriga"' + (i ? '' : ' disabled') + '>↑</button>' +
       '<button type="button" data-bndn="' + b.id + '" aria-label="Pastga"' + (i < bl.length - 1 ? '' : ' disabled') + '>↓</button></span></div>';
   }).join('') + '</div>';
   h += '<button type="button" class="btn wide sec" data-bnedit="new">+ Yangi banner</button></section>';
 
-  h += '<section class="box kn"><div class="kn-h"><h3>📣 E\'lonlar</h3></div><p class="kn-d">Do\'kon tepasidagi qisqa yozuv yoki do\'kon ochilganda bir marta chiqadigan oyna.</p>';
+  h += '<section class="box kn"><div class="kn-h"><h3>📣 E\'lonlar</h3></div><p class="kn-d">Do\'kon tepasidagi qisqa yozuv yoki do\'kon ochilganda bir marta chiqadigan oyna.</p>' + knBlokOch('elon');
   if (!el.length) h += '<div class="kn-bos">Hali e\'lon yo\'q</div>';
   else h += '<div class="kn-l">' + el.map(function (e) {
-    return '<div class="kn-r"><button type="button" class="kn-rb" data-eledit="' + e.id + '"><span class="kn-th ic" aria-hidden="true">' + (e.turi === 'oyna' ? '🪟' : '📌') + '</span>' +
-      '<span class="kn-rt"><b>' + esc(e.sar || e.matn || 'E\'lon') + '</b><span class="sub">' + knHolatChip(e) + '<span>' + (e.turi === 'oyna' ? 'Oyna' : 'Tepadagi yozuv') + '</span><span>' + knStat(e) + '</span></span>' +
-      '<span class="sub">' + esc(knHavMatn(e.htur, e.hav)) + '</span></span></button><span class="kn-go" aria-hidden="true">›</span></div>';
+    var nom = e.sar || e.matn || 'E\'lon';
+    return '<div class="kn-r"><div class="kn-c"><button type="button" class="kn-rb" data-eledit="' + e.id + '"><span class="kn-th ic" aria-hidden="true">' + (e.turi === 'oyna' ? KN_OYNA : '📌') + '</span>' +
+      '<span class="kn-rt"><b>' + esc(nom) + '</b><span class="sub"><span>' + (e.turi === 'oyna' ? 'Oyna' : 'Tepadagi yozuv') + '</span><span>' + esc(knHavMatn(e.htur, e.hav)) + '</span></span></span></button>' + knFaol('elon', e, nom) + '</div></div>';
   }).join('') + '</div>';
   h += '<button type="button" class="btn wide sec" data-eledit="new">+ Yangi e\'lon</button></section>';
 
@@ -8220,33 +8604,10 @@ function aKonsView() {
   }).join('') + '</div></section>';
 
   h += knTilBolim();
-  h += '<section class="box kn" id="knf"><div class="kn-h"><h3>⚙️ Bo\'limlar</h3></div><p class="kn-d">O\'chirilgan bo\'lim do\'konda ham, botda ham ko\'rinmaydi. O\'zgarish darrov saqlanadi.</p>' + FUNK_UI.map(function (f) {
-    var on = funkAdm(f[0]);
-    return '<label class="opt' + (on ? ' on' : '') + '"><input type="checkbox" data-fk="' + f[0] + '"' + (on ? ' checked' : '') + '><span class="ot"><b>' + f[1] + '</b><span>' + f[2] + '</span></span></label>';
-  }).join('') + '</section>';
+  h += '<section class="box kn"><div class="kn-h"><h3>⚙️ Yoqish-o\'chirish</h3></div><p class="kn-d">Izohlar, promo kodlar, yetkazish, to\'lov va boshqa hamma imkoniyatlarning kaliti bitta joyda.</p>' +
+    '<button type="button" class="btn wide sec" data-atab="kalit">Ochish</button></section>';
   p.innerHTML = h;
   knRasmlarniQoy(p);
-  p.querySelector('#knf').addEventListener('change', function (e) { var t = e.target; if (t.dataset.fk) knFunk(t); });
-}
-function knFunk(inp) {
-  var k = inp.dataset.fk, on = inp.checked;
-  var qil = function () {
-    inp.closest('.opt').classList.toggle('on', on);
-    inp.disabled = true;
-    api('a_funk', { k: k, on: on }).then(function (f) {
-      inp.disabled = false; AD.kons.funk = f; haptic('ok');
-      toast((FUNK_UI.filter(function (x) { return x[0] === k; })[0] || [])[1] + (on ? ' yoqildi' : ' o\'chirildi'));
-      refreshInit();
-      if (k === 'ulgurji' && S.view === 'admin' && AD.tab === 'kons') aKonsView();
-    }).catch(function (e) { inp.disabled = false; inp.checked = !on; inp.closest('.opt').classList.toggle('on', !on); toast(e.message || 'Saqlanmadi'); haptic('err'); });
-  };
-  if (!on && (k === 'ulgurji' || k === 'promo')) {
-    var msg = k === 'ulgurji' ? "Ulgurji savdo o'chirilsa, tasdiqlangan do'konlar ham faqat chakana narxni ko'radi va yangi do'konlar ro'yxatdan o'ta olmaydi. O'chirasizmi?"
-      : "Promo kodlar o'chirilsa, savatdagi promo kod va aksiyalar ishlamaydi. O'chirasizmi?";
-    tasdiqHa(msg, qil, function () { inp.checked = true; inp.closest('.opt').classList.add('on'); });
-    return;
-  }
-  qil();
 }
 function knTartib(id, d) {
   var l = (AD.kons.bannerlar || []).map(function (b) { return b.id; }), i = l.indexOf(Number(id)), j = i + d;
@@ -8456,7 +8817,7 @@ function aElonEdit() {
   var m = $('#view'), e = AD.el || {}, yangi = !e.id, turi = e.turi || 'yozuv';
   if (!AD.kons) { go('admin', false); return; }
   var h = '<h2>' + (yangi ? 'Yangi e\'lon' : 'E\'lon') + '</h2><div class="kn-pv"><span>Do\'kondagi ko\'rinishi</span><div id="elpv">' + knElKorinish(e) + '</div></div>' +
-    '<form id="elfrm" novalidate><fieldset><legend>Turi</legend>' + knRadio('el_tur', [['yozuv', '📌 Tepadagi yozuv', 'Do\'kon tepasida turadi, mijoz yopib qo\'yishi mumkin'], ['oyna', '🪟 Bir marta chiqadigan oyna', 'Do\'kon ochilganda har bir mijozga bir marta chiqadi']], turi) + '</fieldset>';
+    '<form id="elfrm" novalidate><fieldset><legend>Turi</legend>' + knRadio('el_tur', [['yozuv', '📌 Tepadagi yozuv', 'Do\'kon tepasida turadi, mijoz yopib qo\'yishi mumkin'], ['oyna', '🔔 Bir marta chiqadigan oyna', 'Do\'kon ochilganda har bir mijozga bir marta chiqadi']], turi) + '</fieldset>';
   if (turi === 'oyna') {
     h += knRasmBlok({ id: 'el', nis: 0, yuqorida: 'Ko\'rinishi yuqorida.', yerli: AD.elYerli, rasm: AD.elYerli ? null : e.rasm, lb: 'Rasm (ixtiyoriy)', izoh: 'JPG yoki PNG. Kattasi o\'zi kichraytiriladi' }) +
       knF('el_sar', 'Sarlavha', e.sar, { max: 60, ph: 'Masalan: Yangi mahsulot!' }) +
@@ -8985,7 +9346,7 @@ function demoKn() {
     elonlar: [
       { id: 1, faol: true, turi: 'yozuv', sar: '', matn: "Toshkent bo'ylab 200 000 so'mdan ortiq buyurtmaga yetkazish bepul", tugma: '', rang: 'oltin', htur: 'yoq', hav: '', kim: 'hamma', bosh: '', tug: '', kor: 210, bos: 0, fid: '', v: '1.1' }
     ],
-    funk: { izohlar: true, ulashish: true, promo: true, suhbat: true, ulgurji: true, taklif: true },
+    funk: DEMO_FUNK.reduce(function (o, x) { o[x] = true; return o; }, {}),
     menyu: std.map(function (x) { return { k: x[0], on: true, t: x[1], std: x[1] }; }),
     menyuTugma: "Do'kon", matn: {}, salomRasm: '', rasmlar: {},
     vit: { u: (/^[234r]$/.exec(q.get('ustun') || '') || ['3'])[0], b: VT_STD.map(function (x) { return x.slice(); }), t: [], top: ['2', '1', '3', '6'] }      // ?ustun=4 — namunani boshqa ko'rinishda ochish
@@ -9000,12 +9361,13 @@ function demoKonsOchiq() {
     bannerlar: k.bannerlar.filter(function (b) { return demoKnHolat(b) === 'faol' && b.kim !== 'dokon' && !(b.htur === 'promo' && !f.promo) && !(b.turi === 'rasm' && !b.fid); })
       .sort(function (a, b) { return a.tartib - b.tartib; })
       .map(function (b) { return { id: b.id, turi: b.turi, sar: b.sar, matn: b.matn, tugma: b.tugma, fon: b.fon, rasm: b.turi === 'rasm' ? demoKnRasm(b.fid) : null, h: h(b) }; }),
-    elonlar: k.elonlar.filter(function (e) { return demoKnHolat(e) === 'faol' && e.kim !== 'dokon'; }).sort(function (a, b) { return b.id - a.id; })
+    elonlar: k.elonlar.filter(function (e) { return demoKnHolat(e) === 'faol' && e.kim !== 'dokon' && !(e.turi === 'oyna' && !f.oyna); }).sort(function (a, b) { return b.id - a.id; })
       .map(function (e) { return { id: e.id, turi: e.turi, sar: e.sar, matn: e.matn, tugma: e.tugma, rang: e.rang, rasm: e.turi === 'oyna' ? demoKnRasm(e.fid) : null, h: h(e), v: e.v }; }) };
 }
 function demoKonsInit(d) {
   var k = demoKn();
   d.kons = demoKonsOchiq();
+  d.mahsulotlar = d.mahsulotlar.filter(function (x) { return !x.yash; });
   d.vit = { u: k.vit.u, b: k.vit.b.filter(function (x) { return x[1]; }).map(function (x) { return x[0]; }), t: k.vit.t.slice(), top: k.vit.top.slice(), bg: { 1: ['2', '3'], 2: ['1', '3'], 3: ['1', '2'], 4: ['1', '6'], 6: ['1', '4'] } };
   d.mq = DEMO_MQ.on ? DEMO_MQ.t : null;
   if (!k.funk.ulgurji) d.rejimlar = ['chakana'];
@@ -9020,6 +9382,39 @@ function demoKnAdmin() {
     matnlar: DEMO_MATN.map(function (m) { return { k: m[0], nom: m[1], izoh: m[2] }; }),
     salom: { qisqa: salom.replace(/\*\*|__/g, '').replace(/\s+/g, ' ').slice(0, 90), rasm: demoKnRasm(k.salomRasm) },
     promolar: ((typeof DEMO_D !== 'undefined' && DEMO_D.promolar) || []).map(function (p) { return { kod: p.kod, ok: true, matn: p.matn }; }), miniUrl: false };
+}
+/* --- 3.2 namuna: kalitlar faqat shu oynada eslab qolinadi --- */
+var DEMO_FUNK = ['izohlar', 'ulashish', 'promo', 'suhbat', 'ulgurji', 'taklif', 'oyna', 'sevimli', 'mavzu', 'birga', 'sotildi', 'yetqator', 'oxshash', 'kutish', 'chiziq', 'payme_t', 'click_t', 'chek', 'jonli', 'avtojavob', 'baho', 'kollaj'];
+var DEMO_KL = { f: { kuryer: true, olib: true, viloyat: true, naqd: true, karta: true, click: true, payme: true, til_kir: true, til_ru: true, til_avto: true, til_tarjima: true, kuz: true, tez: true }, d: { on: false, n: 0, j: 20 } };
+function demoKalit(a, p, k) {
+  if (a === 'a_faol') {
+    var x = (p.t === 'promo' ? DEMO_PROMO : p.t === 'banner' ? k.bannerlar : k.elonlar).filter(function (y) { return String(p.t === 'promo' ? y.kod : y.id) === String(p.id); })[0];
+    x.faol = !!p.on;
+    return { id: p.id, faol: x.faol, holat: p.t === 'promo' ? undefined : demoKnHolat(x) };
+  }
+  if (a === 'a_product_tez') {
+    var m = DEMO_D.mahsulotlar.filter(function (y) { return String(y.id) === String(p.id); })[0];
+    if (p.k === 'holat') { m.tez = p.q === 'tez'; m.yash = p.q === 'yoq'; }
+    return demoAdminApi('a_products', {});
+  }
+  if (a === 'a_dizayn') {
+    var q = Math.min(DEMO_KL.d.j, (Number(p.q) || 0) + 6);
+    DEMO_KL.d.on = !!p.on; DEMO_KL.d.n = p.on ? q : DEMO_KL.d.j - q;
+    return { q: q, n: DEMO_KL.d.j, nom: q < DEMO_KL.d.j ? 'Mijozlar' : '', tugadi: q >= DEMO_KL.d.j };
+  }
+  if (a === 'a_kalit') {
+    if (k.funk[p.k] !== undefined) k.funk[p.k] = !!p.on;
+    else if (/^v_/.test(p.k)) k.vit.b.forEach(function (y) { if ('v_' + y[0] === p.k) y[1] = p.on ? 1 : 0; });
+    else if (p.k === 'miqdor') {
+      if (p.on && !DEMO_MQ.t.length) throw new Error("Avval «Sozlash»ni bosib, nechta bankadan necha foiz arzon bo'lishini yozing");
+      DEMO_MQ = { on: p.on ? 1 : 0, t: DEMO_MQ.t };
+    } else DEMO_KL.f[p.k] = !!p.on;
+  }
+  var f = Object.assign({}, k.funk, DEMO_KL.f, { miqdor: !!DEMO_MQ.on });
+  k.vit.b.forEach(function (y) { if (!VT_DOIM[y[0]]) f['v_' + y[0]] = !!y[1]; });
+  return { f: f, mq: DEMO_MQ.t.length, b: { click: true, payme: true }, d: Object.assign({}, DEMO_KL.d),
+    i: { v_elon: "Hozir yozuv ko'rinmoqda", oyna: 'Hozir faol oyna bor', v_banner: '2 ta banner aylanmoqda', promo: DEMO_PROMO.filter(function (y) { return y.faol; }).length + ' ta kod ishlayapti',
+      miqdor: DEMO_MQ.t.length ? DEMO_MQ.t.map(mqNom).join(' · ') : 'Foizi hali yozilmagan', kuryer: "20 000 so'm · 200 000 so'mdan oshsa bepul", viloyat: 'Narxini operator aytadi' } };
 }
 function demoKnApi(a, p) {
   var k = demoKn(), id;
@@ -9041,6 +9436,7 @@ function demoKnApi(a, p) {
   if (a === 'a_banner_tartib') { (p.ids || []).forEach(function (bid, i) { k.bannerlar.forEach(function (x) { if (x.id === Number(bid)) x.tartib = i + 1; }); }); return demoKnAdmin(); }
   if (a === 'a_vitrina') { k.vit = { u: p.v.u, b: p.v.b.map(function (x) { return x.slice(); }), t: p.v.t.slice(), top: k.vit.top }; return demoKnAdmin(); }
   if (a === 'a_funk') { k.funk[p.k] = !!p.on; return Object.assign({}, k.funk); }
+  if (/^a_(kalitlar|kalit|faol|dizayn|product_tez)$/.test(a)) return demoKalit(a, p, k);
   if (a === 'a_menyu') {
     var std = {};
     k.menyu.forEach(function (m) { std[m.k] = m.std; });
